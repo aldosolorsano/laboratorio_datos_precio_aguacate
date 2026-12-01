@@ -58,11 +58,14 @@ jobs:
       - name: 6. Entrenar y actualizar modelos de pronóstico (ARIMA/Holt)
         run: python -m laboratorio.pronostico
 
-      - name: 7. Generar Tablero Web Visual Interactivo (data/oro y docs/index.html)
+      - name: 7. Ejecutar análisis multivariado (PCA, MANOVA, Mardia)
+        run: python -m laboratorio.multivariado
+
+      - name: 8. Generar Tablero Web Visual Interactivo (data/oro y docs/index.html)
         run: python -m laboratorio.tablero
 
-      - name: 8. Validar integridad de datos con pruebas automatizadas
-        run: pytest tests/test_e1.py tests/test_e2.py tests/test_e3.py
+      - name: 9. Validar integridad de datos con pruebas automatizadas
+        run: python -m unittest discover -s tests -v
 
       - name: 9. Guardar y publicar datos actualizados en el repositorio
         run: |

@@ -117,10 +117,111 @@ def seccion_redes_reales(ruta_redes: Path):
 seccion_reddit = seccion_redes_reales
 
 
+def _seccion_multivariado(ruta_mv: Path) -> str:
+    """Genera sección HTML con resultados del análisis multivariado (PCA, MANOVA, Mardia)."""
+    if not ruta_mv.exists():
+        return "<section><h2>🗺️ Mapa Multivariado de Mercados</h2><p>Análisis pendiente de ejecución.</p></section>"
+    try:
+        mv = json.loads(ruta_mv.read_text(encoding="utf-8"))
+        pca_comps = mv["pca"]["componentes"]
+        manova = mv["manova"]
+        mardia = mv["mardia"]
+
+        # Tabla de componentes PCA
+        filas_pca = [
+            (c["componente"], c["nombre_negocio"],
+             f"{c['varianza_explicada_pct']:.1f}%",
+             f"{c['varianza_acumulada_pct']:.1f}%",
+             ", ".join(f"{v} ({w:+.3f})" for v, w in sorted(c["loadings"].items(), key=lambda x: abs(x[1]), reverse=True)[:3]))
+            for c in pca_comps[:3]
+        ]
+        tabla_pca = tabla(
+            ["Componente", "Nombre de Negocio", "Varianza Explicada", "Varianza Acumulada", "Principales Variables (Top 3)"],
+            filas_pca
+        )
+
+        # Incrustar biplot como iframe (referencia relativa)
+        biplot_path = ruta_mv.parent / "biplot_pca.html"
+        biplot_html = ""
+        if biplot_path.exists():
+            biplot_content = biplot_path.read_text(encoding="utf-8")
+            biplot_html = f"<div style='width:100%;overflow:auto;border:1px solid #d8e2dc;border-radius:0.5rem;margin-top:1rem'>{biplot_content}</div>"
+
+        # MANOVA result
+        wilks = manova.get("wilks_lambda", "N/D")
+        pillai = manova.get("pillai_trace", "N/D")
+        manova_p = manova.get("wilks_p", "N/D")
+        sig = "✅ Sí (p < 0.05)" if manova.get("diferencia_significativa") else "⚠️ No significativo"
+        manova_html = f"""
+        <table>
+            <thead><tr>
+                <th>Estadístico</th><th>Valor</th><th>p-valor</th><th>Diferencia significativa</th>
+            </tr></thead>
+            <tbody>
+                <tr><td>Lambda de Wilks</td><td>{wilks}</td><td>{manova_p}</td><td>{sig}</td></tr>
+                <tr><td>Traza de Pillai</td><td>{pillai}</td><td>{manova.get('pillai_p','N/D')}</td><td>{sig}</td></tr>
+            </tbody>
+        </table>
+        <p class='meta-info'>{escape(manova.get('interpretacion',''))}</p>
+        <p class='meta-info'><strong>Mercados comparados:</strong> {escape(', '.join(manova.get('mercados_comparados', [])))}</p>
+        """
+
+        # Mardia
+        mardia_normal = "⚠️ Distribución NO normal multivariada (esperado en datos de mercado reales)." if not mardia.get("normal_multivariada") else "✅ Normal multivariada confirmada."
+        mardia_html = f"""
+        <table>
+            <thead><tr><th>Prueba</th><th>Estadístico</th><th>p-valor</th><th>Resultado</th></tr></thead>
+            <tbody>
+                <tr><td>Mardia Sesgo (b1p)</td><td>{mardia.get('mardia_skew_b1p','N/D')}</td><td>{mardia.get('p_skew','N/D')}</td><td>{mardia_normal}</td></tr>
+                <tr><td>Mardia Curtosis (b2p)</td><td>{mardia.get('mardia_kurt_b2p','N/D')}</td><td>{mardia.get('p_kurt','N/D')}</td><td>{mardia_normal}</td></tr>
+            </tbody>
+        </table>
+        <p class='meta-info'>{escape(mardia.get('interpretacion',''))}</p>
+        """
+
+        return f"""
+<section>
+    <h2>🗺️ Mapa Multivariado de Mercados del Aguacate (Análisis Estadístico E3)</h2>
+    <div class='banner-guia'>
+        <h3>💡 ¿Qué es el análisis multivariado y por qué importa?</h3>
+        <p>El mundo real no tiene una variable a la vez. Este análisis estudia <strong>8 variables simultáneamente</strong>
+        (precios, clima, tipo de cambio y actividad en redes) para encontrar <em>perfiles de mercado</em> que
+        no se ven al mirar cada variable por separado.</p>
+        <p>• <strong>Componentes Principales (PCA)</strong>: Reduce las 8 variables a 2 ó 3 "índices resumen" que capturan
+        los patrones más importantes. PC1 es el "Índice de Precio Mayorista"; PC2, el "Índice de Clima y Tipo de Cambio".</p>
+        <p>• <strong>MANOVA</strong>: Responde si los mercados son realmente diferentes entre sí en su conjunto de variables,
+        algo que un ANOVA simple no puede hacer porque ignora la correlación entre precios, clima y redes.</p>
+        <p>• <strong>Test de Mardia</strong>: Verifica si los datos siguen una distribución normal multivariada,
+        requisito para ciertos modelos estadísticos avanzados.</p>
+    </div>
+
+    <h3>📊 Componentes Principales (PCA) · 11,426 observaciones · 8 variables</h3>
+    {tabla_pca}
+    <p class='meta-info'>{escape(mv['pca']['interpretacion'])}</p>
+
+    <h3>🌐 Mapa Interactivo: Proyección de Mercados en PC1 vs PC2</h3>
+    <p>Cada punto representa una cotización semanal. Los vectores (flechas) muestran cómo cada variable
+    "jala" hacia una dirección del espacio multivariado. Los mercados que se agrupan comparten un perfil similar
+    de precios, clima y actividad social.</p>
+    {biplot_html}
+
+    <h3>🔬 MANOVA · Comparación multivariada entre mercados</h3>
+    {manova_html}
+
+    <h3>📐 Normalidad Multivariada (Test de Mardia)</h3>
+    {mardia_html}
+</section>
+"""
+    except Exception as exc:
+        return f"<section><h2>🗺️ Mapa Multivariado</h2><p>Error al cargar resultados: {escape(str(exc))}</p></section>"
+
+
 def generar_tablero(entrada_pronostico, ruta_redes, salida, ruta_bench):
     resultados = json.loads(entrada_pronostico.read_text(encoding="utf-8"))
     secciones_mercados = "".join(map(seccion_mercado, resultados))
     seccion_redes = seccion_redes_reales(ruta_redes)
+    ruta_mv = Path("data/oro/multivariado/resultados_multivariados.json")
+    seccion_multivariado = _seccion_multivariado(ruta_mv)
 
     txt_opt = ""
     if ruta_bench.exists():
@@ -271,8 +372,14 @@ footer {{text-align:center; margin:3.5rem 0 1.5rem; font-size:0.9rem; color:#6b7
 
     {secciones_mercados}
 
+    {seccion_multivariado}
+
 </main>
 <footer>
+    <strong>Trusted Data Lab · Observatorio del Aguacate Hass</strong><br>
+    Dataset Curado bajo Licencia Abierta Creative Commons Attribution 4.0 International (CC BY 4.0)<br>
+    Autor: Aldo Israel Solórzano Sánchez · Tecnológico Nacional de México
+</footer>
     <strong>Trusted Data Lab · Observatorio del Aguacate Hass</strong><br>
     Dataset Curado bajo Licencia Abierta Creative Commons Attribution 4.0 International (CC BY 4.0)<br>
     Autor: Aldo Israel Solórzano Sánchez · Tecnológico Nacional de México

@@ -9,6 +9,8 @@ data/oro/*
 !data/oro/calidad.json
 !data/oro/optimizacion/
 !data/oro/optimizacion/*
+!data/oro/multivariado/
+!data/oro/multivariado/*
 data/cuarentena/
 data/benchmark_base/
 data/benchmark_opt/

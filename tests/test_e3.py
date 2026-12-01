@@ -54,6 +54,38 @@ class PruebasE3(unittest.TestCase):
                     self.assertNotIn("account", r)
                     self.assertIn("interacciones_totales", r)
 
+    def test_analisis_multivariado_completo(self):
+        """Verifica que el análisis multivariado E3 (PCA, MANOVA, Mardia) exista y sea válido."""
+        mv_dir = self.base_dir / "data" / "oro" / "multivariado"
+        ruta_json = mv_dir / "resultados_multivariados.json"
+        self.assertTrue(ruta_json.exists(), "Debe existir resultados_multivariados.json")
+        self.assertTrue((mv_dir / "biplot_pca.html").exists(), "Debe existir biplot_pca.html")
+        self.assertTrue((mv_dir / "qq_mahalanobis.html").exists(), "Debe existir qq_mahalanobis.html")
+        self.assertTrue((mv_dir / "sedimentacion_pca.html").exists(), "Debe existir sedimentacion_pca.html")
+
+        res = json.loads(ruta_json.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(res["_meta"]["variables"]), 5, "Debe incluir al menos 5 variables")
+        self.assertIn("mardia", res)
+        self.assertIn("p_skew", res["mardia"])
+        self.assertIn("pca", res)
+        self.assertGreaterEqual(len(res["pca"]["componentes"]), 2)
+        self.assertIn("nombre_negocio", res["pca"]["componentes"][0])
+        self.assertIn("manova", res)
+        self.assertIn("wilks_lambda", res["manova"])
+        self.assertIn("pillai_trace", res["manova"])
+
+    def test_documentos_calidad_y_sello_tdl(self):
+        """Verifica la existencia de documentación de modelos de proceso, PSP, Sello TDL y tablero."""
+        docs_e3 = self.base_dir / "docs" / "E3"
+        self.assertTrue((docs_e3 / "ENTREGA.md").exists())
+        self.assertTrue((docs_e3 / "datasheet.md").exists())
+        self.assertTrue((docs_e3 / "modelos-proceso-sello-tdl.md").exists())
+        self.assertTrue((docs_e3 / "retrospectiva-psp.md").exists())
+        self.assertTrue((self.base_dir / "docs" / "relatoria-E3.md").exists())
+
+        tablero_html = (self.base_dir / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Mapa Multivariado de Mercados", tablero_html)
+
 
 if __name__ == "__main__":
     unittest.main()

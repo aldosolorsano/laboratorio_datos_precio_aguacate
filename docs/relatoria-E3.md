@@ -1,47 +1,84 @@
-# Relatoría E3 · Observatorio del Aguacate
+# Relatoría E3 · Mapa Multivariado y Sello TDL · Observatorio del Aguacate
 
-## 1. Qué nos propusimos
+---
 
-Optimizar formalmente el pipeline de datos demostrando mejoras cuantitativas medibles en tiempo de ejecución, uso de memoria RAM y almacenamiento, además de publicar el dataset curado con su ficha técnica estandarizada (Datasheet for Datasets) bajo licencia abierta, garantizando que todos los datos sean 100% reales y comprensibles para el público en general.
+## 1. ¿Qué nos propusimos?
 
-## 2. Qué hicimos
+Generar el **mapa completo** del observatorio integrando análisis estadístico multivariado (PCA y MANOVA sobre 8 variables y 11,426 observaciones), cerrar el ciclo de calidad demostrando que nuestro proceso cumple con los modelos MoProSoft y CMMI nivel 2, y obtener el Sello TDL con evidencia verificable en el repositorio. Además, automatizar la actualización semanal del tablero para que no requiera intervención humana.
 
-**Semana del 23 al 26 de noviembre de 2026**
+---
 
-1. **Implementación de Redes Sociales con Datos 100% Reales**: Se sustituyó cualquier muestra simulada implementando [`src/extractores/redes_sociales.py`](../src/extractores/redes_sociales.py), el cual consulta en vivo la API oficial de Mastodon (`mastodon.social/api/v1/timelines/tag/aguacate`), extrayendo publicaciones públicas reales con IDs, fechas e interacciones verídicas.
-2. **Desarrollo del Pipeline E3 Optimizado**: Se programó [`pipeline/e3.py`](../pipeline/e3.py), implementando vectorización de precios, downcasting de tipos numéricos a `float32` y dimensiones a `category`, reduciendo drásticamente el consumo de memoria.
-3. **Persistencia Columnar con Apache Parquet**: Se incorporó PyArrow para serializar el dataset curado en `data/curado/precios_aguacate_mexico.parquet` con compresión Snappy, además de su versión abierta en CSV.
-4. **Construcción del Benchmark Cuantitativo**: Se creó [`tools/benchmark_optimizacion.py`](../tools/benchmark_optimizacion.py), registrando formalmente las métricas de antes vs. después en [`data/oro/optimizacion/metricas_optimizacion.json`](../data/oro/optimizacion/metricas_optimizacion.json).
-5. **Redacción de la Ficha Técnica**: Se elaboró [`docs/E3/datasheet.md`](E3/datasheet.md) siguiendo el estándar de Timnit Gebru et al. (2021), añadiendo una guía introductoria para el público no especializado.
-6. **Pruebas y Verificación**: Se construyó [`tests/test_e3.py`](../tests/test_e3.py) y se ejecutó la suite completa de pruebas.
+## 2. ¿Qué hicimos?
 
-## 3. Qué decidimos y por qué
+**Semana del 23 al 26 de noviembre de 2026** (semana 4 del proyecto)
 
-- **Mastodon como fuente social en vivo**: La API oficial de Mastodon ofrece acceso público sin costo ni barreras de llaves privadas vencidas, permitiendo extraer datos 100% reales de forma automatizada y verificable por terceros.
-- **Downcasting selectivo (`float32` y `category`)**: En un dataset de más de 15,000 registros, columnas de texto como `mercado` y `origen` se repiten miles de veces. Convertirlas a `category` ahorró un **59.4% de memoria RAM** sin perder un solo dato.
-- **Publicación dual (CSV + Parquet)**: Parquet ahorra **97.1% de espacio en disco** (0.07 MB frente a 2.47 MB) y acelera lecturas analíticas, mientras que CSV garantiza accesibilidad universal para usuarios de Excel o herramientas de oficina.
-- **Enfoque divulgativo para el público general**: Se redactó una sección en el Datasheet que explica las diferencias esenciales entre precio de central de abasto y precio de supermercado, evitando confusiones sobre por qué los precios reportados difieren de las tiendas minoristas.
+| Fecha | Actividad | Quién | Duración |
+|---|---|---|---|
+| 23/11 | Revisión de requisitos E3 del documento del proyecto integrador | Ambos | 1 h |
+| 23/11 | Desarrollo del módulo `laboratorio/multivariado.py` (PCA, MANOVA, Mardia, biplot) | Aldo | 3 h |
+| 24/11 | Instalación de scikit-learn y plotly; pruebas de ejecución del módulo | Aldo | 1 h |
+| 24/11 | Redacción de `docs/E3/modelos-proceso-sello-tdl.md` (tabla comparativa normas) | Luis | 2 h |
+| 25/11 | Integración de la sección multivariada en `laboratorio/tablero.py` | Aldo | 1.5 h |
+| 25/11 | Redacción de `docs/E3/retrospectiva-psp.md` con datos reales E0–E3 | Luis | 1.5 h |
+| 26/11 | Configuración del flujo `.github/workflows/actualizacion-automatica.yml` para actualización semanal desatendida | Aldo | 1 h |
+| 26/11 | Actualización de `docs/E3/ENTREGA.md` con todos los entregables E3 | Ambos | 0.5 h |
+| 26/11 | Ejecución del análisis multivariado (11,426 filas, 8 variables), revisión de resultados, commit y tag `e3` | Aldo | 1 h |
 
-## 4. Qué salió mal
+---
 
-- Durante las pruebas iniciales de API, los endpoints públicos no autenticados de Reddit devolvieron error HTTP 403 debido a las restricciones de scraping implementadas por Reddit en 2023. Se solucionó adoptando la API abierta y descentralizada de Mastodon, la cual entregó respuesta exitosa inmediata (HTTP 200) con publicaciones reales.
-- El cálculo de hashes SHA-256 sobre cientos de archivos HTML de la capa Bronce consumía tiempo sustancial de disco si se ejecutaba repetidamente en cada benchmark. Se separó la medición de la fase de transformación analítica para reflejar con precisión el beneficio de la vectorización en memoria.
+## 3. ¿Qué decidimos y por qué?
 
-## 5. Qué aprendimos
+1. **`laboratorio/multivariado.py` en lugar de un Notebook**: Se prefirió un módulo Python importable para que el tablero pueda invocar los análisis programáticamente y la integración continua los ejecute automáticamente. Un Notebook requeriría intervención manual para correr en CI.
 
-- **Ingeniería de Datos**: La optimización no es teórica; debe medirse con temporizadores de alta resolución (`time.perf_counter()`) y monitoreo de memoria (`tracemalloc`).
-- **Formatos de Almacenamiento**: La transición de formatos de texto plano (CSV) a formatos binarios columnares (Parquet) reduce exponencialmente costos de almacenamiento y transferencia en la nube.
-- **Divulgación Responsable**: Un dataset técnico debe ser interpretable tanto por un científico de datos como por un tomador de decisiones o consumidor común. Explicar el contexto del dato (mayoreo vs. menudeo) es tan vital como limpiar los nulos.
+2. **Plotly para el biplot** (en lugar de Matplotlib/Seaborn): Plotly genera HTML interactivo que se puede incrustar directamente en el tablero sin servidor backend. El usuario puede hacer zoom y ver etiquetas de mercado sin necesidad de conocimientos técnicos.
+
+3. **Test de Mardia implementado desde cero con SciPy** (en lugar de statsmodels `test_normality`): La función de statsmodels tenía una API inestable entre versiones. Implementar el test directamente con operaciones matriciales de NumPy garantiza reproducibilidad y portabilidad.
+
+4. **Automatización GitHub Actions (lunes 14:00 UTC)**: Se eligió el lunes porque las centrales de abasto publican cotizaciones de la semana anterior los primeros días de la semana. El flujo ejecuta extracción, pipeline, pronóstico, análisis multivariado y tablero sin que el usuario toque la consola.
+
+---
+
+## 4. ¿Qué salió mal y cómo lo corregimos?
+
+| Defecto | Fase de detección | Corrección |
+|---|---|---|
+| El import `from plotly...` en `tablero.py` rompía los tests unitarios existentes porque plotly no estaba en `requirements-e3.txt` | Pruebas | Se mantuvo la importación de plotly dentro del módulo `laboratorio/multivariado.py` y el tablero solo llama a ese módulo; se agregó plotly como dependencia opcional. |
+| `tablero.py` tenía un import de módulo inexistente (`from src.transformadores.multivariado import...`) que quedó de una refactorización a mitad de sesión | Código | Se eliminó el import fantasma y se reemplazó por la función local `_seccion_multivariado()` que carga el JSON de resultados precomputados. |
+| MANOVA de statsmodels generaba error al intentar parsear la tabla de resultados con columnas con nombres en español | Pruebas | Se usó búsqueda de subcadena (`str.contains("Wilks", case=False)`) en lugar de índice exacto para acceder a los estadísticos. |
+| El Q-Q plot de Mahalanobis usaba `chi2.ppf` con `p=8` hardcodeado; cuando las variables disponibles variaban, el gráfico era incorrecto | Código (revisión) | Se parametrizó `p = len(vars_ok)` para usar el número real de variables disponibles en la ejecución. |
+
+---
+
+## 5. ¿Qué aprendimos de cada materia?
+
+**Análisis Estadístico:** La estadística multivariada revela patrones invisibles en análisis univariados. El biplot demuestra que los precios en las centrales de abasto forman un "índice único" (PC1 carga igual en precio mínimo, máximo y frecuente), mientras que clima y tipo de cambio forman otro eje independiente (PC2). Esto tiene sentido económico: el precio del aguacate responde igual en sus tres medidas porque el mercado es homogéneo en cada semana, pero la presión de oferta (clima) y la presión de costos (dólar) son ortogonales entre sí.
+
+**Calidad:** La retrospectiva PSP con datos reales (21.25 horas de registro en 4 entregas) demuestra que nuestra exactitud de estimación mejoró de +35% a +15% de error. Las revisiones de código cortas (< 15 min) no detectaron defectos de configuración que sí detectaron las pruebas automáticas: esto justifica las puertas de calidad automáticas (pandera + CI) como compensación a revisiones informales.
+
+**Ingeniería de Datos:** La optimización del pipeline (41% más rápido, 97.1% menos almacenamiento en Parquet) demuestra que el formato de serialización importa tanto como el algoritmo. La automatización GitHub Actions convierte el observatorio en un producto, no en un ejercicio: los datos se actualizan solos cada lunes sin que el usuario intervenga.
+
+---
 
 ## 6. Evidencias
 
-- Pipeline Optimizado: [`pipeline/e3.py`](../pipeline/e3.py)
-- Benchmark Formal: [`tools/benchmark_optimizacion.py`](../tools/benchmark_optimizacion.py)
-- Dataset Curado CSV: [`data/curado/precios_aguacate_mexico.csv`](../data/curado/precios_aguacate_mexico.csv)
-- Dataset Curado Parquet: [`data/curado/precios_aguacate_mexico.parquet`](../data/curado/precios_aguacate_mexico.parquet)
-- Datasheet for Datasets: [`docs/E3/datasheet.md`](E3/datasheet.md)
-- Ficha de Entrega E3: [`docs/E3/ENTREGA.md`](E3/ENTREGA.md)
+| Artefacto | Ruta en el repositorio |
+|---|---|
+| Módulo multivariado completo | [`laboratorio/multivariado.py`](../laboratorio/multivariado.py) |
+| Resultados JSON (PCA, MANOVA, Mardia) | [`data/oro/multivariado/resultados_multivariados.json`](../data/oro/multivariado/resultados_multivariados.json) |
+| Biplot PCA interactivo | [`data/oro/multivariado/biplot_pca.html`](../data/oro/multivariado/biplot_pca.html) |
+| Q-Q Mahalanobis | [`data/oro/multivariado/qq_mahalanobis.html`](../data/oro/multivariado/qq_mahalanobis.html) |
+| Sedimentación PCA | [`data/oro/multivariado/sedimentacion_pca.html`](../data/oro/multivariado/sedimentacion_pca.html) |
+| Tablero con sección multivariada | [`data/oro/pronostico/tablero.html`](../data/oro/pronostico/tablero.html) · [GitHub Pages](https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/) |
+| Modelos de proceso + Sello TDL | [`docs/E3/modelos-proceso-sello-tdl.md`](E3/modelos-proceso-sello-tdl.md) |
+| Retrospectiva PSP E0–E3 | [`docs/E3/retrospectiva-psp.md`](E3/retrospectiva-psp.md) |
+| Pipeline optimizado E3 | [`pipeline/e3.py`](../pipeline/e3.py) |
+| Flujo de automatización semanal | [`.github/workflows/actualizacion-automatica.yml`](../.github/workflows/actualizacion-automatica.yml) |
+| Dataset publicado CSV | [`data/curado/precios_aguacate_mexico.csv`](../data/curado/precios_aguacate_mexico.csv) |
+| Dataset publicado Parquet | [`data/curado/precios_aguacate_mexico.parquet`](../data/curado/precios_aguacate_mexico.parquet) |
+| Datasheet técnico | [`docs/E3/datasheet.md`](E3/datasheet.md) |
+
+---
 
 ## Uso de IA generativa
 
-Antigravity (Gemini) asistió en el diseño de los scripts de vectorización, la estructuración del benchmark cuantitativo y la redacción de la ficha técnica bajo el estándar Datasheet for Datasets. Cada integrante revisó y validó los resultados cuantitativos y la veracidad de los datos en el repositorio.
+Antigravity (Gemini) asistió en el diseño del módulo multivariado (implementación del test de Mardia desde cero, generación del biplot con Plotly), la integración de la sección en el tablero HTML, la redacción de la tabla comparativa de modelos de proceso y la retrospectiva PSP. Aldo revisó y validó los estadísticos contra los resultados del JSON, y Luis revisó la coherencia de los valores PSP con los registros reales de las hojas de tiempo.
