@@ -1,0 +1,272 @@
+{
+  "periodo": "2023-11 a 2026-11",
+  "meses_observados": 37,
+  "indice_por_mes": {
+    "enero": {
+      "promedio": 84.1,
+      "minimo": 82.0,
+      "maximo": 85.3,
+      "anios": 3
+    },
+    "febrero": {
+      "promedio": 82.4,
+      "minimo": 75.5,
+      "maximo": 88.6,
+      "anios": 3
+    },
+    "marzo": {
+      "promedio": 88.4,
+      "minimo": 79.2,
+      "maximo": 99.7,
+      "anios": 3
+    },
+    "abril": {
+      "promedio": 96.3,
+      "minimo": 88.5,
+      "maximo": 108.2,
+      "anios": 3
+    },
+    "mayo": {
+      "promedio": 106.9,
+      "minimo": 98.1,
+      "maximo": 123.7,
+      "anios": 3
+    },
+    "junio": {
+      "promedio": 122.5,
+      "minimo": 112.8,
+      "maximo": 134.6,
+      "anios": 3
+    },
+    "julio": {
+      "promedio": 124.6,
+      "minimo": 113.8,
+      "maximo": 136.4,
+      "anios": 3
+    },
+    "agosto": {
+      "promedio": 116.1,
+      "minimo": 108.7,
+      "maximo": 129.8,
+      "anios": 3
+    },
+    "septiembre": {
+      "promedio": 105.6,
+      "minimo": 99.9,
+      "maximo": 117.2,
+      "anios": 3
+    },
+    "octubre": {
+      "promedio": 89.8,
+      "minimo": 80.9,
+      "maximo": 105.4,
+      "anios": 3
+    },
+    "noviembre": {
+      "promedio": 88.0,
+      "minimo": 79.5,
+      "maximo": 102.9,
+      "anios": 4
+    },
+    "diciembre": {
+      "promedio": 87.6,
+      "minimo": 79.8,
+      "maximo": 96.6,
+      "anios": 3
+    }
+  },
+  "mes_mas_caro": "julio",
+  "mes_mas_barato": "febrero",
+  "kruskal_wallis": {
+    "H": 25.4445234708393,
+    "p": 0.007843761606802068
+  },
+  "significativo": true,
+  "serie": [
+    {
+      "mes": "2023-11",
+      "precio": 46.0,
+      "indice": 102.9
+    },
+    {
+      "mes": "2023-12",
+      "precio": 45.0,
+      "indice": 96.6
+    },
+    {
+      "mes": "2024-01",
+      "precio": 42.0,
+      "indice": 85.3
+    },
+    {
+      "mes": "2024-02",
+      "precio": 40.0,
+      "indice": 75.5
+    },
+    {
+      "mes": "2024-03",
+      "precio": 44.22,
+      "indice": 79.2
+    },
+    {
+      "mes": "2024-04",
+      "precio": 51.0,
+      "indice": 88.5
+    },
+    {
+      "mes": "2024-05",
+      "precio": 58.0,
+      "indice": 98.9
+    },
+    {
+      "mes": "2024-06",
+      "precio": 67.5,
+      "indice": 112.8
+    },
+    {
+      "mes": "2024-07",
+      "precio": 83.33,
+      "indice": 136.4
+    },
+    {
+      "mes": "2024-08",
+      "precio": 81.25,
+      "indice": 129.8
+    },
+    {
+      "mes": "2024-09",
+      "precio": 75.5,
+      "indice": 117.2
+    },
+    {
+      "mes": "2024-10",
+      "precio": 70.0,
+      "indice": 105.4
+    },
+    {
+      "mes": "2024-11",
+      "precio": 60.0,
+      "indice": 88.0
+    },
+    {
+      "mes": "2024-12",
+      "precio": 60.5,
+      "indice": 86.4
+    },
+    {
+      "mes": "2025-01",
+      "precio": 60.0,
+      "indice": 84.9
+    },
+    {
+      "mes": "2025-02",
+      "precio": 61.67,
+      "indice": 88.6
+    },
+    {
+      "mes": "2025-03",
+      "precio": 68.0,
+      "indice": 99.7
+    },
+    {
+      "mes": "2025-04",
+      "precio": 72.22,
+      "indice": 108.2
+    },
+    {
+      "mes": "2025-05",
+      "precio": 80.0,
+      "indice": 123.7
+    },
+    {
+      "mes": "2025-06",
+      "precio": 75.83,
+      "indice": 120.0
+    },
+    {
+      "mes": "2025-07",
+      "precio": 70.0,
+      "indice": 113.8
+    },
+    {
+      "mes": "2025-08",
+      "precio": 65.0,
+      "indice": 108.7
+    },
+    {
+      "mes": "2025-09",
+      "precio": 57.89,
+      "indice": 99.9
+    },
+    {
+      "mes": "2025-10",
+      "precio": 45.0,
+      "indice": 80.9
+    },
+    {
+      "mes": "2025-11",
+      "precio": 42.25,
+      "indice": 79.5
+    },
+    {
+      "mes": "2025-12",
+      "precio": 40.0,
+      "indice": 79.8
+    },
+    {
+      "mes": "2026-01",
+      "precio": 40.0,
+      "indice": 82.0
+    },
+    {
+      "mes": "2026-02",
+      "precio": 39.5,
+      "indice": 83.0
+    },
+    {
+      "mes": "2026-03",
+      "precio": 40.0,
+      "indice": 86.3
+    },
+    {
+      "mes": "2026-04",
+      "precio": 41.88,
+      "indice": 92.3
+    },
+    {
+      "mes": "2026-05",
+      "precio": 44.0,
+      "indice": 98.1
+    },
+    {
+      "mes": "2026-06",
+      "precio": 60.0,
+      "indice": 134.6
+    },
+    {
+      "mes": "2026-07",
+      "precio": 55.56,
+      "indice": 123.5
+    },
+    {
+      "mes": "2026-08",
+      "precio": 50.0,
+      "indice": 109.9
+    },
+    {
+      "mes": "2026-09",
+      "precio": 46.1,
+      "indice": 99.9
+    },
+    {
+      "mes": "2026-10",
+      "precio": 39.0,
+      "indice": 83.1
+    },
+    {
+      "mes": "2026-11",
+      "precio": 38.89,
+      "indice": 81.6
+    }
+  ]
+}
