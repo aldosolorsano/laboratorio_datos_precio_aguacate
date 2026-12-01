@@ -11,7 +11,13 @@ data/oro/*
 !data/oro/optimizacion/*
 !data/oro/multivariado/
 !data/oro/multivariado/*
+!data/oro/experimento/
+!data/oro/experimento/*
 data/cuarentena/
 data/benchmark_base/
 data/benchmark_opt/
 data/benchmark_io/
+
+# Evidencia generada en local que no se versiona
+.coverage
+.pytest_cache/

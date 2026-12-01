@@ -1,13 +1,20 @@
 name: captura-bronce
+# Captura diaria de las fuentes por API (sin navegador). Cada ejecución queda en el
+# historial de Actions, que es la bitácora con la que se mide la disponibilidad
+# (tools/disponibilidad.py).
 on:
   schedule:
-    - cron: "0 12 * * *"   # diario 12:00 UTC
+    - cron: "0 12 * * *"   # diario 12:00 UTC (06:00 Colima)
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: escritura-repo
+  cancel-in-progress: false
 jobs:
   capturar:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,13 +22,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Open-Meteo
+      - name: Open-Meteo (clima en zonas productoras)
         run: python src/extractores/openmeteo.py
-      - name: Banxico
+      - name: Banxico SIE (tipo de cambio FIX)
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
         run: python src/extractores/banxico.py
-      - name: INEGI
+      - name: Mastodon (pulso social agregado)
+        run: python src/extractores/redes_sociales.py
+      - name: INEGI (se omite solo si no hay token)
         env:
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
           INEGI_INDICADOR: ${{ secrets.INEGI_INDICADOR }}
@@ -31,5 +40,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/bronce
-          git diff --cached --quiet || git commit -m "captura bronce $(date -u +%F)"
+          git diff --cached --quiet && exit 0
+          git commit -m "captura bronce $(date -u +%F)"
+          git pull --rebase
           git push

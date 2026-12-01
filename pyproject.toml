@@ -1,0 +1,30 @@
+[project]
+name = "observatorio-aguacate"
+version = "1.0.0"
+description = "Trusted Data Lab · Observatorio de precios mayoristas del aguacate Hass en México"
+requires-python = ">=3.11"
+license = { text = "MIT (código) · CC BY 4.0 (dataset curado)" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+    "ignore:.*ConvergenceWarning.*",
+]
+
+[tool.coverage.run]
+# Todo el código de producción del observatorio. Solo se omiten los scripts de
+# inspección manual de una sola vez (no forman parte del flujo automático).
+source = ["pipeline", "laboratorio", "src", "tools"]
+omit = [
+    "tools/inspeccionar_sniim.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.ruff]
+extend-exclude = [".venv", "docs", "data"]
