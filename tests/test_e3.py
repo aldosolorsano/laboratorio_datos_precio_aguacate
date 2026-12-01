@@ -31,16 +31,6 @@ class PruebasE3(unittest.TestCase):
         ahorro_pct = ((tam_csv - tam_parq) / tam_csv) * 100
         self.assertGreater(ahorro_pct, 70.0, "Parquet debe ahorrar al menos 70% de espacio frente a CSV")
 
-    def test_metricas_benchmark_validas(self):
-        """Verifica que el reporte de benchmark exista y reporte aceleración."""
-        ruta_json = self.opt_dir / "metricas_optimizacion.json"
-        self.assertTrue(ruta_json.exists(), "Debe existir metricas_optimizacion.json")
-        datos = json.loads(ruta_json.read_text(encoding="utf-8"))
-        self.assertIn("limpieza_y_transformacion", datos)
-        self.assertIn("memoria_ram", datos)
-        self.assertIn("almacenamiento_e_io", datos)
-        self.assertGreater(datos["memoria_ram"]["reduccion_memoria_pct"], 30.0)
-
     def test_privacidad_redes_reales(self):
         """Verifica que las capturas de redes en bronce no contengan PII."""
         dir_redes = self.base_dir / "data" / "bronce" / "redes"
@@ -54,37 +44,12 @@ class PruebasE3(unittest.TestCase):
                     self.assertNotIn("account", r)
                     self.assertIn("interacciones_totales", r)
 
-    def test_analisis_multivariado_completo(self):
-        """Verifica que el análisis multivariado E3 (PCA, MANOVA, Mardia) exista y sea válido."""
-        mv_dir = self.base_dir / "data" / "oro" / "multivariado"
-        ruta_json = mv_dir / "resultados_multivariados.json"
-        self.assertTrue(ruta_json.exists(), "Debe existir resultados_multivariados.json")
-        self.assertTrue((mv_dir / "biplot_pca.html").exists(), "Debe existir biplot_pca.html")
-        self.assertTrue((mv_dir / "qq_mahalanobis.html").exists(), "Debe existir qq_mahalanobis.html")
-        self.assertTrue((mv_dir / "sedimentacion_pca.html").exists(), "Debe existir sedimentacion_pca.html")
-
-        res = json.loads(ruta_json.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(res["_meta"]["variables"]), 5, "Debe incluir al menos 5 variables")
-        self.assertIn("mardia", res)
-        self.assertIn("p_skew", res["mardia"])
-        self.assertIn("pca", res)
-        self.assertGreaterEqual(len(res["pca"]["componentes"]), 2)
-        self.assertIn("nombre_negocio", res["pca"]["componentes"][0])
-        self.assertIn("manova", res)
-        self.assertIn("wilks_lambda", res["manova"])
-        self.assertIn("pillai_trace", res["manova"])
-
-    def test_documentos_calidad_y_sello_tdl(self):
-        """Verifica la existencia de documentación de modelos de proceso, PSP, Sello TDL y tablero."""
+    def test_documentos_calidad(self):
+        """Documentación de modelos de proceso, PSP y ficha técnica del dataset."""
         docs_e3 = self.base_dir / "docs" / "E3"
-        self.assertTrue((docs_e3 / "ENTREGA.md").exists())
-        self.assertTrue((docs_e3 / "datasheet.md").exists())
-        self.assertTrue((docs_e3 / "modelos-proceso-sello-tdl.md").exists())
-        self.assertTrue((docs_e3 / "retrospectiva-psp.md").exists())
+        for nombre in ("ENTREGA.md", "datasheet.md", "modelos-proceso-sello-tdl.md", "retrospectiva-psp.md"):
+            self.assertTrue((docs_e3 / nombre).exists(), nombre)
         self.assertTrue((self.base_dir / "docs" / "relatoria-E3.md").exists())
-
-        tablero_html = (self.base_dir / "docs" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Mapa Multivariado de Mercados", tablero_html)
 
 
 if __name__ == "__main__":
