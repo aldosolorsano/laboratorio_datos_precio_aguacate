@@ -57,6 +57,7 @@ jobs:
       - name: "6. Pronósticos y análisis multivariado"
         run: |
           python -m laboratorio.pronostico
+          python -m laboratorio.estacionalidad
           python -m laboratorio.multivariado
 
       - name: "7. Tablero"

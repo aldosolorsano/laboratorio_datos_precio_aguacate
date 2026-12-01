@@ -39,6 +39,7 @@ jobs:
       - name: Laboratorio estadístico (pronóstico y multivariado)
         run: |
           python -m laboratorio.pronostico
+          python -m laboratorio.estacionalidad
           python -m laboratorio.multivariado
 
       - name: Tablero
