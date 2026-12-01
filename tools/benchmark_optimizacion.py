@@ -10,10 +10,8 @@ Salida: data/oro/optimizacion/metricas_optimizacion.json
 """
 
 import json
-import os
 import sys
 import time
-import tracemalloc
 from pathlib import Path
 
 import pandas as pd
@@ -21,8 +19,8 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from pipeline.e1 import limpiar as limpiar_base
-from pipeline.e3 import limpiar_optimizado, ejecutar as ejecutar_e3
+from pipeline.e1 import limpiar as limpiar_base  # noqa: E402
+from pipeline.e3 import limpiar_optimizado  # noqa: E402
 
 
 def ejecutar_benchmark(bronce: Path, salida: Path) -> dict:

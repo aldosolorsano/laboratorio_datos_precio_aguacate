@@ -22,16 +22,15 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from collections import Counter
 
-import numpy as np
 import pandas as pd
+import pandera.pandas as pa
 
 # Módulos del observatorio
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools.perfilar_sniim import MERCADOS, kilos, leer_capturas
-from src.transformadores.integrar_redes import ejecutar as ejecutar_redes
-from src.transformadores.integrar_reddit import ejecutar as ejecutar_reddit
+from pipeline.e1 import ESQUEMA  # noqa: E402  (misma puerta de calidad que E1)
+from src.transformadores.integrar_redes import ejecutar as ejecutar_redes  # noqa: E402
+from tools.perfilar_sniim import PRECIO, kilos, leer_capturas  # noqa: E402
 
 
 CLAVE = ["fecha", "presentacion", "origen", "mercado"]
@@ -72,64 +71,90 @@ def extraer_fecha_ingesta(ruta_archivo: str) -> str:
     return m.group(1) if m else ""
 
 
+COLUMNAS_CUARENTENA = [*CLAVE, "minimo_orig", "maximo_orig", "frecuente_orig",
+                       "observaciones", "archivo_sniim", "motivo"]
+
+
 def limpiar_optimizado(bronce: Path) -> tuple[pd.DataFrame, pd.DataFrame, int]:
-    """Limpia y transforma cotizaciones SNIIM aplicando vectorización."""
+    """Limpia cotizaciones SNIIM con operaciones vectorizadas y la puerta pandera.
+
+    1. Conversión vectorizada: texto → número y caja → kilogramos en columnas completas.
+    2. Puerta de calidad 1 (la misma de E1, ``pipeline.e1.ESQUEMA``): tipos, rangos,
+       unicidad de la clave y regla mínimo ≤ frecuente ≤ máximo.
+    3. Todo registro rechazado va a cuarentena con su motivo; nada se borra en silencio.
+    4. Solo después de validar se reduce memoria (float32 y category).
+    """
     _, cotizaciones, total_filas = leer_capturas(bronce / "sniim", solo_completas=True)
-    claves = Counter(fila[:4] for fila in cotizaciones)
-    
-    registros_validos = []
-    rechazos = []
-    
-    for fila, ruta in cotizaciones.items():
-        fecha_str, presentacion, origen, mercado, min_str, max_str, frec_str, obs = fila
-        archivo = ruta.relative_to(bronce).as_posix()
-        
+    crudo = pd.DataFrame(
+        list(cotizaciones.keys()),
+        columns=[*CLAVE, "minimo_orig", "maximo_orig", "frecuente_orig", "observaciones"],
+    )
+    crudo["archivo_sniim"] = [r.relative_to(bronce).as_posix() for r in cotizaciones.values()]
+    if crudo.empty:
+        return (pd.DataFrame(columns=CLAVE + PRECIOS + ["archivo_sniim"]),
+                pd.DataFrame(columns=COLUMNAS_CUARENTENA), 0)
+
+    motivo = pd.Series("", index=crudo.index)
+
+    def marcar(mascara, texto):
+        motivo.loc[mascara & motivo.eq("")] = texto
+
+    # Peso de la presentación: se resuelve una vez por presentación distinta.
+    pesos = {}
+    for presentacion in crudo["presentacion"].unique():
         try:
-            peso = kilos(presentacion)
-            min_val = float(min_str.replace(",", "")) / peso
-            max_val = float(max_str.replace(",", "")) / peso
-            frec_val = float(frec_str.replace(",", "")) / peso
-            
-            if not (0 < min_val <= frec_val <= max_val):
-                raise ValueError("Inconsistencia en orden de precios: minimo <= frecuente <= maximo")
-            
-            if claves[fila[:4]] > 1:
-                raise ValueError("Clave duplicada con valores contradictorios")
-            
-            # Fecha ISO YYYY-MM-DD
-            d, m, y = fecha_str.split("/")
-            fecha_iso = f"{y}-{m.zfill(2)}-{d.zfill(2)}"
-            
-            registros_validos.append((
-                fecha_iso, presentacion, origen, mercado,
-                min_val, max_val, frec_val, archivo
-            ))
-        except Exception as error:
-            rechazos.append([*fila, archivo, str(error)])
-            
-    # Creación del DataFrame con tipos de datos de alta eficiencia
-    df = pd.DataFrame(
-        registros_validos,
-        columns=CLAVE + PRECIOS + ["archivo_sniim"]
-    )
-    
-    # Aplicar tipos optimizados
-    df["minimo_mxn_kg"] = df["minimo_mxn_kg"].astype("float32")
-    df["maximo_mxn_kg"] = df["maximo_mxn_kg"].astype("float32")
-    df["frecuente_mxn_kg"] = df["frecuente_mxn_kg"].astype("float32")
-    df["presentacion"] = df["presentacion"].astype("category")
-    df["origen"] = df["origen"].astype("category")
-    df["mercado"] = df["mercado"].astype("category")
-    
-    df = df.sort_values(CLAVE).reset_index(drop=True)
-    
-    cuarentena = pd.DataFrame(
-        rechazos,
-        columns=[*CLAVE, "minimo_orig", "maximo_orig", "frecuente_orig", "observaciones", "archivo_sniim", "motivo"]
-    )
-    
+            pesos[presentacion] = float(kilos(presentacion))
+        except ValueError:
+            pesos[presentacion] = float("nan")
+    peso = crudo["presentacion"].map(pesos)
+    marcar(peso.isna(), "presentación sin peso explícito")
+
+    precios = {}
+    for destino, origen in zip(PRECIOS, ("minimo_orig", "maximo_orig", "frecuente_orig")):
+        texto = crudo[origen].astype(str)
+        formato_ok = texto.str.fullmatch(PRECIO.pattern)
+        marcar(~formato_ok, "formato o valor faltante en los precios")
+        precios[destino] = pd.to_numeric(texto.str.replace(",", "", regex=False),
+                                         errors="coerce") / peso
+
+    fecha = pd.to_datetime(crudo["fecha"], format="%d/%m/%Y", errors="coerce")
+    marcar(fecha.isna(), "fecha inválida")
+
+    duplicada = crudo.duplicated(CLAVE, keep=False)
+    marcar(duplicada, "cotizaciones distintas con la misma clave")
+
+    candidatos = pd.DataFrame({
+        "fecha": fecha.dt.strftime("%Y-%m-%d"),
+        "presentacion": crudo["presentacion"],
+        "origen": crudo["origen"],
+        "mercado": crudo["mercado"],
+        **precios,
+        "archivo_sniim": crudo["archivo_sniim"],
+    })
+    aptos = motivo.eq("")
+
+    # Puerta de calidad 1: pandera (perezosa, para reunir todos los motivos).
+    plata = candidatos[aptos]
+    try:
+        ESQUEMA.validate(plata, lazy=True)
+    except pa.errors.SchemaErrors as error:
+        por_fila: dict = {}
+        for caso in error.failure_cases.itertuples():
+            if pd.notna(caso.index):
+                por_fila.setdefault(caso.index, set()).add(str(caso.check))
+        for fila, reglas in por_fila.items():
+            motivo.at[fila] = ", ".join(sorted(reglas))
+        aptos = motivo.eq("")
+        plata = ESQUEMA.validate(candidatos[aptos])
+
+    cuarentena = crudo.loc[~aptos].assign(motivo=motivo[~aptos])[COLUMNAS_CUARENTENA]
+    df = plata.astype({
+        "minimo_mxn_kg": "float32", "maximo_mxn_kg": "float32", "frecuente_mxn_kg": "float32",
+        "presentacion": "category", "origen": "category", "mercado": "category",
+    }).sort_values(CLAVE).reset_index(drop=True)
+
     repetidas = total_filas - len(cotizaciones)
-    return df, cuarentena, repetidas
+    return df, cuarentena.reset_index(drop=True), repetidas
 
 
 def integrar_optimizado(plata: pd.DataFrame, bronce: Path) -> pd.DataFrame:
@@ -195,48 +220,30 @@ def integrar_optimizado(plata: pd.DataFrame, bronce: Path) -> pd.DataFrame:
 
 
 def integrar_redes_sociales(oro: pd.DataFrame, salida: Path, bronce: Path) -> pd.DataFrame:
-    """Integra métricas reales de redes sociales (Mastodon real API y Reddit)."""
+    """Une el pulso social diario (Mastodon) por fecha.
+
+    Dentro de la ventana observada por la captura, un día sin publicaciones vale 0;
+    fuera de ella el valor queda nulo (no observado). Reddit se descartó en E2 por
+    falta de capturas verificables, así que ya no aporta columnas vacías al dataset.
+    """
     bronce_redes = bronce / "redes"
+    redes_oro = pd.DataFrame()
     if bronce_redes.exists() and list(bronce_redes.glob("redes_aguacate_*.json")):
         _, redes_oro = ejecutar_redes(bronce_redes, salida)
-    else:
-        redes_oro = pd.DataFrame()
-        
-    # También verificar si existen métricas de Reddit en oro
-    ruta_reddit_oro = salida / "oro" / "reddit_metricas_diarias.csv"
-    reddit_oro = pd.read_csv(ruta_reddit_oro) if ruta_reddit_oro.exists() else pd.DataFrame()
-    
-    oro_final = oro.copy()
-    
-    if not redes_oro.empty:
-        redes_oro["fecha"] = redes_oro["fecha"].astype(str)
-        oro_final = oro_final.merge(
-            redes_oro[["fecha", "menciones_redes", "interacciones_totales", "favoritos_total", "compartidos_total", "archivo_redes"]],
-            on="fecha",
-            how="left"
-        )
-    else:
-        oro_final["menciones_redes"] = 0
-        oro_final["interacciones_totales"] = 0
-        oro_final["favoritos_total"] = 0
-        oro_final["compartidos_total"] = 0
-        oro_final["archivo_redes"] = None
-        
-    if not reddit_oro.empty:
-        reddit_oro["fecha"] = reddit_oro["fecha"].astype(str)
-        cols_r = [c for c in ["fecha", "posts_mencionando_aguacate", "score_total", "score_promedio", "comentarios_total", "ratio_positivo_promedio", "archivo_reddit"] if c in reddit_oro.columns]
-        oro_final = oro_final.merge(
-            reddit_oro[cols_r],
-            on="fecha",
-            how="left"
-        )
-    else:
-        oro_final["posts_mencionando_aguacate"] = None
-        oro_final["score_total"] = None
-        oro_final["ratio_positivo_promedio"] = None
-        oro_final["archivo_reddit"] = None
+    if redes_oro.empty:
+        return oro.assign(menciones_redes=pd.NA, interacciones_totales=pd.NA, archivo_redes=pd.NA)
+    redes_oro["fecha"] = redes_oro["fecha"].astype(str)
+    return oro.merge(redes_oro[["fecha", "menciones_redes", "interacciones_totales", "archivo_redes"]],
+                     on="fecha", how="left", validate="many_to_one")
 
-    return oro_final
+
+def trazabilidad_pct(oro: pd.DataFrame, bronce: Path) -> float:
+    """% de filas de oro cuyo HTML de origen existe en bronce y tienen fecha de ingesta."""
+    if oro.empty:
+        return 0.0
+    existe = {ruta: (bronce / ruta).exists() for ruta in oro["archivo_sniim"].dropna().unique()}
+    ok = oro["archivo_sniim"].map(existe).fillna(False).astype(bool) & oro["ingesta_bronce_fecha"].ne("")
+    return round(100 * float(ok.mean()), 2)
 
 
 def construir_linaje_e3(bronce: Path, salida: Path, df_oro: pd.DataFrame) -> dict:
@@ -338,7 +345,9 @@ def ejecutar(bronce: Path, salida: Path) -> pd.DataFrame:
         "filas_totales_curadas": len(oro_completo),
         "mercados_cubiertos": int(oro_completo["mercado"].nunique()),
         "dias_observados": int(oro_completo["fecha"].nunique()),
-        "trazabilidad_bronce_oro_pct": 100.0,
+        "rechazos_cuarentena": len(cuarentena),
+        "motivos_cuarentena": cuarentena["motivo"].value_counts().to_dict(),
+        "trazabilidad_bronce_oro_pct": trazabilidad_pct(oro_completo, bronce),
         "metricas_rendimiento": {
             "tiempo_ejecucion_segundos": round(tiempo_total, 3),
             "memoria_dataframe_ram_mb": round(memoria_mb, 2),
