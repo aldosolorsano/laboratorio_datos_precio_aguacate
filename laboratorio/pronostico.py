@@ -175,8 +175,11 @@ def intervalos(nombre: str, ajuste, pasos: int) -> pd.DataFrame:
         bandas = futuro.conf_int(alpha=ALFA)
         return pd.DataFrame({"precio": futuro.predicted_mean,
                              "inferior_95": bandas.iloc[:, 0], "superior_95": bandas.iloc[:, 1]})
+    # statsmodels no respeta random_state con errores bootstrap: usa el generador
+    # global de numpy. Se fija también para que el resultado sea reproducible.
+    np.random.seed(SEMILLA)
     sim = ajuste.simulate(pasos, repetitions=2000, error="add",
-                          random_errors="bootstrap", random_state=SEMILLA)
+                          random_errors="bootstrap", random_state=np.random.RandomState(SEMILLA))
     return pd.DataFrame({"precio": ajuste.forecast(pasos),
                          "inferior_95": sim.quantile(ALFA / 2, axis=1),
                          "superior_95": sim.quantile(1 - ALFA / 2, axis=1)})

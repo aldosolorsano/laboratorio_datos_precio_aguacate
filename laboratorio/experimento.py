@@ -173,12 +173,29 @@ def supuestos(modelo, grupos: pd.Series) -> dict:
     }
 
 
-def analizar_2k(datos: pd.DataFrame, factores: list[str], respuesta: str) -> dict:
-    """ANOVA de efectos fijos con bloques; respuesta en log si mejora los supuestos."""
+def efectos_en_segundos(datos: pd.DataFrame, factores: list[str]) -> dict:
+    """Efecto principal = media en nivel alto − media en nivel bajo, en segundos."""
+    return {f: float(datos.loc[datos[f] == 1, "tiempo_s"].mean() - datos.loc[datos[f] == -1, "tiempo_s"].mean())
+            for f in factores}
+
+
+def analizar_2k(datos: pd.DataFrame, factores: list[str], respuesta: str,
+                fraccionado: bool = False) -> dict:
+    """ANOVA de efectos fijos con bloques; escala elegida por los supuestos.
+
+    En el 2⁴⁻¹ solo son estimables los efectos principales y una interacción doble
+    por cada par de alias (AB=CD, AC=BD, AD=BC); ajustar todas las interacciones
+    duplicaría términos idénticos.
+    """
     datos = datos.copy()
     datos["log_t"] = np.log(datos[respuesta])
     grupos = datos[factores].astype(str).agg("".join, axis=1)
-    termino = " * ".join(f"C({f}, Sum)" for f in factores)
+    if fraccionado:
+        a = factores[0]
+        termino = " + ".join([f"C({f}, Sum)" for f in factores]
+                             + [f"C({a}, Sum):C({f}, Sum)" for f in factores[1:]])
+    else:
+        termino = " * ".join(f"C({f}, Sum)" for f in factores)
     resultados = {}
     for etiqueta, y in (("original", respuesta), ("log", "log_t")):
         m = ols(f"{y} ~ {termino} + C(bloque)", data=datos).fit()
@@ -193,7 +210,7 @@ def analizar_2k(datos: pd.DataFrame, factores: list[str], respuesta: str) -> dic
     modelo, sup = resultados[usar]
     tabla = anova_lm(modelo, typ=2)
     efectos = {}
-    for r in range(1, len(factores) + 1):
+    for r in range(1, (2 if fraccionado else len(factores)) + 1):
         for combo in itertools.combinations(factores, r):
             signo = datos[list(combo)].prod(axis=1)
             y = datos["log_t" if usar == "log" else respuesta]
@@ -274,7 +291,7 @@ def ejecutar(replicas: int = 3, confirmaciones: int = 5, muestra: Path = MUESTRA
         dfrac = ejecutar_diseno(frac, 2, archivos, referencia, tmp, "2^(4-1)", rng)
 
         a3 = analizar_2k(d3, fac3, "tiempo_s")
-        afrac = analizar_2k(dfrac, fac4, "tiempo_s")
+        afrac = analizar_2k(dfrac, fac4, "tiempo_s", fraccionado=True)
         optimo = a3["optimo"]
         cfg = {f: NIVELES[f][optimo[f]] for f in fac3}
         conf = [corrida(archivos, cfg["procesos"], cfg["parser"], cfg["formato"], "float64",
@@ -308,7 +325,7 @@ def ejecutar(replicas: int = 3, confirmaciones: int = 5, muestra: Path = MUESTRA
         grafica_interaccion(d2, "procesos", "parser",
                             "Dos factores: procesos (4 niveles) × parser", out / "interaccion_dos_factores.html")
 
-        efectos_frac = {e: afrac["efectos"].get(e) for e in fac3}
+        efectos_frac = efectos_en_segundos(dfrac, fac4)
         resultados = {
             "_meta": {
                 "generado_utc": pd.Timestamp.now(tz="UTC").isoformat(),
@@ -326,8 +343,13 @@ def ejecutar(replicas: int = 3, confirmaciones: int = 5, muestra: Path = MUESTRA
                 "alias": alias_2k1(),
                 "corridas_completo": 16, "corridas_fraccionado": 8,
                 "ahorro_pct": 50.0,
-                "efectos_principales_fraccionado": efectos_frac,
-                "efectos_principales_2k": {e: a3["efectos"][e] for e in fac3},
+                "efectos_principales_fraccionado_s": efectos_frac,
+                "efectos_principales_2k_s": efectos_en_segundos(d3, fac3),
+                "nota_comparacion": (
+                    "Efectos en segundos (media en nivel alto − media en nivel bajo). En el "
+                    "2⁴⁻¹ cada efecto principal está confundido con una interacción triple "
+                    "(A=BCD…); si esas triples no son despreciables, el fraccionado sesga "
+                    "los efectos principales."),
                 "analisis_fraccionado": afrac,
             },
             "confirmacion": confirmacion,
