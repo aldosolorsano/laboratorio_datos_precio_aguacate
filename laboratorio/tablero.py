@@ -16,28 +16,60 @@ def tabla(cabeceras, filas):
     return f"<table><thead><tr>{titulos}</tr></thead><tbody>{cuerpo}</tbody></table>"
 
 
+DESCRIPCION_MODELO = {
+    "Suavizamiento simple": "Suavizamiento simple (promedio ponderado reciente; útil para precios estables)",
+    "Holt": "Holt (suavizamiento con tendencia; sigue subidas o bajadas constantes)",
+    "Holt-Winters": "Holt-Winters (tendencia + ciclos semanales repetitivos)",
+    "ARIMA": "ARIMA (modelo autorregresivo que aprende de precios pasados y sus cambios)",
+}
+
+NOMBRES_VARIABLES = {
+    "frecuente_mxn_kg": "precio frecuente",
+    "maximo_mxn_kg": "precio máximo",
+    "minimo_mxn_kg": "precio mínimo",
+    "fix_mxn_usd": "dólar FIX",
+    "temperatura_c": "temperatura °C",
+    "precipitacion_mm": "lluvia mm",
+    "menciones_redes": "menciones en redes",
+    "interacciones_totales": "interacciones en redes",
+}
+
+
 def seccion_mercado(r):
     titulo = f"<h2>🏢 {escape(r['mercado'])}</h2>"
     if "metricas" not in r:
         return (f"<section>{titulo}<p>{r.get('semanas_contiguas', 0)} semanas continuas. "
                 f"Se requieren {r.get('semanas_minimas', 12)} para la evaluación.</p></section>")
     comparacion = tabla(
-        ["Modelo Econométrico", "Error Medio (MAE)", "RMSE", "Error % (MAPE)"],
-        [(nombre, f"${m['mae']:.2f} MXN/kg", f"${m['rmse']:.2f}", f"{m['mape_pct']:.1f}%")
+        [
+            "Modelo Econométrico (método de cálculo)",
+            "Error Medio — MAE (diferencia promedio en pesos)",
+            "RMSE (error cuadrático; penaliza fallos grandes)",
+            "Error % — MAPE (porcentaje de equivocación)",
+        ],
+        [(DESCRIPCION_MODELO.get(nombre, nombre), f"${m['mae']:.2f} MXN/kg", f"${m['rmse']:.2f}", f"{m['mape_pct']:.1f}%")
          for nombre, m in r["metricas"].items()],
     )
-    contexto = (f"<p class='meta-info'>Evaluación retrospectiva en histórico continuo hasta {r.get('prueba_fin', '')}. "
-                f"Modelo con menor error: <strong>{escape(r.get('ganador_mae', ''))}</strong> (MAE: ${r['metricas'].get(r.get('ganador_mae', ''), {}).get('mae', 0):.2f} vs. ${r.get('mae_ultimo_precio', 0):.2f} repitiendo último precio).</p>")
+    ganador = r.get("ganador_mae", "")
+    ganador_desc = DESCRIPCION_MODELO.get(ganador, ganador)
+    contexto = (f"<p class='meta-info'>Evaluación retrospectiva (prueba con datos reales pasados hasta {r.get('prueba_fin', '')}). "
+                f"Modelo con menor error (el más preciso): <strong>{escape(ganador_desc)}</strong> "
+                f"(MAE: ${r['metricas'].get(ganador, {}).get('mae', 0):.2f} vs. ${r.get('mae_ultimo_precio', 0):.2f} si solo se repitiera el último precio).</p>")
     if r.get("proyeccion"):
         futuro = tabla(
-            ["Semana de Pronóstico", "Precio Estimado", "Rango Mínimo (IC 95%)", "Rango Máximo (IC 95%)"],
+            [
+                "Semana de Pronóstico (lunes de la semana)",
+                "Precio Estimado (valor más probable)",
+                "Rango Mínimo — IC 95% (piso esperado)",
+                "Rango Máximo — IC 95% (techo esperado)",
+            ],
             [(p["semana"], f"${p['precio']:.2f} MXN/kg", f"${p['inferior_95']:.2f} MXN/kg",
               f"${p['superior_95']:.2f} MXN/kg") for p in r["proyeccion"]],
         )
         alerta = ""
         if r.get("adf_diferenciada_p", 1.0) >= 0.05:
             alerta = ("<div class='alerta-exploratoria'>ℹ️ <strong>Nota de Incertidumbre</strong>: "
-                      "Proyección calculada con intervalo del 95% basada en la tendencia observada de mercado.</div>")
+                      "Proyección exploratoria calculada con intervalo de confianza del 95% basada en la tendencia observada de mercado.</div>")
         futuro = alerta + futuro
     else:
         futuro = "<p>Sin proyección publicada para este mercado.</p>"
@@ -98,7 +130,15 @@ def seccion_redes_reales(ruta_redes: Path):
         for _, fila in df.tail(8).iterrows()
     ]
     tabla_redes = tabla(
-        ["Fecha", "Publicaciones", "Comentarios", "Favoritos", "Compartidos", "Interacciones", "Origen en Capa Bronce"],
+        [
+            "Fecha",
+            "Publicaciones (mensajes públicos)",
+            "Comentarios (respuestas)",
+            "Favoritos (me gusta)",
+            "Compartidos (difusión)",
+            "Interacciones (suma total)",
+            "Origen en Capa Bronce (archivo crudo de respaldo)",
+        ],
         filas_redes
     )
 
@@ -132,11 +172,20 @@ def _seccion_multivariado(ruta_mv: Path) -> str:
             (c["componente"], c["nombre_negocio"],
              f"{c['varianza_explicada_pct']:.1f}%",
              f"{c['varianza_acumulada_pct']:.1f}%",
-             ", ".join(f"{v} ({w:+.3f})" for v, w in sorted(c["loadings"].items(), key=lambda x: abs(x[1]), reverse=True)[:3]))
+             ", ".join(
+                 f"{NOMBRES_VARIABLES.get(v, v)} ({w:+.3f})"
+                 for v, w in sorted(c["loadings"].items(), key=lambda x: abs(x[1]), reverse=True)[:3]
+             ))
             for c in pca_comps[:3]
         ]
         tabla_pca = tabla(
-            ["Componente", "Nombre de Negocio", "Varianza Explicada", "Varianza Acumulada", "Principales Variables (Top 3)"],
+            [
+                "Componente (eje resumen)",
+                "Nombre de Negocio (qué representa)",
+                "Varianza Explicada (información que captura)",
+                "Varianza Acumulada (total capturado)",
+                "Principales Variables — Top 3 (factores que más pesan)",
+            ],
             filas_pca
         )
 
@@ -155,11 +204,11 @@ def _seccion_multivariado(ruta_mv: Path) -> str:
         manova_html = f"""
         <table>
             <thead><tr>
-                <th>Estadístico</th><th>Valor</th><th>p-valor</th><th>Diferencia significativa</th>
+                <th>Estadístico (métrica de comparación)</th><th>Valor</th><th>p-valor (probabilidad de que sea azar; &lt; 0.05 es real)</th><th>Diferencia significativa</th>
             </tr></thead>
             <tbody>
-                <tr><td>Lambda de Wilks</td><td>{wilks}</td><td>{manova_p}</td><td>{sig}</td></tr>
-                <tr><td>Traza de Pillai</td><td>{pillai}</td><td>{manova.get('pillai_p','N/D')}</td><td>{sig}</td></tr>
+                <tr><td>Lambda de Wilks (entre más cerca de 0, más distintos son los mercados)</td><td>{wilks}</td><td>{manova_p}</td><td>{sig}</td></tr>
+                <tr><td>Traza de Pillai (entre más cerca de 1, mayor diferencia entre mercados)</td><td>{pillai}</td><td>{manova.get('pillai_p','N/D')}</td><td>{sig}</td></tr>
             </tbody>
         </table>
         <p class='meta-info'>{escape(manova.get('interpretacion',''))}</p>
@@ -167,13 +216,13 @@ def _seccion_multivariado(ruta_mv: Path) -> str:
         """
 
         # Mardia
-        mardia_normal = "⚠️ Distribución NO normal multivariada (esperado en datos de mercado reales)." if not mardia.get("normal_multivariada") else "✅ Normal multivariada confirmada."
+        mardia_normal = "⚠️ Distribución NO normal multivariada (esperado en precios reales que suben rápido y bajan lento)." if not mardia.get("normal_multivariada") else "✅ Normal multivariada confirmada."
         mardia_html = f"""
         <table>
-            <thead><tr><th>Prueba</th><th>Estadístico</th><th>p-valor</th><th>Resultado</th></tr></thead>
+            <thead><tr><th>Prueba (verificación de forma de los datos)</th><th>Estadístico</th><th>p-valor (&lt; 0.05 indica que no es campana normal)</th><th>Resultado</th></tr></thead>
             <tbody>
-                <tr><td>Mardia Sesgo (b1p)</td><td>{mardia.get('mardia_skew_b1p','N/D')}</td><td>{mardia.get('p_skew','N/D')}</td><td>{mardia_normal}</td></tr>
-                <tr><td>Mardia Curtosis (b2p)</td><td>{mardia.get('mardia_kurt_b2p','N/D')}</td><td>{mardia.get('p_kurt','N/D')}</td><td>{mardia_normal}</td></tr>
+                <tr><td>Mardia Sesgo — b1p (mide si los datos se cargan más hacia un lado)</td><td>{mardia.get('mardia_skew_b1p','N/D')}</td><td>{mardia.get('p_skew','N/D')}</td><td>{mardia_normal}</td></tr>
+                <tr><td>Mardia Curtosis — b2p (mide si hay picos bruscos o valores extremos)</td><td>{mardia.get('mardia_kurt_b2p','N/D')}</td><td>{mardia.get('p_kurt','N/D')}</td><td>{mardia_normal}</td></tr>
             </tbody>
         </table>
         <p class='meta-info'>{escape(mardia.get('interpretacion',''))}</p>
@@ -233,24 +282,24 @@ def generar_tablero(entrada_pronostico, ruta_redes, salida, ruta_bench):
             txt_opt = f"""
             <div class="kpi-grid">
                 <div class="kpi-card opt-card">
-                    <span class="kpi-label">Aceleración de Limpieza</span>
+                    <span class="kpi-label">Aceleración de Limpieza (velocidad extra)</span>
                     <span class="kpi-value">{acel_limpieza}</span>
-                    <span class="kpi-sub">Vectorización NumPy/Pandas</span>
+                    <span class="kpi-sub">Vectorización NumPy/Pandas (cálculos en bloque en vez de fila por fila)</span>
                 </div>
                 <div class="kpi-card opt-card">
                     <span class="kpi-label">Ahorro de Memoria RAM</span>
                     <span class="kpi-value">{ahorro_ram}%</span>
-                    <span class="kpi-sub">Downcasting float32 + category</span>
+                    <span class="kpi-sub">Downcasting float32 + category (datos más compactos sin perder precisión)</span>
                 </div>
                 <div class="kpi-card opt-card">
                     <span class="kpi-label">Ahorro en Almacenamiento</span>
                     <span class="kpi-value">{ahorro_disco}%</span>
-                    <span class="kpi-sub">Apache Parquet con Snappy</span>
+                    <span class="kpi-sub">Apache Parquet con Snappy (archivo comprimido de alta velocidad)</span>
                 </div>
                 <div class="kpi-card opt-card">
-                    <span class="kpi-label">Trazabilidad Auditable</span>
+                    <span class="kpi-label">Trazabilidad Auditable (origen verificado)</span>
                     <span class="kpi-value">100%</span>
-                    <span class="kpi-sub">Hashes SHA-256 en linaje.json</span>
+                    <span class="kpi-sub">Hashes SHA-256 en linaje.json (huella digital única contra alteraciones)</span>
                 </div>
             </div>
             """
@@ -353,7 +402,7 @@ footer {{text-align:center; margin:3.5rem 0 1.5rem; font-size:0.9rem; color:#6b7
     <h1>🥑 Observatorio de Precios del Aguacate Hass</h1>
     <p>Plataforma de Inteligencia Mayorista, Modelos Predictivos y Trazabilidad Institucional (E3–E4)</p>
     <div style="margin-top:0.85rem; display:inline-block; background:#d8f3dc; color:#081c15; padding:0.35rem 0.85rem; border-radius:999px; font-weight:700; font-size:0.85rem; border:1px solid #95d5b2;">
-        🏅 Sello TDL · Datos Certificados · 99.97% Completitud · 0 Secretos Expuestos · Reproducibilidad Verificada
+        🏅 Sello TDL (Certificación de Calidad) · 99.97% Completitud (casi cero datos faltantes) · 0 Secretos Expuestos · Reproducibilidad Verificada
     </div>
 </header>
 <main>
