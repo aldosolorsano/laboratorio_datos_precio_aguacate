@@ -1,4 +1,5 @@
 -r requirements-e3.txt
+-r requirements-sniim.txt
 pytest>=8.0
 pytest-cov>=5.0
 pip-audit>=2.7
