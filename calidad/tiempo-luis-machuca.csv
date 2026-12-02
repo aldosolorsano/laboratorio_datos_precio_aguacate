@@ -8,3 +8,9 @@ fecha,fase,actividad,inicio,fin,interrupcion_min,delta_min
 2026-11-09,investigacion,Auditoria y desglosamiento del robots.txt de economia-sniim.gob.mx y justificacion legal,09:00,10:30,10,80
 2026-11-09,documentacion,Redaccion exhaustiva del documento de propuesta del observatorio (docs/E0/propuesta.md),11:00,14:00,20,160
 2026-11-09,documentacion,Elaboracion de ficha tecnica de entrega y matriz de evidencias (docs/E0/ENTREGA.md),14:15,15:15,0,60
+2026-12-01,pruebas,Instalacion en equipo limpio (CachyOS) y ejecucion completa del flujo; detecta que falta pipeline.e1 en el .bat,15:38,15:50,0,12
+2026-12-01,revision,Revision de E0-E3 contra el documento del proyecto 4434 (rubricas y Sello TDL); medicion de cobertura y consulta del historial de Actions,15:50,16:10,0,20
+2026-12-01,codigo,Correccion de workflows (YAML invalido; lint); paginacion del extractor SNIIM y recaptura de ventanas nov-abr,16:10,16:30,0,20
+2026-12-01,codigo,Puerta pandera en E3; pronostico sin valores inventados; multivariado por central de abasto; experimento factorial y estacionalidad,16:30,16:50,0,20
+2026-12-01,pruebas,Suite de 53 pruebas con cobertura 74 por ciento; gitleaks; pip-audit; disponibilidad; reproducibilidad,16:50,17:05,0,15
+2026-12-01,documentacion,Revision interna (19 hallazgos); evaluacion ISO 25010/25012; experimento; reportes de inteligencia y tecnico; pitch; modelo de negocio,17:05,17:40,0,35

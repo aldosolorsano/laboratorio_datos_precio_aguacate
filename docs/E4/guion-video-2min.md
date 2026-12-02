@@ -1,13 +1,12 @@
-# Guion de Video (2 minutos) · Portafolio y Plan B (Demo Day)
+# Guion del video (2 min) · portafolio y plan B del Demo Day
 
-**Duración objetivo:** 120 segundos exactos.
+**Grabación:** pantalla completa a 1080p, con OBS o el grabador del sistema. Voz en off de un integrante por bloque. Ejecutar `python demo.py` real durante la grabación, sin editar los tiempos de la terminal salvo cortes de espera.
 
----
-
-| Tiempo | Escena en pantalla | Narración |
+| Tiempo | Pantalla | Narración |
 |---|---|---|
-| **0:00 – 0:20** | Portada del tablero público (`docs/index.html`) con el **Sello TDL** visible | *"En México, los precios del aguacate Hass cambian cada semana y muchos mayoristas compran a ciegas. Creamos el Observatorio del Aguacate Hass: datos reales, demostración estadística y calidad certificada."* |
-| **0:20 – 0:45** | Código de `src/extractores/` + `pipeline/e3.py` y terminal corriendo | *"Capturamos automáticamente cotizaciones del SNIIM, tipo de cambio de Banxico, clima de Open-Meteo y publicaciones reales de Mastodon sin datos personales. Nuestro pipeline optimizado E3 procesa más de 15,000 registros en 2.6 segundos, ahorrando 59% de RAM y 97% de disco con Apache Parquet."* |
-| **0:45 – 1:15** | Tablero: pronósticos de 4 mercados y Biplot interactivo PCA | *"Evaluamos cuatro modelos estadísticos por su error real fuera de muestra, logrando pronósticos a 8 semanas con intervalos del 95%. Con MANOVA y Componentes Principales demostramos que las centrales de abasto difieren significativamente y resumimos 8 variables en un mapa visual comprensible."* |
-| **1:15 – 1:45** | Terminal ejecutando `python -m unittest discover -s tests -v` (19 OK) y `python demo.py` | *"Cada cambio pasa por puertas automáticas con Pandera y 19 pruebas unitarias en GitHub Actions. Además, el flujo semanal automático actualiza datos, modelos y tablero cada lunes sin intervención humana."* |
-| **1:45 – 2:00** | Cierre con URL de GitHub Pages y ficha del Sello TDL | *"Todo el código y el dataset curado bajo licencia CC BY 4.0 están listos para reproducirse en cualquier equipo. Esto es Trusted Data Lab."* |
+| 0:00–0:15 | Gráfica de estacionalidad del tablero | "En julio el aguacate Hass cuesta 25 % más que su tendencia; en febrero, 18 % menos. Este es el Observatorio del Aguacate Hass." |
+| 0:15–0:40 | `python demo.py`: paso 1 (captura SNIIM y Mastodon) | "Cada día capturamos precios oficiales de 46 centrales de abasto, el tipo de cambio, el clima de las zonas productoras y el pulso en redes, respetando las reglas de cada sitio y sin datos personales." |
+| 0:40–1:00 | Paso 2: el registro defectuoso aparece en rojo en la cuarentena | "Antes de usar un solo dato, una puerta de calidad lo valida. Aquí metimos a propósito una cotización con el mínimo mayor que el máximo: se rechaza con su motivo. Nada se borra en silencio." |
+| 1:00–1:30 | Paso 3 y tablero: pronóstico de Iztapalapa y mapa de centrales | "Con 160 semanas de historia elegimos el modelo con menor error en datos que no vio: en Iztapalapa se equivoca 83 centavos por kilo, 43 % menos que repetir el último precio. Y el mapa muestra que el Norte paga 19 % más que el promedio nacional." |
+| 1:30–1:50 | Sección *Por qué confiar*: tabla del Sello con su estado real | "Medimos todo: 74 % de cobertura de pruebas, cero secretos expuestos, 99.96 % de completitud y reproducible desde un clon limpio. Y mostramos lo que falta: nuestro sello va en 5 de 6." |
+| 1:50–2:00 | URL del tablero y del repositorio | "Datos abiertos bajo CC BY 4.0 y código público. Trusted Data Lab: datos que se pueden demostrar." |

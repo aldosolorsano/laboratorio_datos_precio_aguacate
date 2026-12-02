@@ -1,69 +1,70 @@
-# Trusted Data Lab: Observatorio del Aguacate
+# Trusted Data Lab · Observatorio del Aguacate Hass
 
-Observatorio de precios mayoristas del aguacate Hass en Jalisco, Michoacán y centrales de abasto de México.
-Arquitectura por capas: Bronce (crudo) → Plata (limpio) → Oro (modelado) → Curado (publicación).
+[![CI · puertas de calidad](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/ci.yml/badge.svg)](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/ci.yml)
+[![captura-bronce](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/captura.yml/badge.svg)](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/captura.yml)
+Dataset: CC BY 4.0 · Código: MIT
 
-## Estado del Proyecto
-- **E0**: Capa Bronce con captura automática diaria (GitHub Actions). Ver [propuesta](docs/E0/propuesta.md) y [ficha E0](docs/E0/ENTREGA.md).
-- **E1**: Pipeline reproducible, diagnóstico y evaluación de pronósticos. Ver [ficha E1](docs/E1/ENTREGA.md) y [relatoría E1](docs/relatoria-E1.md).
-- **E2**: Fuente especializada de redes sociales, linaje y trazabilidad 100% auditable Bronce→Oro, y declaración formal de ética y legalidad. Ver [ficha E2](docs/E2/ENTREGA.md), [relatoría E2](docs/relatoria-E2.md) y [declaración de ética](docs/etica-datos.md).
-- **E3**: Optimización formal del pipeline (vectorización, 59.4% menos RAM, 97% menos disco) y publicación del dataset curado dual (CSV + Apache Parquet) con su ficha técnica estandarizada (*Datasheet for Datasets*). Ver [ficha E3](docs/E3/ENTREGA.md), [datasheet](docs/E3/datasheet.md) y [relatoría E3](docs/relatoria-E3.md).
+Observatorio de precios mayoristas del aguacate Hass en 46 centrales de abasto de México. Responde **cuándo y a dónde conviene vender o comprar** y **cuánto se puede anticipar el precio**, y certifica con normas de calidad que sus cifras son confiables.
 
-## Uso Rápido y Reproducción E3
+**Tablero público:** <https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/> (o abre `docs/index.html`)
+**Equipo:** Aldo Israel Solórzano Sánchez · Elías Meléndez Guzmán · Luis Fernando Machuca Carrillo · TecNM campus Colima · Proyecto integrador 2026
+
+## Hallazgos principales
+
+| | Hallazgo | Evidencia |
+|---|---|---|
+| Cuándo | Julio es 25 % más caro que la tendencia y febrero 18 % más barato | Índice estacional sobre 37 meses, Kruskal-Wallis p = 0.008 |
+| A dónde | El Norte paga 19 % sobre la mediana nacional del día; Occidente-Bajío, 3 % menos | 42 centrales, MANOVA p < 0.001 confirmado por permutación |
+| Cuánto anticipar | En Iztapalapa, el error a 8 semanas no vistas es de $0.83/kg, 43 % menos que repetir el último precio; los rangos son amplios por la volatilidad | Cuatro modelos comparados por MAE; Ljung-Box aprobado |
+
+Detalle para el cliente: [reporte de inteligencia](docs/E4/reporte-inteligencia.md). Detalle técnico: [reporte técnico final](docs/E4/reporte-tecnico-final.md).
+
+## Uso rápido
 
 ```bash
-# 1. Instalar dependencias completas
-pip install -r requirements-e3.txt
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
 
-# 2. Extraer datos reales en vivo de redes sociales (Mastodon API oficial)
-python src/extractores/redes_sociales.py
-
-# 3. Ejecutar el pipeline E3 optimizado
-python -m pipeline.e3
-
-# 4. Ejecutar el benchmark formal cuantitativo (E2 vs E3)
-python tools/benchmark_optimizacion.py
-
-# 5. Ejecutar la suite completa de pruebas unitarias (E1, E2 y E3)
-python -m unittest discover -s tests -v
-
-# 6. Probar el script demostrativo interactivo
-python demo.py
+scripts/actualizar.sh --sin-captura   # reconstruye bronce → plata → oro → curado, modelos y tablero
+python -m pytest --cov                # 53 pruebas
+python demo.py --sin-red              # demo del Demo Day sin internet
 ```
 
-## Dataset Curado Publicado
-El dataset limpio y estandarizado está disponible en la carpeta `data/curado/` bajo licencia abierta **CC BY 4.0**:
-- [`data/curado/precios_aguacate_mexico.csv`](data/curado/precios_aguacate_mexico.csv): Formato abierto universal (15,338 cotizaciones en 44 mercados).
-- [`data/curado/precios_aguacate_mexico.parquet`](data/curado/precios_aguacate_mexico.parquet): Formato columnar binario comprimido con Snappy (apenas 110 KB con tipos estrictos).
-- Consulta la ficha técnica completa y guía para el público en general en [`docs/E3/datasheet.md`](docs/E3/datasheet.md).
+Para capturar datos nuevos: `pip install -r requirements-sniim.txt && playwright install chromium`, define `BANXICO_TOKEN` y corre `scripts/actualizar.sh`. En Windows usa `actualizar_semanal.bat`.
 
-## 🔄 Automatización Semanal Desatendida (Sin Intervención Humana)
-Dado que el mercado mayorista del aguacate actualiza precios y cotizaciones continuamente, el sistema está configurado para actualizarse **de forma 100% automática semana a semana sin que el usuario tenga que ejecutar código**:
+## Arquitectura
 
-1. **En la Nube (GitHub Actions - Recomendado)**:
-   - El flujo [`.github/workflows/actualizacion-automatica.yml`](.github/workflows/actualizacion-automatica.yml) se ejecuta automáticamente en los servidores de GitHub **todos los lunes a las 8:00 AM hora de la Ciudad de México**.
-   - Descarga las cotizaciones del SNIIM, Banxico, Open-Meteo y redes sociales, regenera el pipeline optimizado E3, reentrena los modelos econométricos (ARIMA y Holt), produce el nuevo tablero interactivo y guarda los cambios en el repositorio.
-   - **Visualización en Vivo**: El tablero se publica directamente vía GitHub Pages en:  
-     👉 **[https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/](https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/)** (o abriendo [`docs/index.html`](docs/index.html) / [`data/oro/pronostico/tablero.html`](data/oro/pronostico/tablero.html)).
-   - **Ejecución Manual en 1 Clic**: También puedes ir a la pestaña **Actions** en GitHub, seleccionar *Actualización Semanal Automática* y presionar **Run workflow** para forzar la actualización en cualquier instante desde tu celular o computadora sin tocar la consola.
+```
+SNIIM · Banxico · Open-Meteo · Mastodon
+        │  extractores éticos (robots.txt, User-Agent, pausas)
+        ▼
+ bronce (crudo, versionado, SHA-256) ── puerta 1: pandera ──► cuarentena (con motivo)
+        ▼
+ plata (validado) ─► oro (integrado, semanal, linaje) ─► curado (CSV + Parquet, CC BY 4.0)
+        ▼                                   puerta 3: supuestos estadísticos
+ laboratorio: pronóstico · estacionalidad · experimento factorial · multivariado
+        ▼
+ tablero público (GitHub Pages)          puerta 2: CI en cada push (ruff · pytest ≥ 60 % · pip-audit · gitleaks)
+```
 
-2. **En tu Computadora (Local / Windows)**:
-   - Si prefieres ejecutar la actualización en tu equipo de forma desatendida, simplemente dale doble clic al archivo ejecutable [`actualizar_semanal.bat`](actualizar_semanal.bat).
-   - Puedes programarlo en el **Programador de Tareas de Windows (Task Scheduler)** para que se abra cada lunes en segundo plano.
+| Carpeta | Contenido |
+|---|---|
+| `src/extractores/` | SNIIM (Playwright), Banxico, Open-Meteo, Mastodon, INEGI |
+| `pipeline/` | `e1.py` (plata, oro semanal, puerta pandera) · `e3.py` (curado optimizado, linaje) |
+| `laboratorio/` | `pronostico.py` · `estacionalidad.py` · `experimento.py` · `multivariado.py` · `tablero.py` |
+| `tools/` | `calidad.py` (ISO 25010/25012 y Sello) · `disponibilidad.py` · `reproducibilidad.py` |
+| `calidad/` | Registros PSP individuales y evidencia medida (cobertura, disponibilidad, gitleaks, pip-audit) |
+| `data/` | `bronce/` · `plata/` · `oro/` · `cuarentena/` · `curado/` |
+| `docs/` | Fichas E0–E4, relatorías, ética, SQA y datasheet |
 
-## Estructura del Repositorio
-- `src/extractores/`: Extractores éticos (SNIIM, Banxico, Open-Meteo, Mastodon API real, Reddit).
-- `src/transformadores/`: Transformadores de limpieza, normalización y linaje.
-- `pipeline/`:
-  - `pipeline/e1.py`: Pipeline base de precios, Banxico y clima.
-  - `pipeline/e2.py`: Pipeline con trazabilidad y linaje JSON.
-  - `pipeline/e3.py`: Pipeline optimizado de alta velocidad con exportación Parquet.
-- `tools/`:
-  - `tools/benchmark_optimizacion.py`: Medición cuantitativa de tiempo, RAM y almacenamiento.
-  - `tools/perfilar_sniim.py` e `inspeccionar_sniim.py`: Perfilado de calidad de capturas crudas.
-- `data/`:
-  - `data/bronce/`: Datos crudos con metadatos de captura (`sniim`, `banxico`, `openmeteo`, `redes`, `reddit`).
-  - `data/plata/`: Tablas limpias intermedias.
-  - `data/oro/`: Tablas analíticas integradas, linaje JSON y métricas de optimización.
-  - `data/curado/`: Datasets finales curados para distribución a terceros (CSV y Parquet).
-- `docs/`: Fichas técnicas de entrega (`E0`, `E1`, `E2`, `E3`), relatorías formales y [declaración de ética](docs/etica-datos.md).
+## Sello TDL (medido)
+
+| Disponibilidad 14 d | Completitud oro | Cobertura | Secretos | Auditoría cruzada | Reproducibilidad |
+|---|---|---|---|---|---|
+| 95.54 % ✓ | 99.96 % ✓ | 74 % ✓ | 0 ✓ | sin evidencia ✗ | 8/8 ✓ |
+
+**5 de 6.** No se declara el sello: la auditoría cruzada de E2 no se realizó. Para regenerar la evidencia: `scripts/verificar_calidad.sh`.
+
+## Entregas
+
+[E0](docs/E0/ENTREGA.md) · [E1](docs/E1/ENTREGA.md) · [E2](docs/E2/ENTREGA.md) · [E3](docs/E3/ENTREGA.md) · [E4](docs/E4/ENTREGA.md) · [relatoría final](docs/relatoria-final.md) · [revisión interna](docs/E4/revision-interna.md) · [ética de datos](docs/etica-datos.md)

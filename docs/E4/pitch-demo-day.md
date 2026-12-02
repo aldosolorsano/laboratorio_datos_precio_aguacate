@@ -1,25 +1,38 @@
-# Guion de Pitch (7 minutos) y Demo en Vivo · Demo Day (E4)
+# Pitch del Demo Day (7 min) y preparación de preguntas cruzadas (5 min)
 
-**Tiempo estricto:** 7 minutos de presentación y demo + 5 minutos de preguntas cruzadas  
-**Regla del Demo Day:** Todo se organiza alrededor de **las tres preguntas del cliente**.
+**Regla del jurado:** responder con evidencia *de dónde salen los datos*, *cómo sabemos que es cierto* y *por qué confiar en el sistema*. Al minuto 7 se corta.
+**Antes de entrar:** correr `python demo.py --sin-red --no-abrir` una vez para calentar cachés, y abrir el tablero en una pestaña. Tener listo el video de plan B.
 
----
+## Guion cronometrado
 
-## Estructura Cronometrada (0:00 – 7:00)
-
-| Minuto | Bloque | Quién habla | Contenido clave |
+| Tiempo | Quién | Pantalla | Qué decir (ideas clave, no leer) |
 |---|---|---|---|
-| **0:00 – 0:45** | **El Problema y el Cliente** | Luis | En México, empacadoras y mayoristas de aguacate Hass deciden compras de cientos de miles de pesos con rumores. Una diferencia de $2 MXN/kg en 10 toneladas cuesta $20,000 MXN. Nuestro observatorio responde con evidencia estadística y certificación de calidad. |
-| **0:45 – 2:15** | **Pregunta 1: ¿De dónde sacaste esos datos? (Ing. de Datos)** | Aldo | Cuatro fuentes 100% reales: **SNIIM** (precios mayoristas en centrales de abasto con Playwright ético), **Banxico** (tipo de cambio FIX), **Open-Meteo** (clima en Uruapan, Tancítaro y Ciudad Guzmán) y **Mastodon API** (pulso social sin datos personales). Arquitectura *Medallion* Bronce → Plata → Oro → Curado. Optimización E3: **41.1% más rápido**, **59.4% menos RAM**, **97.1% menos disco** en Parquet (110 KB) bajo licencia **CC BY 4.0**. |
-| **2:15 – 4:00** | **Pregunta 2: ¿Cómo sabes que es cierto? (Análisis Estadístico)** | Luis | **1) Series de tiempo:** 4 modelos (Simple, Holt, Holt-Winters, ARIMA) elegidos por menor error MAE/RMSE/MAPE fuera de muestra. En Felipe Ángeles bajamos el error 62.8% (MAE $1.63 vs $4.38) y en Iztapalapa 25.3% ($2.13 vs $2.85), siempre con intervalo del 95%. **2) Análisis Multivariado (E3):** 8 variables, 11,426 observaciones. **MANOVA** ($\Lambda$ de Wilks = 0.2482, $p < 0.001$) demuestra que los mercados son distintos; **PCA** condensa el 59.7% en dos ejes (*Índice de Precio Mayorista* e *Índice de Clima y Tipo de Cambio*). |
-| **4:00 – 5:15** | **Pregunta 3: ¿Por qué debería confiar en tu sistema? (Calidad)** | Aldo | Tres puertas de calidad automáticas: **Pandera** (4 anomalías enviadas a cuarentena con motivo, nunca borradas en silencio), **CI en GitHub Actions** (19 pruebas unitarias OK, actualización semanal automática cada lunes), **Plan SQA IEEE 730**, autoevaluación **MoProSoft / CMMI Nivel 2**, retrospectiva **PSP** (21.25 h registradas) y **Sello TDL** (99.97% completitud, 0 secretos expuestos, 100% reproducible). |
-| **5:15 – 6:30** | **Demo en Vivo** | Ambos | 1) Ejecutar `python demo.py` en consola para mostrar datos pasando por la Capa Oro, trazabilidad SHA-256 y pronósticos de los 4 mercados.<br>2) Mostrar el tablero público en navegador (`docs/index.html` / GitHub Pages) con el Sello TDL, los pronósticos y el biplot interactivo PC1 vs PC2. |
-| **6:30 – 7:00** | **Modelo de Negocio y Cierre** | Luis | Suscripción semanal ($1,800 MXN/mes para empacadoras) y Datos como Servicio ($3,500 MXN/mes). Costo actual de operación: **$0 MXN/mes** usando APIs abiertas y GitHub Actions. |
+| 0:00–0:40 | **Luis** | Portada del tablero | "En febrero el aguacate Hass cuesta 18 % menos que su tendencia; en julio, 25 % más. Un productor que corta en el mes equivocado deja ese dinero en la mesa. Hoy esa decisión se toma con grupos de WhatsApp. Nosotros la tomamos con 30,020 cotizaciones oficiales validadas." |
+| 0:40–2:00 | **Aldo** · *¿De dónde salen los datos?* | Sección *Datos y método* | Cuatro fuentes reales: SNIIM (46 centrales, con robots.txt respetado y 3 s entre acciones), Banxico, Open-Meteo y Mastodon (solo conteos, cero datos personales). Capas bronce → plata → oro → curado. La captura corre sola en GitHub Actions. "Detectamos que el SNIIM nos devolvía incompletos los meses de noviembre a abril; corregimos el extractor y pasamos de 28 a **160 semanas continuas**." |
+| 2:00–3:30 | **Elías** · *¿Cómo sabemos que es cierto?* | Pronóstico de Iztapalapa y estacionalidad | Cuatro modelos probados con 8 semanas que no vieron. En Iztapalapa, ARIMA se equivoca $0.83/kg, **43 % menos** que repetir el último precio. En Felipe Ángeles **no gana**, y lo decimos. Los residuos pasan Ljung-Box. Estacionalidad: julio +25 % y febrero −18 %, Kruskal-Wallis p = 0.008. Mapa de 42 centrales: el Norte paga **+19 %**, MANOVA confirmado con permutación. |
+| 3:30–4:30 | **Luis** · *¿Por qué confiar?* | Sección *Por qué confiar* | Tres puertas: pandera (8 registros en cuarentena con motivo), CI (74 % de cobertura, gitleaks, pip-audit) y supuestos estadísticos. ISO/IEC 25012: 99.96 % de completitud, 100 % de trazabilidad. "El Sello lo mostramos tal cual: **5 de 6**. Nos falta la auditoría cruzada que no hicimos en E2. Preferimos mostrar un 5 de 6 verdadero que un 6 de 6 falso." |
+| 4:30–6:15 | **Los tres** · *Demo en vivo* | Terminal → tablero | `python demo.py`: (1) captura en vivo de SNIIM y Mastodon; (2) **inyectamos un registro defectuoso y la puerta lo rechaza frente al jurado** con su motivo; (3) se reentrenan los modelos y se regenera el tablero. Aldo narra la terminal, Elías el pronóstico actualizado y Luis la cuarentena. |
+| 6:15–7:00 | **Elías** | Modelo de negocio | Suscripción de $1,500/mes para empacadoras; el costo de operación es ≈ $2,400/mes con horas de analista incluidas, así que **con 2 clientes** se cubre. "Una sola carga vendida en la región y el mes correctos paga el año de suscripción." |
 
----
+**Si la demo falla:** decirlo en una frase ("el SNIIM no responde en este momento"), correr `python demo.py --sin-red`, que usa la última captura válida. Si todo falla, reproducir el video de 2 minutos. La rúbrica baja la demo a la mitad con video, así que se intenta primero el modo sin red.
 
-## Preparación para Preguntas Cruzadas (5 minutos)
+## Preguntas cruzadas probables (cada integrante debe poder responder cualquiera)
 
-* **Si preguntan a Luis sobre Ingeniería de Datos:** Explicar `robots.txt` del SNIIM, la pausa de 3 s, la cuarentena con Pandera (4 registros rechazados) y por qué Parquet ahorra 97.1% frente a CSV.
-* **Si preguntan a Aldo sobre Estadística:** Explicar por qué se usa MANOVA en lugar de varios ANOVAs (evita inflar el error Tipo I), qué significa la prueba de Mardia ($p < 0.001 \rightarrow$ no normal, proyecciones exploratorias) y cómo se interpreta PC1 vs PC2 en el biplot.
-* **Si preguntan sobre Calidad:** Explicar los 6 criterios del Sello TDL, cómo disminuyó el error de estimación en PSP (+35% a +15%) y la auditoría cruzada de E2 con 0 hallazgos críticos abiertos.
+### Ingeniería de Datos
+- **¿Cómo resolvieron los faltantes?** Clima nulo para orígenes sin estación (Puebla, Nayarit…): no aplica, no se imputa. FIX nulo en días sin publicación de Banxico. En la serie semanal hay 0 semanas interpoladas en los tres mercados pronosticados, porque la recaptura cerró los huecos.
+- **¿Atípicos?** 111 marcados por IQR y **conservados**: el pico de $100/kg de 2024 fue real. Los 8 rechazos son errores de captura del SNIIM (mínimo > frecuente), no atípicos.
+- **¿Por qué Parquet?** Columnar y comprimido: 0.18 MB contra 9.16 MB del CSV (98 % menos), con tipos estrictos.
+- **¿Ética de redes?** API oficial, solo conteos por día, 1.5 s entre peticiones y sin cuentas ni textos. Una prueba automática lo verifica en cada cambio.
+
+### Análisis Estadístico
+- **¿Por qué ARIMA(2,1,2) en Iztapalapa?** ADF p = 0.32 en nivel, así que se diferencia (d = 1), y tras diferenciar p < 0.001. Se compararon 9 órdenes (p, q ∈ {0, 1, 2}) por AIC; ganó el de menor AIC entre los que convergieron.
+- **¿Aditiva o multiplicativa?** Correlación nivel–dispersión de 0.47 en Iztapalapa (< 0.5): la amplitud no crece con el nivel, así que aditiva. Además se probaron precio y log-precio, y por MAE ganó la escala original.
+- **¿Por qué intervalos tan anchos?** La volatilidad semanal es real (desviación de ±$4–7 por semana). El intervalo contuvo 8 de 8 semanas de prueba. Es honesto, no un error.
+- **¿Por qué MANOVA y no seis ANOVA?** Con 6 ANOVA al 5 %, la probabilidad de un falso positivo sube a 26 %, y se ignora la correlación entre variables. Como Mardia rechaza la normalidad, la significancia se confirmó con 999 permutaciones de regiones entre mercados completos (p = 0.003).
+- **¿El experimento?** 2³ con 3 réplicas aleatorizadas y la réplica como bloque. El parser domina (F = 1350) e interactúa con el número de procesos: paralelizar solo conviene con el parser lento. La confirmación cayó dentro del intervalo predicho. El 2⁴⁻¹ (D = ABC, resolución IV) ahorra 50 % de corridas, pero cada efecto principal queda confundido con una interacción triple. *(Detalle en [experimento-factorial.md](experimento-factorial.md).)*
+
+### Calidad
+- **¿Cómo midieron la disponibilidad?** Con la bitácora pública de GitHub Actions. Disponible = hay una captura exitosa con menos de 36 h. Últimos 14 días: 95.54 %, MTBF 321 h, MTTR 15 h. En la semana de E1 fue 69 %, porque la captura arrancó el 9 de noviembre.
+- **¿Qué pasó con la auditoría cruzada?** No se realizó en E2. Lo declaramos en la [revisión interna](revision-interna.md) (H-01) y por eso el Sello queda en 5 de 6.
+- **¿MoProSoft/CMMI?** Ver [modelos de proceso](../E3/modelos-proceso-sello-tdl.md). Brecha principal: verificación independiente (PPQA). La revisión interna de E4 es el primer paso para cerrarla.
+- **¿ISO 9126 vs. 25010?** 25010 sustituye a 9126 y agrega la calidad de los datos (25012). ISO 9001 asegura el proceso; 25010/25012 evalúan el producto. *(Cuadro en [evaluacion-iso.md](evaluacion-iso.md) §3.)*

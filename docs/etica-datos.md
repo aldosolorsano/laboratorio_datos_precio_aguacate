@@ -44,6 +44,14 @@
 
 Documentación de referencia para completar la revisión de acceso y términos del equipo. [API de Reddit](https://www.reddit.com/dev/api/) y [términos de desarrolladores](https://redditinc.com/policies/developer-terms).
 
+### 1.6 Mastodon (fuente especializada operativa desde E2; sección agregada en E4)
+- **URL**: https://mastodon.social/api/v1/timelines/tag/{aguacate|palta|avocado}. Es la API pública oficial de Mastodon y no requiere autenticación para leer etiquetas públicas.
+- **Base legal**: lectura de contenido publicado como público por sus autores, mediante la API que la instancia ofrece para ese fin. El uso es secundario (investigación agregada) y no se redistribuye contenido.
+- **Términos de uso**: [términos y política de privacidad de mastodon.social](https://mastodon.social/terms). Se respeta el límite de peticiones (300 cada 5 minutos por IP): el extractor hace como máximo 12 peticiones por ejecución, con 1.5 s entre ellas.
+- **Licencia**: cada publicación pertenece a su autor. El observatorio **no guarda ni publica texto, imágenes ni cuentas**; solo cifras agregadas por día, que son información estadística nueva.
+- **Privacidad (LFPDPPP)**: la capa bronce conserva únicamente el id numérico de la publicación, la fecha, la etiqueta y tres contadores. Los campos `account`, `content`, `username` y `url` se descartan **antes de guardar** (minimización desde el origen). La prueba `test_redes_solo_guarda_conteos_y_respeta_pausa` lo verifica en cada cambio. El id permite, en teoría, ubicar la publicación pública. Se conserva solo para deduplicar entre capturas y nunca se publica: el dataset curado solo contiene conteos diarios.
+- **Sesgos**: (1) los usuarios de Mastodon no representan a compradores ni productores mexicanos; (2) #avocado y #palta son globales, no solo de México; (3) el volumen es muy bajo (≈ 0.8 publicaciones al día). **Mitigación:** se usa solo como indicador descriptivo de atención pública, con esa advertencia en el tablero. No entra al pronóstico ni al MANOVA.
+
 ## 2. Análisis de Robots.txt
 
 | Fuente | Archivo robots.txt | Resultado del análisis |
@@ -52,7 +60,8 @@ Documentación de referencia para completar la revisión de acceso y términos d
 | Banxico | N/A (API con token) | Permitido por diseño de la API. |
 | Open-Meteo | N/A (API pública) | Permitido por diseño. |
 | INEGI | N/A (API con token) | Permitido por diseño. |
-| Reddit | API oficial propuesta | Pendiente acreditar autorización y condiciones aplicables al equipo. |
+| Reddit | API oficial propuesta | Descartada en E2: sin captura verificable. |
+| Mastodon | N/A (API pública oficial) | Permitido por diseño de la API; se respeta el límite de peticiones. |
 
 ## 3. Licencias de datos
 
@@ -62,7 +71,8 @@ Documentación de referencia para completar la revisión de acceso y términos d
 | Banxico | Uso libre con atribución | No redistribuir como producto propio. |
 | Open-Meteo | CC BY 4.0 | Atribución obligatoria (registrada en `_meta`). |
 | INEGI | MX.OGA | Atribución. |
-| Reddit | Condiciones de la API y del contenido | Revisión pendiente antes de capturar y redistribuir datos. |
+| Reddit | Condiciones de la API y del contenido | Fuente descartada; no se redistribuye nada. |
+| Mastodon | Contenido de cada autor; API pública | Solo se publican conteos agregados por día; no se redistribuye contenido. |
 
 ## 4. Privacidad y datos personales
 
@@ -72,7 +82,8 @@ Los extractores de precios, clima e indicadores trabajan con variables económic
 - Banxico: tipo de cambio institucional, sin personas.
 - Open-Meteo: datos climáticos geográficos, sin personas.
 - INEGI: indicador macroeconómico agregado, sin personas.
-- Reddit conserva un identificador de publicación y métricas de interacción. La agregación diaria ocurre después de la captura.
+- Reddit: fuente descartada, sin capturas en producción.
+- Mastodon: solo id de publicación, fecha, etiqueta y contadores; cero campos personales (medido por `tools/calidad.py`: `confidencialidad_campos_personales_en_bronce = 0`).
 
 El acceso público por sí solo no acredita las condiciones de uso y redistribución. El equipo debe documentar la revisión por fuente.
 
@@ -82,8 +93,8 @@ El acceso público por sí solo no acredita las condiciones de uso y redistribuc
 
 | Sesgo | Descripción | Mitigación |
 |-------|-------------|-----------|
-| Cobertura geográfica | Solo mercados mayoristas formales de Jalisco y Michoacán. | Se documenta explícitamente el alcance. |
-| Sesgo de selección (Reddit) | Usuarios de Reddit son demográficamente jóvenes y tecnológicos. | Evaluar la representatividad y utilidad de los conteos antes de usarlos como variable contextual. |
+| Cobertura geográfica | Solo mercados mayoristas formales que reporta el SNIIM (46 centrales); el clima solo de tres localidades de Jalisco y Michoacán. | Se documenta el alcance; el clima no se imputa a otros orígenes. |
+| Sesgo de selección (redes) | Los usuarios de Mastodon no representan al mercado mayorista y las etiquetas son globales. | Uso solo descriptivo, con advertencia; fuera del pronóstico y del MANOVA. |
 | Sesgo temporal (SNIIM) | Días festivos y fines de semana tienen menos cotizaciones. | El pipeline usa mediana semanal ponderando cada día igual. |
 | Sesgo de presentación | No todas las presentaciones comerciales se registran igual. | La conversión a MXN/kg normaliza la unidad. |
 | Sesgo de modelo | Los modelos de pronóstico asumen estacionariedad o ciertos supuestos. | Se reportan métricas de error y se publica el intervalo de confianza con advertencia explícita. |
@@ -96,3 +107,6 @@ El pronóstico generado es **exploratorio y académico**. No debe usarse para de
 La captura Reddit del 22 de noviembre tiene procedencia pendiente de verificación y se conserva como evidencia documental. Para operar la fuente se requiere una captura autorizada que supere las validaciones del extractor y del transformador. Las licencias y bases de uso de las demás fuentes listadas arriba necesitan adjuntar su evidencia específica antes de declarar conformidad de la entrega.
 
 Fecha de revisión del código y la evidencia local, 23 de noviembre de 2026. El equipo completa la revisión de acceso, licencias y responsabilidades.
+
+
+**Actualización E4 (1 de diciembre de 2026):** se agregó la sección de Mastodon, la fuente especializada que realmente opera, y se cerró la de Reddit como descartada.

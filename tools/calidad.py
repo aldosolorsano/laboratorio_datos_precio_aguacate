@@ -169,7 +169,7 @@ def iso25010(datos25012: dict) -> dict:
     tablero = ROOT / "docs" / "index.html"
     html = tablero.read_text(encoding="utf-8") if tablero.exists() else ""
     graficas = html.count('class="plotly-graph-div"')
-    lecturas = html.count('class="lectura"')
+    lecturas = html.count("class='lectura'") + html.count('class="lectura"')
     ruff = _cmd(sys.executable, "-m", "ruff", "check", ".", "--output-format", "concise")
     errores_ruff = None if ruff is None else (0 if "All checks passed" in ruff else ruff.count("\n"))
     radon = _cmd(sys.executable, "-m", "radon", "cc", "-a", "-s", "pipeline", "laboratorio", "src", "tools")

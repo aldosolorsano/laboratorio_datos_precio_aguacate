@@ -1,5 +1,7 @@
 # E3 · Mapa Multivariado y Sello TDL
 
+> **Fe de erratas (E4).** Esta ficha afirmaba que la auditoría cruzada estaba cerrada y que el Sello TDL se cumplía. La auditoría no se realizó y varios criterios no se habían medido. El análisis multivariado se rehízo con la unidad de análisis planteada en E0. Ver la [revisión interna](../E4/revision-interna.md) y la [ficha E4](../E4/ENTREGA.md). La versión calificada se conserva en la etiqueta `e3`.
+
 **Materia**: Ingeniería de Datos (CMD-2602) · Análisis Estadístico · Calidad en los Sistemas de Información (IFC-1008)  
 **Ponderación**: 15% de la Unidad 4 · Cubre: Análisis Estadístico unidad 5 · Calidad unidad 4 (temas 4.3–4.7) · Ingeniería de Datos unidad 4 (tema 4.2)  
 **Tag de Entrega**: `e3`  
