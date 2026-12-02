@@ -579,7 +579,7 @@ def vista_experimento(ctx: dict, lienzo: Lienzo) -> str:
                            error_x=dict(type="data", array=medias["std"], color="rgba(120,120,120,.7)"),
                            marker_color=[HOJA if i == 0 else "#A9B3A1" for i in range(len(medias))]))
     fig.update_xaxes(title="Tiempo medio por corrida (s)")
-    fig.update_layout(hovermode="closest", margin=dict(l=190))
+    fig.update_layout(hovermode="closest")
     dos = exp["dos_factores"]
     p_formato = k["anova"].get("C(formato, Sum)", {}).get("p")
     filas = [[escape(n.replace(", Sum", "").replace("C(", "").replace(")", "")),
@@ -606,7 +606,7 @@ def vista_experimento(ctx: dict, lienzo: Lienzo) -> str:
         f"<p>Experimento factorial sobre nuestro propio extractor con una copia local de {exp['_meta']['paginas']} "
         f"páginas del SNIIM ({exp['_meta']['filas_referencia']:,} filas).</p></header>"
         "<section class='bloque'>"
-        f"{lienzo.figura('experimento', fig, 360, 'Tiempo por configuración')}"
+        f"{lienzo.figura('experimento', fig, 380, 'Tiempo por configuración', dict(l=200, r=24))}"
         + lectura(
             f"La combinación más rápida es <b>{c['configuracion']['procesos']} proceso · {c['configuracion']['parser']} · "
             f"{c['configuracion']['formato'].upper()}</b>: {c['media_s']:.2f} s en cinco corridas de confirmación, dentro "
@@ -628,14 +628,15 @@ def vista_redes(ctx: dict, lienzo: Lienzo) -> str:
     fig.add_bar(x=sem.index, y=sem["menciones_redes"], name="Publicaciones por semana", marker_color="#5B7FA6")
     fig.add_scatter(mode="lines", x=sem.index, y=sem["interacciones_totales"], name="Interacciones",
                     yaxis="y2", line=dict(color=HUESO, width=2))
-    fig.update_layout(yaxis=dict(title="Publicaciones"),
-                      yaxis2=dict(title="Interacciones", overlaying="y", side="right", showgrid=False))
+    fig.update_layout(yaxis=dict(title="Publicaciones", rangemode="tozero"),
+                      yaxis2=dict(title="Interacciones", overlaying="y", side="right", showgrid=False,
+                                  rangemode="tozero", tickmode="auto", nticks=5))
     return (
         "<header class='vista-cab'><h1>Pulso social</h1>"
         "<p>Publicaciones con #aguacate, #palta y #avocado en Mastodon, de la API oficial. Solo conteos: "
         f"sin cuentas ni textos. Ventana observada del {fecha_larga(str(r['fecha'].min()))} al "
         f"{fecha_larga(str(r['fecha'].max()))}.</p></header><section class='bloque'>"
-        f"{lienzo.figura('redes', fig, 320, 'Publicaciones por semana')}"
+        f"{lienzo.figura('redes', fig, 320, 'Publicaciones por semana', dict(r=64))}"
         + lectura(f"En promedio hubo {r['menciones_redes'].mean():.1f} publicaciones al día. Es una señal de "
                   "conversación pública, global y de bajo volumen: sirve para notar picos de atención (heladas, "
                   "bloqueos, noticias), no para medir la demanda mayorista.")
@@ -784,7 +785,7 @@ a{color:var(--hoja)}
 .icono-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--linea);
   background:var(--panel);color:var(--tinta);cursor:pointer;text-decoration:none}
 .menu-btn{display:none}
-main{padding:24px 28px 56px;max-width:1240px;width:100%}
+main{padding:24px 28px 56px;max-width:1360px;width:100%;margin:0 auto}
 .vista[hidden]{display:none}
 .vista-cab{margin:6px 0 18px;max-width:72ch}
 .vista-cab h1{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px;font-stretch:118%;font-weight:700;letter-spacing:-.02em}
