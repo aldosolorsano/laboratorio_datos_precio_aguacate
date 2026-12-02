@@ -210,7 +210,7 @@ def seccion_pronosticos(evaluacion: list[dict], semanas: pd.DataFrame, carpeta: 
             f"{lectura(texto + ' ' + calidad_txt)}{aviso}"
             f"{detalle('Comparación de los cuatro modelos', modelos)}"
             f"{detalle('Supuestos y diagnóstico (puerta de calidad 3)', tecnico)}</article>")
-    return "<div class='rejilla'>" + "".join(bloques) + "</div>"
+    return "<div class='rejilla'>" + seccion_estacionalidad(est) + "".join(bloques) + "</div>"
 
 
 def seccion_estacionalidad(est: dict | None) -> str:

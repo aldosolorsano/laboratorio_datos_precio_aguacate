@@ -146,6 +146,7 @@ def test_tablero_se_genera_solo_con_resultados_calculados(salida, curado, serie_
     for archivo in ("resultados_multivariados.json", "matriz_mercados.csv"):
         (oro / "multivariado" / archivo).write_bytes((out_mv / archivo).read_bytes())
     (oro / "calidad_e3.json").write_bytes((salida / "oro" / "calidad_e3.json").read_bytes())
+    estacionalidad.ejecutar(curado, oro / "estacionalidad.json")
     pd.DataFrame({"fecha": pd.date_range("2026-11-01", periods=10).strftime("%Y-%m-%d"),
                   "menciones_redes": 1, "interacciones_totales": 3}).to_csv(
         oro / "redes_metricas_diarias.csv", index=False)
@@ -162,6 +163,6 @@ def test_tablero_se_genera_solo_con_resultados_calculados(salida, curado, serie_
     html = tablero.generar([tmp_path / "index.html"], base=base)
     assert (tmp_path / "index.html").exists()
     for texto in ("Pronóstico", "Mapa de plazas", "Por qué confiar", "5 de 6", 'lang="es"',
-                  "no se publica pronóstico", "Qué significa"):
+                  "no se publica pronóstico", "Qué significa", "En qué meses"):
         assert texto.lower() in html.lower()
     assert "99.97" not in html   # ninguna cifra escrita a mano
