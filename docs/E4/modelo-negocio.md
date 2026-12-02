@@ -20,7 +20,7 @@
 
 | Modelo | Qué recibe el cliente | Quién paga | Precio (MXN) |
 |---|---|---|---|
-| **Suscripción (principal)** | Reporte semanal en PDF y tablero privado: pronóstico de 4 plazas, alertas cuando el precio sale de su banda, índice estacional y prima regional | Empacadoras y comercializadoras medianas | **$1,500 al mes** por empresa |
+| **Suscripción (principal)** | Aplicación con señal semanal por plaza, simulador de envío con sus propios fletes, pronóstico, calendario de temporada y alertas cuando el precio sale de su banda, más un reporte semanal | Empacadoras y comercializadoras medianas | **$1,500 al mes** por empresa |
 | **Datos como servicio** | Dataset curado semanal (Parquet o CSV) con linaje y ficha técnica, por descarga autenticada | Cadenas de autoservicio, plataformas logísticas, analistas | **$3,000 al mes** |
 | **Convenio institucional** | Tablero público con la marca de la institución y un reporte trimestral para productores | Asociaciones de productores, ayuntamientos, secretarías estatales de desarrollo rural | **$45,000 al año** |
 | **Consultoría de calidad de datos** | Auditoría ISO/IEC 25012 de los datos de un cliente, con la misma metodología y herramientas | Empresas con datos de precios o inventarios | **$12,000 por proyecto** |

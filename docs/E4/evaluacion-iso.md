@@ -14,7 +14,7 @@ Escala de calificación usada en ambas tablas: **Alto** = cumple el objetivo con
 | Eficiencia de desempeño | Tiempo del pipeline E3 sobre 30,020 cotizaciones · memoria del DataFrame | 5.5 s · 18.5 MB | < 60 s · < 100 MB | Alto |
 | | Configuración óptima del extractor según el [experimento factorial](experimento-factorial.md) | 1 proceso · lxml · Parquet, 90 % más rápida que la peor | Configuración elegida con evidencia | Alto |
 | Compatibilidad | Lectores que abren el dataset sin conversión (pandas CSV, pandas Parquet, pyarrow) | 3 de 3 (100 %) | 100 % | Alto |
-| Capacidad de interacción | Gráficas del tablero con lectura para el cliente · idioma declarado · vista móvil | 8 gráficas · 11 lecturas · `lang="es"` · *viewport* | Toda gráfica explicada | Alto |
+| Capacidad de interacción | Gráficas con lectura para el cliente · herramientas interactivas · idioma · vista móvil | 9 gráficas · 10 lecturas · simulador de envío, tabla ordenable y filtrable, selector de plaza · `lang="es"` · móvil verificado a 390 px | Toda gráfica explicada | Alto |
 | Fiabilidad | Disponibilidad de la captura diaria, últimos 14 días (frescura ≤ 36 h) · MTBF · MTTR | 92.26 % · 310 h · 26 h | ≥ 95 % | **Bajo**: caída real del 30 nov al 2 dic: el cron de GitHub no se disparó el 30 y Open-Meteo falló el 1; 26 h sin captura fresca. Acción: reintentos con espera exponencial en Open-Meteo y workflows corregidos |
 | Seguridad | Secretos en el historial (gitleaks) · vulnerabilidades en dependencias (pip-audit) · campos personales en bronce | 0 · 0 de 35 paquetes · 0 | 0 · 0 · 0 | Alto |
 | Mantenibilidad | Cobertura de pruebas · errores de linter · complejidad ciclomática media (radon) | 74 % · 0 · 5.0 (A) | ≥ 60 % · 0 · ≤ 10 | Alto |

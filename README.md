@@ -6,7 +6,7 @@ Dataset: CC BY 4.0 · Código: MIT
 
 Observatorio de precios mayoristas del aguacate Hass en 46 centrales de abasto de México. Responde **cuándo y a dónde conviene vender o comprar** y **cuánto se puede anticipar el precio**, y certifica con normas de calidad que sus cifras son confiables.
 
-**Tablero público:** <https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/> (o abre `docs/index.html`)
+**Aplicación web:** <https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/>, o abre `docs/index.html` (funciona sin internet). Incluye un panel de decisión con la señal de la semana por plaza, el calendario de temporada, un simulador de envío por región con tu costo de flete, pronósticos, el mapa de 42 centrales y la evidencia de calidad.
 **Equipo:** Aldo Israel Solórzano Sánchez · Elías Meléndez Guzmán · Luis Fernando Machuca Carrillo · TecNM campus Colima · Proyecto integrador 2026
 
 ## Hallazgos principales

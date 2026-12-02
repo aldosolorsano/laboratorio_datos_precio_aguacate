@@ -28,7 +28,7 @@ Todo es reproducible desde un clon limpio. El Sello TDL va en **4 de 6 criterios
 |---|---|---|
 | Captura y pipeline operando | [`ci.yml`](../../.github/workflows/ci.yml) · [`captura.yml`](../../.github/workflows/captura.yml) · [`actualizacion-automatica.yml`](../../.github/workflows/actualizacion-automatica.yml) | El workflow semanal estaba roto (YAML inválido); se corrigió en E4 |
 | Historia completa | [`src/extractores/sniim.py`](../../src/extractores/sniim.py) · [datasheet 4.0](../E3/datasheet.md) | Paginación corregida; 160 semanas continuas |
-| Presentación de resultados (4.2.3) | [Tablero](../index.html) | Todas las cifras calculadas; lectura para el cliente bajo cada gráfica |
+| Presentación de resultados (4.2.3) | [Aplicación web](../index.html) | Panel de decisión con señal de la semana por plaza, calendario de temporada, simulador de envío, tabla de 42 centrales y vistas de análisis; todas las cifras calculadas y funciona sin internet |
 
 ## Análisis Estadístico
 

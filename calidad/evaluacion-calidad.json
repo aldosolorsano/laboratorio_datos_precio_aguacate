@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-12-02T22:11:20+00:00",
+  "generado_utc": "2026-12-02T22:32:34+00:00",
   "iso25012": {
     "inherentes": {
       "exactitud_sintactica_pct": 99.973,
@@ -168,11 +168,11 @@
       "formatos_interoperables_leidos_ok_pct": 100.0
     },
     "capacidad_de_interaccion": {
-      "graficas_en_tablero": 8,
-      "graficas_con_lectura_para_el_cliente": 11,
+      "graficas_en_tablero": 9,
+      "graficas_con_lectura_para_el_cliente": 10,
       "idioma_declarado": true,
       "adaptable_a_movil": true,
-      "peso_tablero_kb": 118.2
+      "peso_tablero_kb": 107.6
     },
     "fiabilidad": {
       "disponibilidad_pct": 92.26,
@@ -188,7 +188,7 @@
     "mantenibilidad": {
       "cobertura_pruebas_pct": 74.0,
       "errores_linter": 0,
-      "complejidad_ciclomatica_media": 4.985185185185185
+      "complejidad_ciclomatica_media": 5.111888111888112
     },
     "portabilidad": {
       "entornos_verificados": [

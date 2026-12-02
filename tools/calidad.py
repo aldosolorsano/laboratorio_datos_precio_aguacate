@@ -168,7 +168,7 @@ def iso25010(datos25012: dict) -> dict:
     e3 = _json(ROOT / "data" / "oro" / "calidad_e3.json") or {}
     tablero = ROOT / "docs" / "index.html"
     html = tablero.read_text(encoding="utf-8") if tablero.exists() else ""
-    graficas = html.count('class="plotly-graph-div"')
+    graficas = html.count('data-figura=')  # cada gráfica se dibuja en el navegador desde data-figura
     lecturas = html.count("class='lectura'") + html.count('class="lectura"')
     ruff = _cmd(sys.executable, "-m", "ruff", "check", ".", "--output-format", "concise")
     errores_ruff = None if ruff is None else (0 if "All checks passed" in ruff else ruff.count("\n"))
