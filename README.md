@@ -61,9 +61,9 @@ SNIIM · Banxico · Open-Meteo · Mastodon
 
 | Disponibilidad 14 d | Completitud oro | Cobertura | Secretos | Auditoría cruzada | Reproducibilidad |
 |---|---|---|---|---|---|
-| 95.54 % ✓ | 99.96 % ✓ | 74 % ✓ | 0 ✓ | sin evidencia ✗ | 8/8 ✓ |
+| 92.26 % ✗ | 99.96 % ✓ | 74 % ✓ | 0 ✓ | sin evidencia ✗ | 8/8 ✓ |
 
-**5 de 6.** No se declara el sello: la auditoría cruzada de E2 no se realizó. Para regenerar la evidencia: `scripts/verificar_calidad.sh`.
+**4 de 6** (medición del 2 dic 2026). No se declara el sello: la auditoría cruzada de E2 no se realizó y la disponibilidad cayó bajo el 95 % por una caída real del 30 nov al 2 dic: el cron de GitHub no se disparó el 30 y Open-Meteo falló el 1; 26 h sin captura fresca. La captura se recuperó el 2 dic; la falla sale de la ventana de 14 días el 16 dic. Para regenerar la evidencia: `scripts/verificar_calidad.sh`.
 
 ## Entregas
 

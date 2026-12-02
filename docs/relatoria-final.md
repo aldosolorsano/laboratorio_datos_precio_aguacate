@@ -24,7 +24,7 @@ Tiempo registrado en PSP: ver [`calidad/`](../calidad/) y la [retrospectiva PSP]
 1. **SNIIM como fuente principal en lugar de INEGI** (E0). El INPC de INEGI es mensual y al consumidor; el SNIIM es diario, mayorista y por central. Alternativa descartada: usar INEGI para el pronóstico.
 2. **Solo se admiten consultas del SNIIM con todas sus páginas verificadas** (E1). Una respuesta truncada contaminaría la serie. Esta decisión hizo visibles los huecos que en E4 se cerraron con la recaptura.
 3. **Mastodon en lugar de Reddit** (E2). Reddit no produjo una captura verificable y Mastodon ofrece una API pública oficial. Se conservan solo conteos.
-4. **En E4, publicar el Sello en 5 de 6 en vez de 6 de 6.** Al medir descubrimos que el 6 de 6 declarado en E3 no tenía evidencia. Alternativa descartada: dejar las cifras declaradas.
+4. **En E4, publicar el Sello en 4 de 6 en vez de 6 de 6.** Al medir descubrimos que el 6 de 6 declarado en E3 no tenía evidencia. Alternativa descartada: dejar las cifras declaradas.
 5. **Unidad de análisis multivariada = central de abasto** (E4), como planteaba la pregunta de E0. Alternativa descartada: PCA por cotización con clima y redes imputados con la mediana.
 
 ## 4. ¿Qué salió mal y cómo lo corregimos?
@@ -53,7 +53,7 @@ Tiempo registrado en PSP: ver [`calidad/`](../calidad/) y la [retrospectiva PSP]
 > *Borrador para que Luis lo revise y ajuste con sus palabras.*
 - **Ingeniería de Datos:** pensé que los huecos de la serie eran un problema del SNIIM. Al revisar el extractor encontré que el botón "Siguiente" recarga la página completa y que nuestro código perdía la página 2. Corregirlo convirtió 28 semanas en 160, y eso cambió todo lo demás: con datos completos el pronóstico cumple la regla de 36 periodos y apareció el ciclo anual. Aprendí que antes de culpar a la fuente hay que verificar el extractor.
 - **Análisis Estadístico:** el resultado que más me enseñó fue uno negativo. En Felipe Ángeles ningún modelo supera a "repetir el último precio", y en el experimento paralelizar empeoró el tiempo con lxml. También entendí por qué no basta un MANOVA cuando Mardia rechaza la normalidad: lo confirmamos con permutaciones de mercados completos, que no dependen de ese supuesto.
-- **Calidad en SI:** como Quality Lead de E4 medí lo que se había declarado. La cobertura era 19 %, no ≥ 60 %, y la auditoría cruzada no existía. Aprendí que un control que no puede fallar (`diagnostico = True`) no controla nada, y que publicar un Sello de 5 de 6 con evidencia vale más que un 6 de 6 sin ella.
+- **Calidad en SI:** como Quality Lead de E4 medí lo que se había declarado. La cobertura era 19 %, no ≥ 60 %, y la auditoría cruzada no existía. Aprendí que un control que no puede fallar (`diagnostico = True`) no controla nada, y que publicar un Sello de 4 de 6 con evidencia vale más que un 6 de 6 sin ella.
 
 ## 6. Evidencias
 

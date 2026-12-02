@@ -1,0 +1,64 @@
+{
+  "fecha_utc": "2026-12-02T22:10:12+00:00",
+  "commit": "f9b14d5c1e954f69be28b72528d83bb2873b5d18",
+  "pasos": [
+    "-m pipeline.e1",
+    "-m pipeline.e3",
+    "-m laboratorio.pronostico",
+    "-m laboratorio.estacionalidad",
+    "-m laboratorio.multivariado"
+  ],
+  "artefactos_comparados": 8,
+  "coinciden": 8,
+  "coinciden_pct": 100.0,
+  "detalle": [
+    {
+      "artefacto": "data/plata/precios_sniim.csv",
+      "sha256_equipo": "6178a1fe632b6537cd1b1551d2f1dac6ac321ab3c14257852d860d52e5164fc2",
+      "sha256_clon": "6178a1fe632b6537cd1b1551d2f1dac6ac321ab3c14257852d860d52e5164fc2",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/cuarentena/precios_sniim.csv",
+      "sha256_equipo": "18b2a65967832ab56667a3c83b941f16d81e1752e681537a510c053012ded1f0",
+      "sha256_clon": "18b2a65967832ab56667a3c83b941f16d81e1752e681537a510c053012ded1f0",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/oro/precios_semanales.csv",
+      "sha256_equipo": "5bfc65ce86bef838f7142f7ee749987f5f2b44ca9d693ebc3bf398bf8a5b8d14",
+      "sha256_clon": "5bfc65ce86bef838f7142f7ee749987f5f2b44ca9d693ebc3bf398bf8a5b8d14",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/oro/cotizaciones.csv",
+      "sha256_equipo": "eed1ae2ceeca690763d9f92e892091f86cc47a5e2d98a1f87de9c827a872341d",
+      "sha256_clon": "eed1ae2ceeca690763d9f92e892091f86cc47a5e2d98a1f87de9c827a872341d",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/oro/pronostico/evaluacion.json",
+      "sha256_equipo": "ac8ab051387a44d674dce9b8062f86d8b610b17ea7c0b48dc28df8365a62659b",
+      "sha256_clon": "ac8ab051387a44d674dce9b8062f86d8b610b17ea7c0b48dc28df8365a62659b",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/oro/estacionalidad.json",
+      "sha256_equipo": "3dea0700e125315dc445810fdee4cd5940e0f9513c887251a1b9d9036599896c",
+      "sha256_clon": "3dea0700e125315dc445810fdee4cd5940e0f9513c887251a1b9d9036599896c",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/oro/multivariado/resultados_multivariados.json",
+      "sha256_equipo": "39cae7e63f742d0e3ef3311ab70917bfa05746c56c6dba25b474ba624329068b",
+      "sha256_clon": "39cae7e63f742d0e3ef3311ab70917bfa05746c56c6dba25b474ba624329068b",
+      "coincide": true
+    },
+    {
+      "artefacto": "data/oro/multivariado/matriz_mercados.csv",
+      "sha256_equipo": "09cd093746ec2d3f000dcd5ca5605490f433e01c5db9c3349c14f30eafa867dd",
+      "sha256_clon": "09cd093746ec2d3f000dcd5ca5605490f433e01c5db9c3349c14f30eafa867dd",
+      "coincide": true
+    }
+  ]
+}

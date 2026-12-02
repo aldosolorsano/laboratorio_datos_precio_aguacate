@@ -99,11 +99,11 @@
 
 | Criterio | Umbral mínimo | Evidencia medida | Estado |
 |---|---|---|---|
-| Disponibilidad medida de la captura | ≥ 95 % en 14 días | 95.54 % · MTBF 321 h · MTTR 15 h ([`calidad/disponibilidad.json`](../../calidad/disponibilidad.json)) | Cumple |
+| Disponibilidad medida de la captura | ≥ 95 % en 14 días | 92.26 % · MTBF 310 h · MTTR 26 h (caída real del 30 nov al 2 dic: el cron de GitHub no se disparó el 30 y Open-Meteo falló el 1; 26 h sin captura fresca) ([`calidad/disponibilidad.json`](../../calidad/disponibilidad.json)) | **No cumple** |
 | Completitud de la capa oro (ISO/IEC 25012) | ≥ 95 % | 99.96 % de los valores aplicables ([`evaluacion-iso.md`](../E4/evaluacion-iso.md)) | Cumple |
 | Cobertura de pruebas automáticas | ≥ 60 % | 74 %, 53 pruebas ([`calidad/cobertura.json`](../../calidad/cobertura.json)) | Cumple |
 | Secretos expuestos en el repositorio | 0 | 0 en todo el historial (gitleaks, [`calidad/gitleaks.json`](../../calidad/gitleaks.json)) | Cumple |
 | Hallazgos críticos de auditoría abiertos | 0 | La auditoría cruzada no se realizó | **Sin evidencia** |
 | Reproducibilidad | Un tercero clona y obtiene los mismos resultados | 8 de 8 artefactos idénticos desde un clon limpio ([`calidad/reproducibilidad.json`](../../calidad/reproducibilidad.json)) | Cumple |
 
-**Resultado: 5 de 6 criterios con evidencia. El Sello TDL no se declara obtenido.**
+**Resultado: 4 de 6 criterios con evidencia (medición del 2 dic 2026). El Sello TDL no se declara obtenido.**

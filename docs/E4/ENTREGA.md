@@ -6,7 +6,7 @@
 
 Capturamos a diario precios mayoristas oficiales de 46 centrales de abasto (30,020 cotizaciones validadas, nov 2023 – nov 2026), tipo de cambio, clima y pulso social, y los pasamos por tres puertas de calidad automáticas.
 Demostramos que julio es 25 % más caro que la tendencia y febrero 18 % más barato, que el Norte paga 19 % más que el promedio nacional, y que en Iztapalapa el pronóstico a 1–4 semanas se equivoca 43 % menos que repetir el último precio.
-Todo es reproducible desde un clon limpio. El Sello TDL va en **5 de 6 criterios con evidencia**: falta la auditoría cruzada, que no se realizó en E2.
+Todo es reproducible desde un clon limpio. El Sello TDL va en **4 de 6 criterios con evidencia**: falta la auditoría cruzada, que no se realizó en E2, y la disponibilidad de los últimos 14 días quedó en 92.26 % por una caída de 26 h (30 nov–2 dic).
 
 ## Rúbrica E4 (una calificación para las tres materias)
 
@@ -19,7 +19,7 @@ Todo es reproducible desde un clon limpio. El Sello TDL va en **5 de 6 criterios
 | **Preguntas cruzadas (10)** | [`pitch-demo-day.md`](pitch-demo-day.md) § preguntas | Preparación por materia; los tres responden cualquiera |
 | **Modelo de negocio (10)** | [`modelo-negocio.md`](modelo-negocio.md) | Cliente, precio ($1,500/mes) y costo de operación con horas de analista (≈ $2,400/mes); equilibrio con 2 clientes |
 | Video de 2 min | [`guion-video-2min.md`](guion-video-2min.md) | Guion sobre la demo real |
-| Bono Sello TDL (+5) | [Sello en el tablero](../index.html#confianza) · [`calidad/evaluacion-calidad.json`](../../calidad/evaluacion-calidad.json) | **No se reclama:** 5 de 6, sin evidencia de auditoría cruzada |
+| Bono Sello TDL (+5) | [Sello en el tablero](../index.html#confianza) · [`calidad/evaluacion-calidad.json`](../../calidad/evaluacion-calidad.json) | **No se reclama:** 4 de 6 (sin auditoría cruzada; disponibilidad 92.26 % < 95 %) |
 | Bono cliente real (+5) | — | **No se reclama:** no hay carta ni video; solo la entrevista de E0 |
 
 ## Ingeniería de Datos
@@ -45,7 +45,7 @@ Todo es reproducible desde un clon limpio. El Sello TDL va en **5 de 6 criterios
 |---|---|---|
 | Reporte de hallazgos y recomendaciones con base en normas | [`revision-interna.md`](revision-interna.md) | 19 hallazgos con severidad, evidencia, acción y estado |
 | ISO/IEC 25010 y 25012 (faltante de E2) | [`evaluacion-iso.md`](evaluacion-iso.md) | 8 características del producto y 15 de los datos, medidas |
-| Sello TDL con evidencia | [`calidad/`](../../calidad/) · `scripts/verificar_calidad.sh` | Disponibilidad 95.54 % · completitud 99.96 % · cobertura 74 % · 0 secretos · reproducibilidad 8/8 · auditoría sin evidencia |
+| Sello TDL con evidencia | [`calidad/`](../../calidad/) · `scripts/verificar_calidad.sh` | Disponibilidad 92.26 % (no cumple) · completitud 99.96 % · cobertura 74 % · 0 secretos · reproducibilidad 8/8 · auditoría sin evidencia |
 | PSP | [`calidad/tiempo-*.csv`](../../calidad/) · [`calidad/defectos-*.csv`](../../calidad/) | Registros de E4 de Luis (D05–D12) ligados a la revisión interna |
 
 ## Relatoría

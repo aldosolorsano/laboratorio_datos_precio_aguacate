@@ -1,6 +1,6 @@
 # Evaluación del observatorio con ISO/IEC 25010 e ISO/IEC 25012
 
-**Medición:** 1 de diciembre de 2026, sobre el commit de E4. Cada cifra la calcula `tools/calidad.py` y queda en [`calidad/evaluacion-calidad.json`](../../calidad/evaluacion-calidad.json). Para regenerar todo: `scripts/verificar_calidad.sh`.
+**Medición:** 2 de diciembre de 2026, sobre el commit de E4. Cada cifra la calcula `tools/calidad.py` y queda en [`calidad/evaluacion-calidad.json`](../../calidad/evaluacion-calidad.json). Para regenerar todo: `scripts/verificar_calidad.sh`.
 
 > **Nota de honestidad.** Esta evaluación correspondía a E2 (Calidad, temas 4.1 y 4.2) y no se entregó entonces (hallazgo H-05 de la [revisión interna](revision-interna.md)). Se realizó en E4 como acción correctiva.
 
@@ -10,12 +10,12 @@ Escala de calificación usada en ambas tablas: **Alto** = cumple el objetivo con
 
 | Característica | Métrica | Medición | Objetivo | Calificación |
 |---|---|---|---|---|
-| Adecuación funcional | Requisitos verificables del observatorio que se cumplen (R1–R10) | 10 de 10 | 10 de 10 | Alto |
+| Adecuación funcional | Requisitos verificables del observatorio que se cumplen (R1–R10) | 9 de 10 (falla R1, disponibilidad) | 10 de 10 | Medio |
 | Eficiencia de desempeño | Tiempo del pipeline E3 sobre 30,020 cotizaciones · memoria del DataFrame | 5.5 s · 18.5 MB | < 60 s · < 100 MB | Alto |
 | | Configuración óptima del extractor según el [experimento factorial](experimento-factorial.md) | 1 proceso · lxml · Parquet, 90 % más rápida que la peor | Configuración elegida con evidencia | Alto |
 | Compatibilidad | Lectores que abren el dataset sin conversión (pandas CSV, pandas Parquet, pyarrow) | 3 de 3 (100 %) | 100 % | Alto |
-| Capacidad de interacción | Gráficas del tablero con lectura para el cliente · idioma declarado · vista móvil | 8 gráficas · 10 lecturas · `lang="es"` · *viewport* | Toda gráfica explicada | Alto |
-| Fiabilidad | Disponibilidad de la captura diaria, últimos 14 días (frescura ≤ 36 h) · MTBF · MTTR | 95.54 % · 321 h · 15 h | ≥ 95 % | Medio: cumple con poco margen; la falla del 1 de diciembre sigue abierta hasta que se integren los workflows corregidos |
+| Capacidad de interacción | Gráficas del tablero con lectura para el cliente · idioma declarado · vista móvil | 8 gráficas · 11 lecturas · `lang="es"` · *viewport* | Toda gráfica explicada | Alto |
+| Fiabilidad | Disponibilidad de la captura diaria, últimos 14 días (frescura ≤ 36 h) · MTBF · MTTR | 92.26 % · 310 h · 26 h | ≥ 95 % | **Bajo**: caída real del 30 nov al 2 dic: el cron de GitHub no se disparó el 30 y Open-Meteo falló el 1; 26 h sin captura fresca. Acción: reintentos con espera exponencial en Open-Meteo y workflows corregidos |
 | Seguridad | Secretos en el historial (gitleaks) · vulnerabilidades en dependencias (pip-audit) · campos personales en bronce | 0 · 0 de 35 paquetes · 0 | 0 · 0 · 0 | Alto |
 | Mantenibilidad | Cobertura de pruebas · errores de linter · complejidad ciclomática media (radon) | 74 % · 0 · 5.0 (A) | ≥ 60 % · 0 · ≤ 10 | Alto |
 | Portabilidad | Entornos donde el flujo corre sin cambios | Ubuntu 24.04 + Python 3.12 (CI) · Arch/CachyOS + Python 3.14 · Windows (`.bat`) | ≥ 2 sistemas | Alto |
@@ -52,7 +52,7 @@ Escala de calificación usada en ambas tablas: **Alto** = cumple el objetivo con
 | Precisión | Inherente y del sistema | Decimales publicados en precios | 2 (centavos) |
 | Trazabilidad | Inherente y del sistema | Filas de oro con archivo de bronce existente y fecha de ingesta · archivos con SHA-256 en el linaje | 100 % · 89 archivos |
 | Comprensibilidad | Inherente y del sistema | Columnas del dataset documentadas en la [ficha técnica](../E3/datasheet.md) | 100 % (18 de 18) |
-| Disponibilidad | Del sistema | Disponibilidad de la captura (ver fiabilidad) | 95.54 % |
+| Disponibilidad | Del sistema | Disponibilidad de la captura (ver fiabilidad) | 92.26 % |
 | Portabilidad | Del sistema | Lectores que abren el dataset | 3 de 3 |
 | Recuperabilidad | Del sistema | La capa bronce está versionada en git; oro se reconstruye desde bronce | Sí: `tools/reproducibilidad.py` reconstruye en un clon limpio |
 
@@ -69,6 +69,6 @@ Escala de calificación usada en ambas tablas: **Alto** = cumple el objetivo con
 
 ## 4. Conclusión
 
-El producto cumple o supera el objetivo en las 8 características de ISO/IEC 25010. La fiabilidad queda en **medio** porque la disponibilidad (95.54 %) tiene poco margen sobre el 95 %. Los datos cumplen las 15 características medidas de ISO/IEC 25012, con completitud de 99.96 % sobre valores aplicables.
+De las 8 características de ISO/IEC 25010, 6 cumplen con calificación alta. La adecuación funcional queda en **medio** (9 de 10 requisitos: falla R1). La fiabilidad queda en **bajo**: la disponibilidad medida al 2 de diciembre fue de 92.26 %, por debajo del 95 %, por la caída de 26 h del 30 nov al 2 dic; la captura se recuperó el 2 de diciembre. Los datos cumplen las 15 características medidas de ISO/IEC 25012, con completitud de 99.96 % sobre valores aplicables.
 
 Queda pendiente la auditoría cruzada (H-01). Es la única evidencia del Sello TDL que el equipo no puede producir por sí mismo.

@@ -94,22 +94,22 @@ Detalle completo en [`experimento-factorial.md`](experimento-factorial.md). Dise
 | Puerta 1 · datos | pandera en `pipeline/e1.py` (usada también por E3) |
 | Puerta 2 · integración continua | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml): ruff, 53 pruebas con cobertura ≥ 60 % (medida: 74 %), pipeline, laboratorio, pip-audit y gitleaks |
 | Puerta 3 · supuestos | ADF, Ljung-Box y ARCH (pronóstico); Shapiro-Wilk y Levene (experimento); Mardia (multivariado) |
-| Fiabilidad | `tools/disponibilidad.py` sobre la bitácora pública de Actions. 14 días: 95.54 %, MTBF 321 h, MTTR 15 h |
+| Fiabilidad | `tools/disponibilidad.py` sobre la bitácora pública de Actions. 14 días (al 2 dic): 92.26 %, MTBF 310 h, MTTR 26 h, por una caída real del 30 nov al 2 dic: el cron de GitHub no se disparó el 30 y Open-Meteo falló el 1; 26 h sin captura fresca |
 | ISO/IEC 25010 y 25012 | [`evaluacion-iso.md`](evaluacion-iso.md) |
 | Modelos de proceso (MoProSoft, CMMI, SPICE, PSP/TSP) | [`docs/E3/modelos-proceso-sello-tdl.md`](../E3/modelos-proceso-sello-tdl.md) |
 
-### Sello TDL (estado real al 1 de diciembre de 2026)
+### Sello TDL (estado real al 2 de diciembre de 2026)
 
 | Criterio | Umbral | Medido | Estado |
 |---|---|---|---|
-| Disponibilidad de la captura (14 días) | ≥ 95 % | 95.54 % | Cumple |
+| Disponibilidad de la captura (14 días) | ≥ 95 % | 92.26 % (caída de 26 h, 30 nov–2 dic) | **No cumple** |
 | Completitud de la capa oro (ISO/IEC 25012) | ≥ 95 % | 99.96 % | Cumple |
 | Cobertura de pruebas | ≥ 60 % | 74 % | Cumple |
 | Secretos expuestos | 0 | 0 (gitleaks, historial completo) | Cumple |
 | Hallazgos críticos de auditoría abiertos | 0 | Sin auditoría cruzada | **Sin evidencia** |
 | Reproducibilidad | Un clon limpio produce los mismos resultados | 8/8 artefactos idénticos (`tools/reproducibilidad.py`) | Cumple |
 
-**5 de 6 criterios con evidencia. El Sello no se declara obtenido.**
+**4 de 6 criterios con evidencia (medición del 2 dic 2026). El Sello no se declara obtenido.**
 
 ## 6. Resultados de auditoría
 

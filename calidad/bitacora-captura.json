@@ -1,0 +1,695 @@
+[
+ {
+  "id": 46871921474,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-12-02T11:30:41Z",
+  "fin_utc": "2026-12-02T11:31:17Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46871921474"
+ },
+ {
+  "id": 46856108072,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-12-02T09:56:40Z",
+  "fin_utc": "2026-12-02T09:57:02Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46856108072"
+ },
+ {
+  "id": 46568668912,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-12-01T03:27:36Z",
+  "fin_utc": "2026-12-01T03:28:17Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46568668912"
+ },
+ {
+  "id": 46567458500,
+  "workflow": "captura-sniim",
+  "evento": "schedule",
+  "inicio_utc": "2026-12-01T03:17:45Z",
+  "fin_utc": "2026-12-01T03:18:53Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46567458500"
+ },
+ {
+  "id": 46562211081,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:35:23Z",
+  "fin_utc": "2026-12-01T02:36:06Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46562211081"
+ },
+ {
+  "id": 46562209317,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:35:22Z",
+  "fin_utc": "2026-12-01T02:35:22Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46562209317"
+ },
+ {
+  "id": 46562201725,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:35:19Z",
+  "fin_utc": "2026-12-01T02:35:58Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46562201725"
+ },
+ {
+  "id": 46562199391,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:35:18Z",
+  "fin_utc": "2026-12-01T02:35:18Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46562199391"
+ },
+ {
+  "id": 46560272321,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:20:08Z",
+  "fin_utc": "2026-12-01T02:20:50Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46560272321"
+ },
+ {
+  "id": 46560270341,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:20:07Z",
+  "fin_utc": "2026-12-01T02:20:07Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46560270341"
+ },
+ {
+  "id": 46560265584,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:20:06Z",
+  "fin_utc": "2026-12-01T02:20:38Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46560265584"
+ },
+ {
+  "id": 46560263163,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:20:05Z",
+  "fin_utc": "2026-12-01T02:20:05Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46560263163"
+ },
+ {
+  "id": 46559245583,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:12:05Z",
+  "fin_utc": "2026-12-01T02:12:44Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46559245583"
+ },
+ {
+  "id": 46559243934,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:12:04Z",
+  "fin_utc": "2026-12-01T02:12:04Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46559243934"
+ },
+ {
+  "id": 46559241476,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:12:03Z",
+  "fin_utc": "2026-12-01T02:12:34Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46559241476"
+ },
+ {
+  "id": 46559239850,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:12:02Z",
+  "fin_utc": "2026-12-01T02:12:02Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46559239850"
+ },
+ {
+  "id": 46559147220,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:11:18Z",
+  "fin_utc": "2026-12-01T02:11:56Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46559147220"
+ },
+ {
+  "id": 46559145083,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-12-01T02:11:17Z",
+  "fin_utc": "2026-12-01T02:11:17Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46559145083"
+ },
+ {
+  "id": 46548189616,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-12-01T00:48:16Z",
+  "fin_utc": "2026-12-01T00:48:56Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46548189616"
+ },
+ {
+  "id": 46310158227,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-29T21:05:26Z",
+  "fin_utc": "2026-11-29T21:06:06Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46310158227"
+ },
+ {
+  "id": 46302914902,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-29T19:48:11Z",
+  "fin_utc": "2026-11-29T19:48:30Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46302914902"
+ },
+ {
+  "id": 46187772269,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-28T20:42:09Z",
+  "fin_utc": "2026-11-28T20:42:46Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46187772269"
+ },
+ {
+  "id": 46181134699,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-28T19:25:54Z",
+  "fin_utc": "2026-11-28T19:26:11Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46181134699"
+ },
+ {
+  "id": 46072481111,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-27T21:46:47Z",
+  "fin_utc": "2026-11-27T21:47:17Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46072481111"
+ },
+ {
+  "id": 46064366345,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-27T20:32:50Z",
+  "fin_utc": "2026-11-27T20:33:10Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46064366345"
+ },
+ {
+  "id": 45902285018,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-26T22:03:40Z",
+  "fin_utc": "2026-11-26T22:04:14Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45902285018"
+ },
+ {
+  "id": 45893689055,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-26T20:48:26Z",
+  "fin_utc": "2026-11-26T20:48:46Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45893689055"
+ },
+ {
+  "id": 45884070057,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:29:56Z",
+  "fin_utc": "2026-11-26T19:30:24Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45884070057"
+ },
+ {
+  "id": 45884068554,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:29:55Z",
+  "fin_utc": "2026-11-26T19:29:55Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45884068554"
+ },
+ {
+  "id": 45884048205,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:29:44Z",
+  "fin_utc": "2026-11-26T19:30:16Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45884048205"
+ },
+ {
+  "id": 45884046532,
+  "workflow": ".github/workflows/actualizacion-automatica.yml",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:29:44Z",
+  "fin_utc": "2026-11-26T19:29:44Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45884046532"
+ },
+ {
+  "id": 45882863543,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:20:06Z",
+  "fin_utc": "2026-11-26T19:20:43Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45882863543"
+ },
+ {
+  "id": 45882853614,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:20:02Z",
+  "fin_utc": "2026-11-26T19:20:33Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45882853614"
+ },
+ {
+  "id": 45880730891,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T19:03:32Z",
+  "fin_utc": "2026-11-26T19:04:14Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45880730891"
+ },
+ {
+  "id": 45880122427,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T18:58:51Z",
+  "fin_utc": "2026-11-26T18:59:23Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45880122427"
+ },
+ {
+  "id": 45880117269,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T18:58:49Z",
+  "fin_utc": "2026-11-26T18:59:18Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45880117269"
+ },
+ {
+  "id": 45880092508,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T18:58:36Z",
+  "fin_utc": "2026-11-26T18:59:32Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45880092508"
+ },
+ {
+  "id": 45879809419,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-26T18:56:16Z",
+  "fin_utc": "2026-11-26T18:57:09Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45879809419"
+ },
+ {
+  "id": 45716983350,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-25T22:53:25Z",
+  "fin_utc": "2026-11-25T22:54:32Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45716983350"
+ },
+ {
+  "id": 45716487779,
+  "workflow": "Validación E1 y E2",
+  "evento": "pull_request",
+  "inicio_utc": "2026-11-25T22:49:41Z",
+  "fin_utc": "2026-11-25T22:50:46Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45716487779"
+ },
+ {
+  "id": 45716103782,
+  "workflow": "Validación E1 y E2",
+  "evento": "push",
+  "inicio_utc": "2026-11-25T22:46:49Z",
+  "fin_utc": "2026-11-25T22:47:33Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45716103782"
+ },
+ {
+  "id": 45714385441,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-25T22:34:27Z",
+  "fin_utc": "2026-11-25T22:35:07Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45714385441"
+ },
+ {
+  "id": 45710191902,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-25T22:05:27Z",
+  "fin_utc": "2026-11-25T22:06:02Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45710191902"
+ },
+ {
+  "id": 45699649343,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-25T20:56:09Z",
+  "fin_utc": "2026-11-25T20:56:30Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45699649343"
+ },
+ {
+  "id": 45504909513,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-24T22:52:16Z",
+  "fin_utc": "2026-11-24T22:53:00Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45504909513"
+ },
+ {
+  "id": 45494928374,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-24T21:49:24Z",
+  "fin_utc": "2026-11-24T21:49:47Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45494928374"
+ },
+ {
+  "id": 45297917253,
+  "workflow": "captura-e2",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-24T00:31:58Z",
+  "fin_utc": "2026-11-24T00:32:38Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45297917253"
+ },
+ {
+  "id": 45297146290,
+  "workflow": "captura-sniim",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-24T00:26:17Z",
+  "fin_utc": "2026-11-24T00:27:11Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45297146290"
+ },
+ {
+  "id": 45286735493,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-23T23:12:20Z",
+  "fin_utc": "2026-11-23T23:12:41Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45286735493"
+ },
+ {
+  "id": 45240136424,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-23T18:36:11Z",
+  "fin_utc": "2026-11-23T18:36:48Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45240136424"
+ },
+ {
+  "id": 45240095828,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-23T18:35:57Z",
+  "fin_utc": "2026-11-23T18:36:32Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45240095828"
+ },
+ {
+  "id": 45072089602,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-22T21:26:14Z",
+  "fin_utc": "2026-11-22T21:26:49Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45072089602"
+ },
+ {
+  "id": 45071518104,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-22T21:20:09Z",
+  "fin_utc": "2026-11-22T21:20:45Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45071518104"
+ },
+ {
+  "id": 45071512799,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-22T21:20:05Z",
+  "fin_utc": "2026-11-22T21:20:44Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45071512799"
+ },
+ {
+  "id": 45071458743,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-22T21:19:31Z",
+  "fin_utc": "2026-11-22T21:20:18Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45071458743"
+ },
+ {
+  "id": 45057712775,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-22T18:54:35Z",
+  "fin_utc": "2026-11-22T18:55:03Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/45057712775"
+ },
+ {
+  "id": 44936147158,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-21T18:33:06Z",
+  "fin_utc": "2026-11-21T18:33:25Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/44936147158"
+ },
+ {
+  "id": 44802621055,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-20T19:29:38Z",
+  "fin_utc": "2026-11-20T19:29:58Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/44802621055"
+ },
+ {
+  "id": 44602451886,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-19T19:50:19Z",
+  "fin_utc": "2026-11-19T19:50:43Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/44602451886"
+ },
+ {
+  "id": 44384563857,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-18T19:50:25Z",
+  "fin_utc": "2026-11-18T19:50:51Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/44384563857"
+ },
+ {
+  "id": 44168137208,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-17T20:19:47Z",
+  "fin_utc": "2026-11-17T20:20:08Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/44168137208"
+ },
+ {
+  "id": 43971476365,
+  "workflow": "captura-sniim",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-16T22:35:16Z",
+  "fin_utc": "2026-11-16T22:35:59Z",
+  "conclusion": "failure",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43971476365"
+ },
+ {
+  "id": 43960611359,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-16T21:29:31Z",
+  "fin_utc": "2026-11-16T21:29:53Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43960611359"
+ },
+ {
+  "id": 43746283752,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-15T18:21:18Z",
+  "fin_utc": "2026-11-15T18:21:38Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43746283752"
+ },
+ {
+  "id": 43621697172,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-14T17:32:53Z",
+  "fin_utc": "2026-11-14T17:33:10Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43621697172"
+ },
+ {
+  "id": 43505860622,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-13T20:54:38Z",
+  "fin_utc": "2026-11-13T20:55:38Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43505860622"
+ },
+ {
+  "id": 43488391300,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-13T19:02:33Z",
+  "fin_utc": "2026-11-13T19:02:53Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43488391300"
+ },
+ {
+  "id": 43465631349,
+  "workflow": "Validación E1",
+  "evento": "pull_request",
+  "inicio_utc": "2026-11-13T16:43:48Z",
+  "fin_utc": "2026-11-13T16:44:31Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43465631349"
+ },
+ {
+  "id": 43465622961,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-13T16:43:45Z",
+  "fin_utc": "2026-11-13T16:44:43Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43465622961"
+ },
+ {
+  "id": 43465622947,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-13T16:43:45Z",
+  "fin_utc": "2026-11-13T16:44:49Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43465622947"
+ },
+ {
+  "id": 43463618417,
+  "workflow": "Validación E1",
+  "evento": "pull_request",
+  "inicio_utc": "2026-11-13T16:31:51Z",
+  "fin_utc": "2026-11-13T16:32:29Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43463618417"
+ },
+ {
+  "id": 43463430349,
+  "workflow": "Validación E1",
+  "evento": "push",
+  "inicio_utc": "2026-11-13T16:30:42Z",
+  "fin_utc": "2026-11-13T16:31:22Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43463430349"
+ },
+ {
+  "id": 43289861085,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-12T19:24:35Z",
+  "fin_utc": "2026-11-12T19:24:55Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43289861085"
+ },
+ {
+  "id": 43084132739,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-11T19:06:53Z",
+  "fin_utc": "2026-11-11T19:07:14Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/43084132739"
+ },
+ {
+  "id": 42882596205,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-10T19:10:28Z",
+  "fin_utc": "2026-11-10T19:10:48Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/42882596205"
+ },
+ {
+  "id": 42706105380,
+  "workflow": "captura-bronce",
+  "evento": "schedule",
+  "inicio_utc": "2026-11-09T21:49:17Z",
+  "fin_utc": "2026-11-09T21:49:36Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/42706105380"
+ },
+ {
+  "id": 42563598963,
+  "workflow": "captura-bronce",
+  "evento": "workflow_dispatch",
+  "inicio_utc": "2026-11-09T04:46:06Z",
+  "fin_utc": "2026-11-09T04:46:30Z",
+  "conclusion": "success",
+  "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/42563598963"
+ }
+]
