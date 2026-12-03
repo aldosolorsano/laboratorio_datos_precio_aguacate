@@ -1,8 +1,8 @@
 # Ficha técnica del dataset (*Datasheet for Datasets*)
 
 **Dataset:** Precios mayoristas del aguacate Hass en México y variables de contexto (nov 2023 – nov 2026)
-**Versión:** 4.0 (E4, 1 de diciembre de 2026) · versión 3.0 publicada en E3
-**Licencia:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+**Versión:** 4.1 (Sesiones #54–#55, 2 de diciembre de 2026) · 4.0 en E4 · 3.0 en E3
+**Licencia:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) · archivo [`data/curado/LICENSE`](../../data/curado/LICENSE). El código usa MIT ([`LICENSE`](../../LICENSE)).
 **Archivos:**
 - `data/curado/precios_aguacate_mexico.csv` (UTF-8, separado por comas)
 - `data/curado/precios_aguacate_mexico.parquet` (Apache Parquet, compresión Snappy, tipos `float32` y `category`)
@@ -97,8 +97,81 @@ Las cifras de esta ficha salen de `data/oro/calidad_e3.json`, `data/oro/calidad.
   author    = {Solórzano Sánchez, Aldo Israel and Meléndez Guzmán, Elías and Machuca Carrillo, Luis Fernando},
   title     = {Precios mayoristas del aguacate Hass en México y variables de contexto (2023--2026)},
   year      = {2026},
-  version   = {4.0},
+  version   = {4.1},
   publisher = {GitHub},
   url       = {https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate}
 }
 ```
+
+## 7. Ficha técnica por fuente (justificación, estructura, transformaciones y limitaciones)
+
+Cobertura medida sobre el dataset curado del 2 dic 2026 (30,020 filas, 9 nov 2023 – 30 nov 2026).
+
+### 7.1 SNIIM · Secretaría de Economía (fuente principal)
+
+| Aspecto | Detalle |
+|---|---|
+| Justificación técnica | Única fuente oficial, pública y diaria de precios **mayoristas** del aguacate Hass por central de abasto y origen. Sin ella no existe la variable objetivo. No ofrece API ni descarga masiva: solo un formulario ASP.NET con paginación, por eso se automatiza con Playwright. |
+| Estructura en bronce | HTML crudo por ventana y página: `data/bronce/sniim/{fecha_captura}/aguacate_hass_primera_{desde}_{hasta}_pNN.html` + copia de `robots.txt`. Hash SHA-256 de cada archivo en `data/oro/linaje.json`. |
+| Columnas que aporta | `fecha`, `presentacion`, `origen`, `mercado`, `minimo_mxn_kg`, `maximo_mxn_kg`, `frecuente_mxn_kg`, `archivo_sniim`, `ingesta_bronce_fecha`. |
+| Transformaciones | Parseo de la tabla HTML → conversión de precio por presentación a MXN/kg → puerta pandera (tipos, precio > 0, mínimo ≤ frecuente ≤ máximo, clave única) → cuarentena con motivo → deduplicación de ventanas traslapadas (1,298 filas idénticas). |
+| Cobertura histórica | 768 fechas, 46 mercados, 14 orígenes. 160 semanas continuas en Iztapalapa; Monterrey solo 29 semanas continuas (no se pronostica). |
+| Límites reales | Sin límite de peticiones publicado: el equipo se autolimita a 3 s entre acciones y ventanas de 10 días. El sitio es lento y la paginación falla de forma intermitente (corrida programada del 1 dic: "no se pudo llegar a la página 2"). El extractor **falla en voz alta** si una ventana queda incompleta; nunca publica una semana parcial. |
+| robots.txt y ToS | `robots_ok()` descarga y evalúa `robots.txt` antes de cada sesión y se detiene si la ruta no está permitida; la copia queda en bronce. User-Agent identificado `TrustedDataLab-Aguacate`. Datos públicos del Gobierno de México, con atribución. |
+
+### 7.2 Banxico SIE · tipo de cambio FIX (serie SF43718)
+
+| Aspecto | Detalle |
+|---|---|
+| Justificación técnica | El FIX es el tipo de cambio oficial que publica el banco central; el aguacate es un bien de exportación y el dólar cambia el atractivo de vender al mercado interno. API REST estable y documentada. |
+| Estructura en bronce | `data/bronce/banxico/usdmxn_{fecha}.json` con la respuesta completa de la API (`fecha`, `dato`). |
+| Columnas que aporta | `fix_mxn_usd`, `archivo_banxico`. |
+| Transformaciones | Conversión de texto a número, fecha ISO, unión por fecha exacta (sin interpolar fines de semana). |
+| Cobertura | 99.46 % de las filas (9 nov 2023 – 27 nov 2026). Faltan días sin publicación del FIX. |
+| Límites reales | Requiere token gratuito (`BANXICO_TOKEN`, guardado en GitHub Secrets, nunca en el repo: gitleaks = 0 hallazgos). El extractor hace **1 petición por ejecución**, muy por debajo de cualquier límite del SIE. Sin token, la captura se omite y se usa la última captura válida. |
+| Términos | Uso libre con atribución a Banco de México. |
+
+### 7.3 Open-Meteo Archive API · clima
+
+| Aspecto | Detalle |
+|---|---|
+| Justificación técnica | Lluvia y temperatura en Uruapan, Tancítaro y Ciudad Guzmán explican la oferta en huerta. API sin llave, histórica, con licencia abierta. |
+| Estructura en bronce | `data/bronce/openmeteo/{localidad}_{fecha}.json` con series diarias y `_meta.licencia`. |
+| Columnas que aporta | `temperatura_c`, `precipitacion_mm`, `archivo_clima`. |
+| Transformaciones | Promedio de las localidades asociadas a cada origen (Michoacán, Jalisco); **no se imputa** clima a orígenes sin estación. |
+| Cobertura | 66.66 % de las filas (solo orígenes Michoacán y Jalisco, por diseño); hasta 20 nov 2026 por el retraso de ~7 días del archivo. |
+| Límites reales | Uso gratuito no comercial con límites diarios/por minuto de la API pública. El extractor hace 3 peticiones por ejecución con 2 s de pausa y **reintentos con espera exponencial ante 429/5xx**. Falla real registrada: 1 dic 2026 (ver Sello TDL en README). |
+| Términos | CC BY 4.0, atribución a Open-Meteo.com. |
+
+### 7.4 Mastodon (mastodon.social) · fuente especializada de atención pública
+
+| Aspecto | Detalle |
+|---|---|
+| Justificación técnica | Sustituye a Reddit (descartada en E2 por falta de credenciales y captura verificable). API pública oficial, sin autenticación para etiquetas públicas. |
+| Estructura en bronce | JSON con `id` numérico, fecha, etiqueta y tres contadores por publicación. |
+| Columnas que aporta | `menciones_redes`, `interacciones_totales`, `archivo_redes`. |
+| Transformaciones | Deduplicación por `id`, agregación diaria (conteo y suma de interacciones), unión por fecha. 0 = día observado sin publicaciones; nulo = fuera de la ventana observada. |
+| Cobertura | 23.02 % de las filas (13 mar – 26 nov 2026): la API solo devuelve publicaciones recientes, no hay historia completa. |
+| Límites reales | 300 peticiones / 5 min por IP. El extractor hace como máximo 12 peticiones por ejecución con 1.5 s de pausa. Volumen bajo (≈ 0.8 publicaciones/día) y etiquetas globales: **solo descriptivo**, fuera del pronóstico y del MANOVA. |
+| Términos | Términos de mastodon.social; el contenido pertenece a sus autores y **no se redistribuye**. |
+
+### 7.5 INEGI (INPC) y Reddit
+
+El extractor de INEGI existe pero **no alimenta** el dataset publicado (el INPC es precio al consumidor, otra escala). Reddit quedó **descartada**: el workflow `captura-e2` fallaba por falta de credenciales y se retiró de `main`.
+
+## 8. Seguridad y privacidad (PII)
+
+| Fuente | ¿Contiene PII en origen? | Mecanismo aplicado | ¿PII en el dataset publicado? |
+|---|---|---|---|
+| SNIIM | No (precios por mercado) | — | No |
+| Banxico | No | Token solo en GitHub Secrets; escaneo gitleaks en CI | No |
+| Open-Meteo | No (coordenadas de municipios) | — | No |
+| Mastodon | **Sí**: `account`, `username`, `content`, `url` | **Exclusión en origen** (minimización): esos campos se descartan antes de escribir bronce. Se conserva solo el `id` numérico para deduplicar, y **se excluye** del dataset curado, que publica **solo conteos diarios agregados**. | No |
+| Reddit | Sí | Fuente descartada; sin capturas en producción | No |
+
+Controles verificables:
+- Prueba `test_redes_solo_guarda_conteos_y_respeta_pausa` (CI en cada push).
+- `tools/calidad.py` mide `confidencialidad_campos_personales_en_bronce = 0`.
+- `calidad/gitleaks.json`: 0 secretos en el historial.
+
+**Declaración:** el dataset publicado en `data/curado/` **no contiene datos personales**. No se aplicó enmascaramiento ni seudonimización porque los campos personales nunca se almacenan (exclusión) y la única referencia vinculable (`id` de publicación) se elimina al agregar por día.

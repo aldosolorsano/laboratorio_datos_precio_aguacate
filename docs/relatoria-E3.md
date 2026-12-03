@@ -55,7 +55,7 @@ Generar el **mapa completo** del observatorio integrando análisis estadístico 
 
 **Calidad:** La retrospectiva PSP con datos reales (21.25 horas de registro en 4 entregas) demuestra que nuestra exactitud de estimación mejoró de +35% a +15% de error. Las revisiones de código cortas (< 15 min) no detectaron defectos de configuración que sí detectaron las pruebas automáticas: esto justifica las puertas de calidad automáticas (pandera + CI) como compensación a revisiones informales.
 
-**Ingeniería de Datos:** La optimización del pipeline (41% más rápido, 97.1% menos almacenamiento en Parquet) demuestra que el formato de serialización importa tanto como el algoritmo. La automatización GitHub Actions convierte el observatorio en un producto, no en un ejercicio: los datos se actualizan solos cada lunes sin que el usuario intervenga.
+**Ingeniería de Datos:** La optimización del pipeline (limpieza 2.85× más rápida y 98 % menos almacenamiento con Parquet, re-medido el 2 dic; ver [optimización medida](E3/optimizacion-medida.md)) demuestra que el formato de serialización importa tanto como el algoritmo. La automatización GitHub Actions convierte el observatorio en un producto, no en un ejercicio: los datos se actualizan solos cada lunes sin que el usuario intervenga.
 
 ---
 
@@ -76,6 +76,27 @@ Generar el **mapa completo** del observatorio integrando análisis estadístico 
 | Dataset publicado CSV | [`data/curado/precios_aguacate_mexico.csv`](../data/curado/precios_aguacate_mexico.csv) |
 | Dataset publicado Parquet | [`data/curado/precios_aguacate_mexico.parquet`](../data/curado/precios_aguacate_mexico.parquet) |
 | Datasheet técnico | [`docs/E3/datasheet.md`](E3/datasheet.md) |
+
+---
+
+## 7. Sesiones #54–#55 (2 dic 2026): consolidación y pre-auditoría
+
+| Actividad | Resultado | Evidencia |
+|---|---|---|
+| Saneamiento de CI | Las 6 últimas corridas de `CI · puertas de calidad` están en verde. El workflow `captura-e2` (Reddit sin credenciales) ya se había retirado. | [`d364510`](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/commit/d364510) · [`a2b9b54`](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/commit/a2b9b54) |
+| Corrida local completa | `scripts/actualizar.sh --sin-captura` en 17.0 s, 30,020 filas, 8 en cuarentena. 53 de 53 pruebas pasan. `demo.py --sin-red` en 19 s. | [`docs/E3/optimizacion-medida.md`](E3/optimizacion-medida.md) |
+| Ficha técnica por fuente + PII | Justificación, estructura, transformaciones, cobertura, límites de peticiones, robots.txt y términos de uso de cada fuente; tabla PII con el mecanismo aplicado | [`docs/E3/datasheet.md` §7–8](E3/datasheet.md) |
+| Licencia visible | `LICENSE` (MIT, código) y `data/curado/LICENSE` (CC BY 4.0, dataset). El README ya las declaraba, pero los archivos no existían. | [`LICENSE`](../LICENSE) · [`data/curado/LICENSE`](../data/curado/LICENSE) |
+| Optimización re-medida | Mediana de 4 corridas: limpieza 4.15 s → 1.45 s; fallos de Actions 56.0 % → 22.2 %; semanas continuas 28 → 160 | [`docs/E3/optimizacion-medida.md`](E3/optimizacion-medida.md) |
+| Plan B y defensa | Respuesta al jurado, tabla de fallas con su acción y matriz de dominio cruzado | [`docs/E4/plan-b-y-defensa.md`](E4/plan-b-y-defensa.md) |
+
+**Pre-auditoría (4 puntos) · hallazgos propios corregidos hoy:**
+1. (a) Ficha y licencia: el README decía "Dataset CC BY 4.0 · Código MIT", pero no había archivo de licencia. **Corregido.** El datasheet no tenía límites por fuente ni una tabla PII explícita. **Corregido.**
+2. (b) Tabla antes/después: `metricas_optimizacion.json` era del 26 nov (15,338 filas) y la relatoría decía "41 % más rápido", cifra que no coincidía con el JSON (49.2 %). **Re-medido** sobre 30,020 filas y cifras unificadas.
+3. (c) Pipeline/Actions: CI en verde. Las capturas programadas de SNIIM aún pueden fallar por la paginación del sitio; el extractor falla en voz alta en vez de publicar datos parciales. Queda documentado en el Plan B.
+4. (d) Relatoría E3: esta sección, con enlaces a commits.
+
+**Pre-auditoría cruzada con otro equipo:** _(llenar en clase: equipo revisor, observaciones recibidas y commit de la corrección)_.
 
 ---
 
