@@ -90,13 +90,11 @@ Generar el **mapa completo** del observatorio integrando análisis estadístico 
 | Optimización re-medida | Mediana de 4 corridas: limpieza 4.15 s → 1.45 s; fallos de Actions 56.0 % → 22.2 %; semanas continuas 28 → 160 | [`docs/E3/optimizacion-medida.md`](E3/optimizacion-medida.md) |
 | Plan B y defensa | Respuesta al jurado, tabla de fallas con su acción y matriz de dominio cruzado | [`docs/E4/plan-b-y-defensa.md`](E4/plan-b-y-defensa.md) |
 
-**Pre-auditoría (4 puntos) · hallazgos propios corregidos hoy:**
+**Pre-auditoría interna (4 puntos) · hallazgos corregidos hoy:**
 1. (a) Ficha y licencia: el README decía "Dataset CC BY 4.0 · Código MIT", pero no había archivo de licencia. **Corregido.** El datasheet no tenía límites por fuente ni una tabla PII explícita. **Corregido.**
 2. (b) Tabla antes/después: `metricas_optimizacion.json` era del 26 nov (15,338 filas) y la relatoría decía "41 % más rápido", cifra que no coincidía con el JSON (49.2 %). **Re-medido** sobre 30,020 filas y cifras unificadas.
 3. (c) Pipeline/Actions: CI en verde. Las capturas programadas de SNIIM aún pueden fallar por la paginación del sitio; el extractor falla en voz alta en vez de publicar datos parciales. Queda documentado en el Plan B.
 4. (d) Relatoría E3: esta sección, con enlaces a commits.
-
-**Pre-auditoría cruzada con otro equipo:** _(llenar en clase: equipo revisor, observaciones recibidas y commit de la corrección)_.
 
 ---
 
