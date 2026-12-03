@@ -1,0 +1,255 @@
+{
+  "generado_utc": "2026-12-02T22:32:34+00:00",
+  "iso25012": {
+    "inherentes": {
+      "exactitud_sintactica_pct": 99.973,
+      "exactitud_semantica_rango_5_250_mxn_kg_pct": 100.0,
+      "completitud": {
+        "completitud_aplicable_pct": 99.96,
+        "completitud_bruta_todas_las_celdas_pct": 81.55,
+        "por_columna": {
+          "fecha": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "presentacion": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "origen": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "mercado": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "minimo_mxn_kg": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "maximo_mxn_kg": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "frecuente_mxn_kg": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "archivo_sniim": {
+            "esperados": 30020,
+            "presentes": 30020,
+            "completitud_pct": 100.0
+          },
+          "fix_mxn_usd": {
+            "esperados": 29982,
+            "presentes": 29859,
+            "completitud_pct": 99.59
+          },
+          "temperatura_c": {
+            "esperados": 20012,
+            "presentes": 20012,
+            "completitud_pct": 100.0
+          },
+          "precipitacion_mm": {
+            "esperados": 20012,
+            "presentes": 20012,
+            "completitud_pct": 100.0
+          },
+          "menciones_redes": {
+            "esperados": 6912,
+            "presentes": 6912,
+            "completitud_pct": 100.0
+          }
+        }
+      },
+      "consistencia_min_frec_max_pct": 100.0,
+      "consistencia_un_fix_por_fecha": true,
+      "unicidad_claves_duplicadas": 0,
+      "credibilidad_fuentes_oficiales_pct": 100.0,
+      "actualidad_ultima_cotizacion": "2026-11-30",
+      "actualidad_dias_de_retraso": 2
+    },
+    "dependientes_del_sistema": {
+      "trazabilidad_bronce_oro_pct": 100.0,
+      "archivos_bronce_con_sha256": 89,
+      "comprensibilidad_columnas_documentadas_pct": 100.0,
+      "columnas_sin_documentar": [],
+      "confidencialidad_campos_personales_en_bronce": 0,
+      "accesibilidad_formatos_abiertos": [
+        "CSV",
+        "Apache Parquet"
+      ],
+      "portabilidad_lectura_ok": {
+        "pandas_csv": true,
+        "pandas_parquet": true,
+        "pyarrow_parquet": true
+      },
+      "eficiencia_bytes_por_registro_parquet": 6.31,
+      "precision_decimales_publicados": 2,
+      "recuperabilidad_bronce_versionado_en_git": true,
+      "disponibilidad_pct": 92.26
+    }
+  },
+  "iso25010": {
+    "adecuacion_funcional": {
+      "metrica": "Requisitos del observatorio verificados automáticamente",
+      "requisitos": [
+        {
+          "id": "R1",
+          "requisito": "Captura automática diaria con disponibilidad ≥ 95 % (14 días)",
+          "cumple": false
+        },
+        {
+          "id": "R2",
+          "requisito": "Serie histórica ≥ 36 periodos para pronosticar",
+          "cumple": true
+        },
+        {
+          "id": "R3",
+          "requisito": "Puerta de datos rechaza a cuarentena con motivo",
+          "cumple": true
+        },
+        {
+          "id": "R4",
+          "requisito": "Cero claves duplicadas en oro",
+          "cumple": true
+        },
+        {
+          "id": "R5",
+          "requisito": "Cada registro de oro rastreable a su archivo de bronce",
+          "cumple": true
+        },
+        {
+          "id": "R6",
+          "requisito": "Pronóstico publicado con intervalo del 95 %",
+          "cumple": true
+        },
+        {
+          "id": "R7",
+          "requisito": "Mapa multivariado publicado",
+          "cumple": true
+        },
+        {
+          "id": "R8",
+          "requisito": "Cero datos personales en bronce",
+          "cumple": true
+        },
+        {
+          "id": "R9",
+          "requisito": "Cobertura de pruebas ≥ 60 %",
+          "cumple": true
+        },
+        {
+          "id": "R10",
+          "requisito": "Dataset publicado con licencia abierta en dos formatos",
+          "cumple": true
+        }
+      ]
+    },
+    "eficiencia_de_desempeno": {
+      "pipeline_e3_segundos": 2.955,
+      "memoria_dataframe_mb": 18.51,
+      "experimento_mejora_vs_base_pct": 5.879639739079345,
+      "experimento_configuracion_optima": {
+        "procesos": 1,
+        "parser": "lxml",
+        "formato": "parquet"
+      }
+    },
+    "compatibilidad": {
+      "formatos_interoperables_leidos_ok_pct": 100.0
+    },
+    "capacidad_de_interaccion": {
+      "graficas_en_tablero": 9,
+      "graficas_con_lectura_para_el_cliente": 10,
+      "idioma_declarado": true,
+      "adaptable_a_movil": true,
+      "peso_tablero_kb": 107.6
+    },
+    "fiabilidad": {
+      "disponibilidad_pct": 92.26,
+      "tasa_exito_corridas_pct": 92.31,
+      "mtbf_horas": 310.0,
+      "mttr_horas": 26.0
+    },
+    "seguridad": {
+      "secretos_en_historial": 0,
+      "vulnerabilidades_dependencias": 0,
+      "campos_personales_en_bronce": 0
+    },
+    "mantenibilidad": {
+      "cobertura_pruebas_pct": 74.0,
+      "errores_linter": 0,
+      "complejidad_ciclomatica_media": 5.111888111888112
+    },
+    "portabilidad": {
+      "entornos_verificados": [
+        "Ubuntu 24.04 · Python 3.12 (GitHub Actions)",
+        "CachyOS/Arch Linux · Python 3.14 (equipo local)",
+        "Windows · actualizar_semanal.bat"
+      ]
+    }
+  },
+  "sello_tdl": {
+    "criterios": [
+      {
+        "criterio": "Disponibilidad medida de la captura (14 días)",
+        "valor": 92.26,
+        "unidad": "%",
+        "umbral": "≥ 95 %",
+        "estado": "no cumple",
+        "evidencia": "calidad/disponibilidad.json"
+      },
+      {
+        "criterio": "Completitud de la capa oro (ISO/IEC 25012)",
+        "valor": 99.96,
+        "unidad": "%",
+        "umbral": "≥ 95 %",
+        "estado": "cumple",
+        "evidencia": "calidad/evaluacion-calidad.json"
+      },
+      {
+        "criterio": "Cobertura de pruebas automáticas",
+        "valor": 74.0,
+        "unidad": "%",
+        "umbral": "≥ 60 %",
+        "estado": "cumple",
+        "evidencia": "calidad/cobertura.json"
+      },
+      {
+        "criterio": "Secretos expuestos en el repositorio",
+        "valor": 0,
+        "unidad": "",
+        "umbral": "0",
+        "estado": "cumple",
+        "evidencia": "calidad/gitleaks.json"
+      },
+      {
+        "criterio": "Hallazgos críticos de auditoría abiertos",
+        "valor": null,
+        "unidad": "",
+        "umbral": "0",
+        "estado": "sin evidencia",
+        "evidencia": "calidad/auditoria-hallazgos.csv"
+      },
+      {
+        "criterio": "Reproducibilidad (clon limpio = mismos resultados)",
+        "valor": 100.0,
+        "unidad": "%",
+        "umbral": "100 %",
+        "estado": "cumple",
+        "evidencia": "calidad/reproducibilidad.json"
+      }
+    ],
+    "otorgable": false,
+    "resumen": "4 de 6 criterios cumplidos con evidencia"
+  }
+}

@@ -1,16 +1,20 @@
 {
   "pipeline": "e3-optimizado",
-  "fecha_compilacion_utc": "2026-11-26T19:17:52.131348+00:00",
-  "filas_totales_curadas": 15338,
-  "mercados_cubiertos": 44,
-  "dias_observados": 391,
+  "fecha_compilacion_utc": "2026-12-02T22:09:34.706326+00:00",
+  "filas_totales_curadas": 30020,
+  "mercados_cubiertos": 46,
+  "dias_observados": 768,
+  "rechazos_cuarentena": 8,
+  "motivos_cuarentena": {
+    "mínimo ≤ frecuente ≤ máximo": 8
+  },
   "trazabilidad_bronce_oro_pct": 100.0,
   "metricas_rendimiento": {
-    "tiempo_ejecucion_segundos": 3.162,
-    "memoria_dataframe_ram_mb": 10.75,
-    "tamano_csv_mb": 4.85,
-    "tamano_parquet_mb": 0.11,
-    "reduccion_tamano_parquet_vs_csv_pct": 97.8
+    "tiempo_ejecucion_segundos": 2.955,
+    "memoria_dataframe_ram_mb": 18.51,
+    "tamano_csv_mb": 9.16,
+    "tamano_parquet_mb": 0.18,
+    "reduccion_tamano_parquet_vs_csv_pct": 98.0
   },
   "licencia_dataset": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
 }

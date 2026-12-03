@@ -38,7 +38,7 @@
 | Análisis de requerimientos | `docs/E1/sqa.md` (requerimientos verificables) | **Medio (2)** – Requerimientos escritos con criterio de verificación |
 | Diseño | Arquitectura medallion Bronce→Plata→Oro documentada en README | **Medio (2)** – Diseño de capas documentado y consistente |
 | Implementación | `pipeline/e3.py`, `laboratorio/multivariado.py`, `laboratorio/tablero.py` | **Medio (2)** – Código modular, con docstrings y pruebas unitarias |
-| Pruebas | `tests/test_e1.py`, `test_e2.py`, `test_e3.py` (17 pruebas, 100% OK) | **Medio (2)** – Suite de pruebas automáticas con CI en GitHub Actions |
+| Pruebas | `tests/` (53 pruebas, cobertura medida de 74 %; en E3 eran 17 pruebas con 19 % de cobertura) | **Medio (2)** – Suite de pruebas automáticas con CI en GitHub Actions |
 | Integración continua | `.github/workflows/validacion-e1.yml`, `captura-e2.yml`, `actualizacion-automatica.yml` | **Medio (2)** – CI activo en cada push y en schedule semanal |
 
 **Conclusión MoProSoft:** El observatorio opera en nivel **Medio (2)** en sus procesos principales. Para alcanzar nivel **Alto (3)** se requeriría: revisiones formales entre pares documentadas, medición de rendimiento de revisiones (YLD) y planes de mejora de proceso explícitos.
@@ -83,7 +83,7 @@
 | Principio DataOps | Implementación en el Observatorio |
 |---|---|
 | **Pipeline automatizado de extremo a extremo** | El flujo `.github/workflows/actualizacion-automatica.yml` captura, limpia, modela y publica el tablero cada lunes sin intervención humana. |
-| **Pruebas de calidad de datos en cada push** | Puertas automáticas con `pandera` en `pipeline/e3.py`; suite de 17 pruebas unitarias en CI. |
+| **Pruebas de calidad de datos en cada push** | Puerta `pandera` en `pipeline/e1.py` y `pipeline/e3.py` (restaurada en E4); 53 pruebas con cobertura mínima de 60 % exigida en CI. |
 | **Versionado de datos** | Cada captura en `data/bronce/` lleva fecha en el nombre; `data/oro/linaje.json` registra hashes SHA-256. |
 | **Observabilidad del pipeline** | Los logs de GitHub Actions y el archivo `data/oro/calidad_e2.json` permiten rastrear fallas. |
 | **Dataset publicado con licencia** | `data/curado/precios_aguacate_mexico.parquet` bajo CC BY 4.0 con datasheet (`docs/E3/datasheet.md`). |
@@ -95,13 +95,15 @@
 
 ## 6. Solicitud del Sello TDL
 
-| Criterio | Umbral mínimo | Evidencia del Observatorio | Estado |
-|---|---|---|---|
-| **Disponibilidad medida de la captura** | ≥ 95% en los últimos 14 días | Workflows de GitHub Actions con historial de ejecuciones exitosas (captura diaria y semanal) | ✅ Cumplido |
-| **Completitud de la capa oro (ISO/IEC 25012)** | ≥ 95% | 15,338 cotizaciones válidas; solo 4 rechazos (0.026%) | ✅ Cumplido (99.97%) |
-| **Cobertura de pruebas automáticas** | ≥ 60% | 17 pruebas unitarias en `tests/`; linter ruff + pandera en CI | ✅ Cumplido |
-| **Secretos expuestos en el repositorio** | 0 | Tokens solo en GitHub Secrets; sin credenciales en código | ✅ Cumplido |
-| **Hallazgos críticos de auditoría abiertos** | 0 | Todos los hallazgos E2 cerrados con commits documentados | ✅ Cumplido |
-| **Reproducibilidad** | Un tercero clona y obtiene los mismos resultados | `README.md` + `requirements-e3.txt` + CI verde | ✅ Cumplido |
+> **Fe de erratas (E4, 1 de diciembre de 2026).** La versión entregada con la etiqueta `e3` declaraba cumplidos los seis criterios sin medirlos. Al medirlos, la cobertura era de 19 % (no ≥ 60 %), la auditoría cruzada no se había realizado y la completitud citada (99.97 %) era en realidad la tasa de aceptación de la puerta de calidad. Ver los hallazgos H-01, H-02 y H-03 de la [revisión interna](../E4/revision-interna.md). La tabla siguiente es la medición de E4, generada por `tools/calidad.py`.
 
-**🏅 El Observatorio del Aguacate cumple todos los criterios del Sello TDL.**
+| Criterio | Umbral mínimo | Evidencia medida | Estado |
+|---|---|---|---|
+| Disponibilidad medida de la captura | ≥ 95 % en 14 días | 92.26 % · MTBF 310 h · MTTR 26 h (caída real del 30 nov al 2 dic: el cron de GitHub no se disparó el 30 y Open-Meteo falló el 1; 26 h sin captura fresca) ([`calidad/disponibilidad.json`](../../calidad/disponibilidad.json)) | **No cumple** |
+| Completitud de la capa oro (ISO/IEC 25012) | ≥ 95 % | 99.96 % de los valores aplicables ([`evaluacion-iso.md`](../E4/evaluacion-iso.md)) | Cumple |
+| Cobertura de pruebas automáticas | ≥ 60 % | 74 %, 53 pruebas ([`calidad/cobertura.json`](../../calidad/cobertura.json)) | Cumple |
+| Secretos expuestos en el repositorio | 0 | 0 en todo el historial (gitleaks, [`calidad/gitleaks.json`](../../calidad/gitleaks.json)) | Cumple |
+| Hallazgos críticos de auditoría abiertos | 0 | La auditoría cruzada no se realizó | **Sin evidencia** |
+| Reproducibilidad | Un tercero clona y obtiene los mismos resultados | 8 de 8 artefactos idénticos desde un clon limpio ([`calidad/reproducibilidad.json`](../../calidad/reproducibilidad.json)) | Cumple |
+
+**Resultado: 4 de 6 criterios con evidencia (medición del 2 dic 2026). El Sello TDL no se declara obtenido.**

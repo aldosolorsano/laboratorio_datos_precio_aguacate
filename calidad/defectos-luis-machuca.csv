@@ -3,3 +3,11 @@ D01,2026-11-07,planeacion,analisis,logica,La pregunta inicial sobre prediccion a
 D02,2026-11-08,diseno,investigacion,datos,La serie de INEGI de aguacate es mensual y no permitia granularidad para series de tiempo diarias; se decidio priorizar SNIIM para precios y dejar INEGI como referencia macro,25
 D03,2026-11-08,investigacion,documentacion,datos,Open-Meteo Archive API tiene un desfase de 5 a 7 dias respecto al tiempo real; se parametrizo la fecha final para evitar peticiones invalidas de dias futuros,15
 D04,2026-11-09,documentacion,documentacion,documentacion,Discrepancia en el conteo de periodos minimos requeridos; se audito data/bronce validando 1402 periodos de clima, 967 de Banxico y 21834 registros de SNIIM,20
+D05,2026-12-01,codigo,revision,funcion,H-06: diagnostico de residuos fijo en True y p-valores sustituidos por 0.50 en los except de pronostico.py,20
+D06,2026-12-01,codigo,pruebas,datos,H-07/H-10: el boton Siguiente del SNIIM recarga la pagina y wait_for_function fallaba; ventanas nov-abr incompletas y serie de solo 28 semanas,30
+D07,2026-12-01,codigo,revision,verificacion,H-11: pipeline E3 sin puerta pandera y trazabilidad fija en 100.0,15
+D08,2026-12-01,diseno,revision,datos,H-12: PCA por cotizacion imputando con la mediana variables con 78 por ciento de nulos; nombres de componentes fijos,25
+D09,2026-12-01,codigo,pruebas,sistema,H-15: bootstrap de Holt-Winters no reproducible (statsmodels ignora random_state); detectado por tools/reproducibilidad.py,10
+D10,2026-12-01,codigo,revision,funcion,Analisis del 2^(4-1) ajustaba interacciones confundidas entre si y comparaba efectos en escalas distintas,15
+D11,2026-12-01,documentacion,revision,documentacion,H-02/H-03/H-01: Sello TDL y tablero con cifras escritas a mano (cobertura 60 por ciento; completitud 99.97; auditoria cerrada) sin medicion,20
+D12,2026-12-01,codigo,pruebas,entorno,H-08: YAML invalido en actualizacion-automatica.yml (dos puntos sin comillas); el workflow nunca se ejecuto y Pages respondia 404,5

@@ -1,0 +1,63 @@
+name: CI · puertas de calidad
+# Puerta 2 del observatorio: un cambio que rompe algo no se integra.
+# Corre en cada push y pull request: linter, pruebas con cobertura mínima (60 %),
+# puerta de datos (pandera) dentro del pipeline, análisis estadísticos, auditoría de
+# dependencias y búsqueda de secretos en todo el historial.
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-e1.txt
+            requirements-e2.txt
+            requirements-e3.txt
+            requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+
+      - name: Linter (ruff)
+        run: python -m ruff check .
+
+      - name: Pruebas automáticas con cobertura mínima de 60 %
+        run: python -m pytest --cov --cov-report=term --cov-report=json:calidad/cobertura.json --cov-fail-under=60
+
+      - name: Pipeline bronce → plata → oro con puerta de datos (pandera)
+        run: |
+          python -m pipeline.e1
+          python -m pipeline.e3
+
+      - name: Laboratorio estadístico (pronóstico y multivariado)
+        run: |
+          python -m laboratorio.pronostico
+          python -m laboratorio.estacionalidad
+          python -m laboratorio.multivariado
+
+      - name: Tablero
+        run: python -m laboratorio.tablero
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-ci
+          path: |
+            calidad/cobertura.json
+            data/oro/
+            data/cuarentena/
+            docs/index.html
+
+      - name: Auditoría de dependencias (pip-audit)
+        run: python -m pip_audit -r requirements-e3.txt
+
+      - name: Secretos en todo el historial (gitleaks)
+        if: always()
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo:ro" zricethezav/gitleaks:v8.24.3 git /repo --redact --no-banner

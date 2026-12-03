@@ -12,12 +12,14 @@ echo [2/7] Obteniendo redes sociales en tiempo real...
 .venv\Scripts\python.exe src\extractores\redes_sociales.py
 
 echo.
-echo [3/7] Procesando pipeline optimizado E3 (CSV y Parquet)...
+echo [3/7] Procesando pipelines E1 y E3 (plata, oro, CSV y Parquet)...
+.venv\Scripts\python.exe -m pipeline.e1
 .venv\Scripts\python.exe -m pipeline.e3
 
 echo.
 echo [4/7] Calculando proyecciones para todos los mercados mayoristas...
 .venv\Scripts\python.exe -m laboratorio.pronostico
+.venv\Scripts\python.exe -m laboratorio.estacionalidad
 
 echo.
 echo [5/7] Ejecutando analisis multivariado (PCA, MANOVA, Mardia)...
@@ -29,7 +31,7 @@ echo [6/7] Generando tablero web interactivo actualizado...
 
 echo.
 echo [7/7] Verificando pruebas de calidad...
-.venv\Scripts\python.exe -m unittest discover -s tests -v
+.venv\Scripts\python.exe -m pytest -q
 
 echo.
 echo =====================================================================

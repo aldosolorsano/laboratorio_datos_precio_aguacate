@@ -6,6 +6,7 @@ Tags: 'aguacate', 'palta', 'avocado'
 """
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
@@ -15,6 +16,7 @@ USER_AGENT = "TrustedDataLab-Aguacate/0.3 (academic project; contact: aldosolors
 BRONCE_DIR = Path("data/bronce/redes")
 TAGS = ["aguacate", "palta", "avocado"]
 PAGINAS_POR_TAG = 4
+PAUSA_S = 1.5  # regla del proyecto: mínimo 1 s entre peticiones al mismo dominio
 
 
 def extraer_metricas_reales() -> list[dict]:
@@ -26,6 +28,7 @@ def extraer_metricas_reales() -> list[dict]:
         url = f"{API_BASE}/{tag}?limit=40"
         for _ in range(PAGINAS_POR_TAG):
             try:
+                time.sleep(PAUSA_S)
                 response = requests.get(url, headers=headers, timeout=15)
                 if response.status_code != 200:
                     break

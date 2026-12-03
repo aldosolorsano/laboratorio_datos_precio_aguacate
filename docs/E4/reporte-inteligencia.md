@@ -1,47 +1,60 @@
-# Reporte de Inteligencia de Mercado · Observatorio del Aguacate Hass
+# Reporte de inteligencia · Aguacate Hass en las centrales de abasto de México
 
-**Para:** Empacadoras, distribuidores mayoristas y compradores de centrales de abasto en México  
-**Elaborado por:** Trusted Data Lab (Aldo Israel Solórzano Sánchez · Luis Machuca)  
-**Cobertura de datos:** 15,338 cotizaciones mayoristas verificadas (SNIIM, Banxico, Open-Meteo y Mastodon)  
-**Certificación:** Sello TDL (99.97% completitud en capa oro · 100% trazabilidad auditable)
+**Para:** empacadoras, comercializadoras y compradores mayoristas · **Fecha:** 1 de diciembre de 2026
+**Elaboró:** Trusted Data Lab: Aldo Israel Solórzano Sánchez, Elías Meléndez Guzmán y Luis Fernando Machuca Carrillo
+**Datos:** 30,020 cotizaciones oficiales del SNIIM validadas automáticamente en 46 centrales (nov 2023 – nov 2026), con tipo de cambio de Banxico y clima de Uruapan, Tancítaro y Ciudad Guzmán · Tablero: <https://aldosolorsano.github.io/laboratorio_datos_precio_aguacate/>
 
----
+## Resumen
 
-## Resumen Ejecutivo
+El precio mayorista del aguacate Hass sigue un **ciclo anual marcado**, **cambia según la región** de destino y es **muy volátil** semana a semana. Los tres hallazgos ayudan a decidir *cuándo* cortar o comprar, *a dónde* enviar y *cuánto* confiar en un pronóstico.
 
-En México, gran parte de las decisiones de compra y empaque de aguacate Hass se toman con base en rumores diarios de mercado. Este reporte resume los **tres hallazgos principales** demostrados estadísticamente por el Observatorio del Aguacate Hass para reducir la incertidumbre al negociar precios mayoristas en las principales centrales de abasto del país.
+## Hallazgo 1 · Julio es el mes más caro y febrero el más barato
 
----
+**Qué encontramos.** Comparamos el precio de cada mes contra su tendencia de 12 meses. En los tres años observados el precio sube de mayo a julio y baja de octubre a febrero:
 
-## Hallazgo 1 · Los precios mayoristas presentan una fuerte diferenciación regional, pero responden a un factor común de mercado
+| Mes | Ene | Feb | Mar | Abr | May | **Jun** | **Jul** | Ago | Sep | Oct | Nov | Dic |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Precio vs. su tendencia | −16 % | **−18 %** | −12 % | −4 % | +7 % | **+23 %** | **+25 %** | +16 % | +6 % | −10 % | −12 % | −12 % |
 
-* **Evidencia estadística (MANOVA y PCA):** Al analizar simultáneamente **8 variables** (precios mínimo, frecuente y máximo, tipo de cambio FIX, temperatura, lluvia y actividad en redes sociales) sobre **11,426 observaciones**, la prueba **MANOVA** confirma que las centrales de abasto tienen perfiles significativamente distintos entre sí ($\Lambda$ de Wilks = **0.2482**, $p < 0.001$; Traza de Pillai = **0.9616**, $p < 0.001$).
-* **Qué significa en el negocio:** No basta con comparar el precio de una sola plaza. El Análisis de Componentes Principales (**PCA**) demuestra que el **40.68%** de toda la variación del mercado responde a un solo eje (**PC1: Índice de Precio Mayorista**), mientras que el **19.05%** responde al clima y al tipo de cambio (**PC2: Índice de Clima y Tipo de Cambio**).
-* **Incertidumbre comunicada:** La prueba de Mardia ($p < 0.001$) muestra que los precios no siguen una distribución normal simétrica: suben rápidamente ante choques de oferta (heladas o bloqueos) y bajan de forma gradual. Por ello, los mapas y proyecciones deben leerse como rangos probabilísticos y no como valores exactos.
+**Qué tan seguros estamos.** La diferencia entre meses es estadísticamente significativa (prueba de Kruskal-Wallis, p = 0.008). Pero solo hay **tres años** de datos por mes: es un patrón consistente, no una ley. Un año con heladas o con exportaciones atípicas puede romperlo.
 
----
+**Qué hacer.** Si la fruta puede esperar en el árbol (la entrevista de E0 habla de 2 a 3 semanas), aguantar el corte de mayo hacia junio–julio ha pagado en los tres años. Comprar para inventario conviene en enero–febrero.
 
-## Hallazgo 2 · Los modelos estadísticos seleccionados por error superan a la regla empírica de repetir el último precio
+## Hallazgo 2 · El Norte paga 19 % más que el promedio nacional; el Occidente, 3 % menos
 
-* **Evidencia estadística (Series de Tiempo E1–E3):** Se evaluaron cuatro familias de modelos (Suavizamiento Exponencial Simple, Holt, Holt-Winters y ARIMA) sobre las cuatro plazas principales, eligiendo el modelo ganador según su error real (**MAE**, **RMSE** y **MAPE**) en semanas fuera de muestra:
-  * **CDMX · Central de Abasto de Iztapalapa:** ARIMA logra un MAE de **$2.13 MXN/kg** frente a $2.85 MXN/kg de repetir el último precio (**25.3% menos error**).
-  * **Jalisco · Mercado Felipe Ángeles:** Holt logra un MAE de **$1.63 MXN/kg** frente a $4.38 MXN/kg de la referencia ingenua (**62.8% menos error**).
-  * **Jalisco · Mercado de Abasto de Guadalajara:** ARIMA iguala la referencia con **$1.91 MXN/kg** (mercado más estable por cercanía con huertos).
-  * **Nuevo León · Mercado Estrella (San Nicolás de los Garza):** Suavizamiento Exponencial Adaptativo genera proyecciones de 8 semanas con banda de confianza del 95%.
-* **Qué significa en el negocio:** En plazas con alta volatilidad logística (como Iztapalapa o Felipe Ángeles), planear compras a 4–8 semanas con el pronóstico del observatorio reduce sustancialmente el error frente a asumir que "el precio de la próxima semana será igual al de hoy".
-* **Incertidumbre comunicada:** Todos los pronósticos se entregan con un **Intervalo de Confianza del 95%** (bandas mínima y máxima esperadas). En Iztapalapa, la serie diferenciada mantiene variabilidad residual ($p \ge 0.05$ en ADF), por lo que el intervalo amplio advierte que pueden ocurrir movimientos bruscos.
+**Qué encontramos.** Comparamos cada central con la mediana nacional *del mismo día*. Así la diferencia no se confunde con la temporada:
 
----
+| Región de destino | Prima sobre el precio nacional del día | Abasto que viene de Michoacán |
+|---|---|---|
+| Norte (Monterrey, Tijuana, Hermosillo, Cd. Juárez…) | **+19 %** | 56 % |
+| Sur-Sureste (Mérida, Villahermosa, Tuxtla…) | **+10 %** | 11 % |
+| Centro (Iztapalapa, Toluca, Puebla…) | +2 % | 67 % |
+| Occidente-Bajío (Guadalajara, León, Querétaro…) | **−3 %** | 55 % |
 
-## Hallazgo 3 · La temperatura y las lluvias en zonas productoras actúan de forma ortogonal al ruido de corto plazo en redes sociales
+**Qué tan seguros estamos.** Analizamos 42 centrales con seis indicadores a la vez: prima, volatilidad, margen, origen, diversidad de proveedores y actividad. La región explica diferencias reales entre centrales (MANOVA, p < 0.001). Lo confirmamos con una prueba de permutación (p = 0.003) que no depende de supuestos de normalidad. La volatilidad, en cambio, es parecida en todas las regiones. La prima no incluye el flete: hay que restárselo antes de decidir el envío.
 
-* **Evidencia estadística (PCA):** En el espacio multivariado, **PC2** (clima en Uruapan, Tancítaro y Ciudad Guzmán + tipo de cambio FIX, 19.05% de varianza) y **PC3** (actividad e interacciones en redes sociales reales, 16.93% de varianza) son ortogonales entre sí. En PC2, temperaturas altas con baja precipitación se asocian con presiones en la oferta.
-* **Qué significa en el negocio:** El monitoreo simultáneo de clima en zonas productoras y pulso público de consumidores permite distinguir entre **presiones reales de cosecha** (que duran semanas) y **picos temporales de conversación** en redes sociales (que no siempre se traducen en escasez mayorista).
+**Qué hacer.** Si el flete al norte cuesta menos que el 19 % del precio de la carga, conviene enviar allá. El Sur-Sureste paga más y casi no recibe fruta michoacana: es un mercado poco atendido por los empaques de Michoacán y Jalisco.
 
----
+## Hallazgo 3 · Se puede pronosticar a 1–4 semanas; a 8 semanas solo la tendencia
 
-## Recomendaciones Accionables para el Cliente
+**Qué encontramos.** Para cada plaza probamos cuatro modelos estadísticos con 8 semanas que no vieron y los comparamos con la regla de "la próxima semana costará lo mismo que esta":
 
-1. **Planificación de inventarios por plaza:** Utilizar las bandas del **IC 95%** del tablero semanal para fijar contratos o coberturas de compra en Iztapalapa y Guadalajara antes de ventanas de alta dispersión térmica en Michoacán.
-2. **Monitoreo semanal automatizado:** Consultar el tablero público actualizado automáticamente cada lunes a las 8:00 AM (sin ejecutar código ni hojas de cálculo manuales).
-3. **Uso del dataset curado para sistemas propios:** Integrar el archivo columnar `precios_aguacate_mexico.parquet` (110 KB, licencia abierta CC BY 4.0) directamente en tableros internos de compras o ERP.
+| Central | Mejor modelo | Error medio en 8 semanas no vistas | ¿Mejor que repetir el último precio? | Pronóstico a 4 semanas (95 % de confianza) |
+|---|---|---|---|---|
+| Iztapalapa (CDMX) | ARIMA | $0.83/kg (2.4 %) | **Sí: 43 % menos error** | $34.3 ($16.5–$52.2) |
+| Abasto de Guadalajara | Holt-Winters | $3.27/kg (11.9 %) | **Sí: 26 % menos error** | $26.7 ($2.5–$47.7) |
+| Felipe Ángeles (Guadalajara) | ARIMA | $1.00/kg (3.0 %) | No: empata | $34.0 ($10.4–$57.5) |
+| Estrella (Monterrey) | — | — | El SNIIM no la reporta todas las semanas; no se pronostica | — |
+
+**Qué tan seguros estamos.** Los rangos son anchos porque el aguacate es muy volátil. En 2024 Iztapalapa pasó de $39 a $100/kg y volvió a $36. El intervalo del 95 % refleja esa historia y contuvo las 8 semanas de prueba en las tres plazas. Una semana adelante el rango es más estrecho (Iztapalapa: $27.7–$43.9).
+
+**Qué hacer.** Usar el pronóstico para planear compras y cortes de las **próximas 1 a 4 semanas** y revisarlo cada lunes, cuando el tablero se actualiza solo. En Felipe Ángeles, el precio de la semana pasada es tan buena guía como el modelo.
+
+## Recomendaciones
+
+1. **Calendario de corte y compra:** aguantar fruta de mayo a junio–julio cuando sea posible; reforzar compras en enero–febrero.
+2. **Destino:** antes de cada envío, comparar la prima regional del tablero contra el costo del flete. Explorar el Sur-Sureste.
+3. **Planeación semanal:** usar el pronóstico a 1–4 semanas con su rango. Ante señales de choque (heladas, bloqueos), dar más peso al rango que al punto central.
+4. **Qué no hacer con estos datos:** tomarlos como precio al consumidor final o usar el pronóstico a 8 semanas como cifra exacta.
+
+*Cómo garantizamos las cifras:* cada cotización pasa por reglas automáticas antes de entrar al análisis. Los 8 registros que no las cumplieron quedaron apartados con su motivo. Cada cifra se puede rastrear hasta la página original del SNIIM, y un tercero puede reproducir todo el análisis desde el repositorio público.

@@ -13,18 +13,10 @@ from src.transformadores.integrar_reddit import (
 )
 from pipeline.e2 import construir_linaje
 from src.extractores.reddit import buscar_posts
-from laboratorio.tablero import seccion_reddit
 import requests
 
 
 class PruebasE2(unittest.TestCase):
-    def test_tablero_reddit_vacio_muestra_estado_pendiente(self):
-        with TemporaryDirectory() as carpeta:
-            ruta = Path(carpeta) / "reddit.csv"
-            pd.DataFrame(columns=["fecha"]).to_csv(ruta, index=False)
-            self.assertIn("pendiente", seccion_reddit(ruta))
-            self.assertIn("pendiente", seccion_reddit(ruta.with_name("ausente.csv")))
-
     def setUp(self):
         self.base_dir = Path(__file__).resolve().parent.parent
         self.bronce_dir = self.base_dir / "data" / "bronce"

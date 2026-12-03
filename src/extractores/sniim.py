@@ -7,6 +7,7 @@ cada pagina de resultados en data/bronce/sniim/.
 Variables de entorno opcionales:
   SNIIM_DESDE  fecha inicial AAAA-MM-DD (por defecto: hoy - 60 dias)
   SNIIM_HASTA  fecha final   AAAA-MM-DD (por defecto: hoy)
+  SNIIM_VENTANA_DIAS días por consulta (por defecto 180; 30 para recapturas fiables)
   SNIIM_HEADED 1 para ver el navegador (depuracion local)
   SNIIM_BROWSER_CHANNEL canal de Playwright opcional, por ejemplo msedge
 
@@ -31,7 +32,7 @@ FORM = (BASE + "/nuevo/Consultas/MercadosNacionales/PreciosDeMercado/"
 UA = "TrustedDataLab-Aguacate/0.1 (proyecto academico)"
 PRODUCTO = "133"   # Aguacate Hass - Primera
 PAUSA = 3          # segundos entre acciones (trato amable al sitio)
-VENTANA_DIAS = 180
+VENTANA_DIAS = int(os.environ.get("SNIIM_VENTANA_DIAS", "180"))  # ventanas cortas = menos páginas por consulta
 RE_PAG = re.compile(r"P[áa]gina\s+(\d+)\s+de\s+(\d+)", re.I)
 
 
@@ -64,6 +65,29 @@ def pagina_actual(page, selector="#lblPaginacion"):
     return (int(m.group(1)), int(m.group(2))) if m else (None, None)
 
 
+def esperar_pagina(page, esperada, total, verificadas, limite_s=90):
+    """Espera a que ambos marcadores indiquen la página esperada.
+
+    'Siguiente' es un <input type="image"> que hace un postback y recarga la página
+    completa. Durante la recarga, evaluar JavaScript puede fallar ("execution context
+    was destroyed"), así que se sondea con tolerancia a ese error en lugar de usar
+    wait_for_function.
+    """
+    limite = time.monotonic() + limite_s
+    while time.monotonic() < limite:
+        time.sleep(1)
+        try:
+            if (pagina_actual(page) == (esperada, total)
+                    and pagina_actual(page, "#lblPaginacion2") == (esperada, total)):
+                return
+        except PlaywrightError:
+            continue  # la página se está recargando
+    raise ConsultaIncompleta(
+        f"se verificaron {verificadas}/{total} páginas. "
+        f"La página {esperada} no llegó en {limite_s} s"
+    )
+
+
 def guardar_paginas(page, ini, fin, out):
     n, total = pagina_actual(page)
     if n != 1 or not total or total < 1:
@@ -74,18 +98,13 @@ def guardar_paginas(page, ini, fin, out):
         if esperada > 1:
             time.sleep(PAUSA)
             try:
-                page.locator("#ibtnSiguiente").click(timeout=15000, no_wait_after=True)
-                page.wait_for_function(
-                    r"""n => new RegExp('P[áa]gina\\s+' + n + '\\s+de', 'i')
-                        .test(document.querySelector('#lblPaginacion')?.textContent || '')""",
-                    arg=esperada,
-                    timeout=15000,
-                )
+                page.locator("#ibtnSiguiente").click(timeout=60000, no_wait_after=True)
             except PlaywrightError as error:
                 raise ConsultaIncompleta(
                     f"se verificaron {len(paginas)}/{total} páginas. "
-                    f"No se pudo llegar a la página {esperada}"
+                    f"No se pudo pulsar 'Siguiente' hacia la página {esperada}"
                 ) from error
+        esperar_pagina(page, esperada, total, len(paginas))
         actual = pagina_actual(page)
         # La navegación inferior aparece después de la tabla. Chromium puede
         # reconstruir etiquetas de cierre aunque la respuesta llegue cortada.

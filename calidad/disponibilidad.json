@@ -1,0 +1,52 @@
+{
+  "ultimos_14_dias": {
+    "workflow": "captura-bronce",
+    "ventana": {
+      "desde_utc": "2026-11-18T22:00:00+00:00",
+      "hasta_utc": "2026-12-02T22:00:00+00:00",
+      "dias": 14
+    },
+    "criterio_frescura_horas": 36,
+    "corridas_programadas": 13,
+    "corridas_exitosas": 12,
+    "tasa_exito_corridas_pct": 92.31,
+    "horas_con_datos_frescos": 310,
+    "horas_evaluadas": 336,
+    "episodios_de_falla": 1,
+    "mtbf_horas": 310.0,
+    "mttr_horas": 26.0,
+    "disponibilidad_pct": 92.26,
+    "disponibilidad_mtbf_mttr_pct": 92.26,
+    "objetivo_pct": 95.0,
+    "cumple_objetivo": false,
+    "fallas": [
+      {
+        "inicio_utc": "2026-12-01T00:48:16Z",
+        "conclusion": "failure",
+        "url": "https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/runs/46548189616"
+      }
+    ]
+  },
+  "periodo_e1_6_al_13_nov": {
+    "workflow": "captura-bronce",
+    "ventana": {
+      "desde_utc": "2026-11-06T23:59:59+00:00",
+      "hasta_utc": "2026-11-13T23:59:59+00:00",
+      "dias": 7
+    },
+    "criterio_frescura_horas": 36,
+    "corridas_programadas": 5,
+    "corridas_exitosas": 5,
+    "tasa_exito_corridas_pct": 100.0,
+    "horas_con_datos_frescos": 116,
+    "horas_evaluadas": 168,
+    "episodios_de_falla": 1,
+    "mtbf_horas": 116.0,
+    "mttr_horas": 52.0,
+    "disponibilidad_pct": 69.05,
+    "disponibilidad_mtbf_mttr_pct": 69.05,
+    "objetivo_pct": 95.0,
+    "cumple_objetivo": false,
+    "fallas": []
+  }
+}

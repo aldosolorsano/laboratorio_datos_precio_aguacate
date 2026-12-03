@@ -34,6 +34,9 @@ class PruebasE1(unittest.TestCase):
 
     def test_no_entrena_si_hay_huecos(self):
         semanas = pd.date_range("2025-01-06", periods=39, freq="W-MON").delete(20)
-        reporte, archivos = evaluar("Mercado", pd.DataFrame({"semana": semanas}))
+        tabla = pd.DataFrame({"semana": semanas, "precio_frecuente_mxn_kg": 40.0,
+                              "dias_cotizados": 5, "fix_mxn_usd": 18.0})
+        reporte, archivos = evaluar("Mercado", tabla)
         self.assertEqual(reporte["semanas_contiguas"], 20)
+        self.assertNotIn("proyeccion", reporte)
         self.assertEqual(archivos, [])

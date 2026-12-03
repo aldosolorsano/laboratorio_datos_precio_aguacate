@@ -17,6 +17,23 @@ LUGARES = {
 INICIO = dt.date(2023, 1, 1)
 
 
+def obtener(params, intentos=4):
+    """GET con reintentos y espera exponencial ante 429/5xx o fallas de red."""
+    for i in range(intentos):
+        try:
+            r = requests.get(URL, params=params, headers={"User-Agent": UA}, timeout=60)
+            if r.status_code == 429 or r.status_code >= 500:
+                raise requests.HTTPError(f"HTTP {r.status_code}")
+            r.raise_for_status()
+            return r
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as error:
+            if i == intentos - 1:
+                raise
+            espera = 5 * 2 ** i
+            print(f"[reintento {i + 1}] {error}; espero {espera} s")
+            time.sleep(espera)
+
+
 def main():
     hoy = dt.date.today()
     fin = hoy - dt.timedelta(days=7)  # el archivo tiene unos días de retraso
@@ -31,8 +48,7 @@ def main():
             "daily": "temperature_2m_mean,precipitation_sum",
             "timezone": "America/Mexico_City",
         }
-        r = requests.get(URL, params=params, headers={"User-Agent": UA}, timeout=60)
-        r.raise_for_status()
+        r = obtener(params)
         payload = {
             "_meta": {
                 "fuente": "open-meteo-archive",

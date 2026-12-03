@@ -1,379 +1,392 @@
-"""
-Análisis Estadístico Multivariado para el Observatorio del Aguacate (E3).
+"""Mapa multivariado de las centrales de abasto (Análisis Estadístico, unidad 5).
 
-Requisitos cubiertos (Análisis Estadístico, Unidad 5):
-  1. Matriz multivariada: covarianzas y correlaciones (≥5 variables numéricas).
-  2. Normalidad multivariada: test de Mardia (sesgo y curtosis) + Q-Q de distancias Mahalanobis.
-  3. PCA: estandarización, sedimentación, varianza explicada, loadings interpretados, biplot.
-  4. MANOVA: comparación de mercados (lambda de Wilks, traza de Pillai).
-  5. Publicación del mapa (PC1 vs PC2) con interpretación para el cliente.
+Responde la pregunta analítica de E3 planteada en E0: ¿qué perfiles de centrales de
+abasto existen según su nivel de precio, volatilidad, margen mín–máx y dependencia
+del origen (Michoacán vs. Jalisco)?
 
-Genera en data/oro/multivariado/:
-  - resultados_multivariados.json  (todos los estadísticos)
-  - biplot_pca.html                (scatter interactivo PC1 vs PC2)
-  - qq_mahalanobis.html            (gráfica Q-Q de distancias)
-  - sedimentacion_pca.html         (scree plot)
+Unidad de análisis: cada central de abasto (mercado). Todas las variables salen de
+las cotizaciones SNIIM validadas por la puerta de calidad; no se imputa nada.
+
+  1. Matriz multivariada (6 variables), vector de medias, covarianzas y correlaciones.
+  2. Normalidad multivariada: Mardia (sesgo y curtosis) y Q-Q de Mahalanobis.
+  3. PCA estandarizado: sedimentación, varianza explicada, cargas, nombres de negocio
+     derivados de las cargas y biplot.
+  4. Perfiles (clusters) con Ward sobre las variables estandarizadas; k por silueta.
+  5. MANOVA por región (Wilks y Pillai) sobre mercado × trimestre, con p-valor por
+     permutación de regiones entre mercados completos (no depende de la normalidad),
+     y la comparación con ANOVAs separados (corrección de Bonferroni).
+
+Salida en data/oro/multivariado/.
 """
 
 from __future__ import annotations
 
 import json
 import pathlib
-import sys
 
 import numpy as np
 import pandas as pd
-from scipy import stats
-
-# PCA con scikit-learn
-from sklearn.decomposition import PCA
-from sklearn.preprocessing import StandardScaler
-
-# MANOVA y test de Mardia (statsmodels)
-from statsmodels.multivariate.manova import MANOVA
-
-# Gráficas en HTML con plotly
 import plotly.graph_objects as go
-import plotly.io as pio
+from scipy import stats
+from scipy.cluster.hierarchy import fcluster, linkage
+from sklearn.decomposition import PCA
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+from statsmodels.formula.api import ols
+from statsmodels.multivariate.manova import MANOVA
+from statsmodels.stats.anova import anova_lm
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSV_CURADO = ROOT / "data" / "curado" / "precios_aguacate_mexico.csv"
 OUT = ROOT / "data" / "oro" / "multivariado"
+SEMILLA = 4434
+MIN_COTIZACIONES = 100       # mercados con menos datos no forman un perfil confiable
+PERMUTACIONES = 999
 
-# Variables numéricas que forman la matriz multivariada (≥5 requeridas)
-VARS_NUM = [
-    "minimo_mxn_kg",
-    "maximo_mxn_kg",
-    "frecuente_mxn_kg",
-    "fix_mxn_usd",
-    "temperatura_c",
-    "precipitacion_mm",
-    "menciones_redes",
-    "interacciones_totales",
-]
-
-# Nombre de negocio que se le asigna a cada componente principal
-NOMBRES_PC = {
-    "PC1": "Índice de Precio Mayorista",
-    "PC2": "Índice de Clima y Tipo de Cambio",
-    "PC3": "Índice de Actividad en Redes",
+VARIABLES = {
+    "prima_relativa_pct": "Prima de precio vs. mediana nacional del mismo día (%)",
+    "volatilidad_cv_pct": "Volatilidad: coeficiente de variación del precio semanal (%)",
+    "margen_relativo_pct": "Margen mín–máx relativo al precio frecuente (%)",
+    "dependencia_michoacan_pct": "Cotizaciones con origen Michoacán (%)",
+    "diversidad_origenes": "Diversidad de orígenes (entropía de Shannon, bits)",
+    "actividad_dias_semana": "Días cotizados por semana activa",
 }
-
-# Columna de agrupación para MANOVA (mercados)
-GRUPO_COL = "mercado"
-
-
-def _cargar_y_preparar() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
-    """Carga el dataset curado y devuelve (df_full, df_num, vars_disponibles)."""
-    df = pd.read_csv(CSV_CURADO, parse_dates=["fecha"])
-    df.columns = [c.strip().lower() for c in df.columns]
-
-    # Solo tomar variables que realmente existan en el CSV
-    vars_ok = [v for v in VARS_NUM if v in df.columns]
-    df_num = df[vars_ok].copy()
-
-    # Convertir a numérico y eliminar filas con demasiados nulos
-    for col in vars_ok:
-        df_num[col] = pd.to_numeric(df_num[col], errors="coerce")
-
-    # Mantener filas donde al menos 5 variables tengan valor
-    mask = df_num.notna().sum(axis=1) >= 5
-    df_num = df_num[mask].copy()
-    df_full = df[mask].copy()
-
-    # Rellenar nulos restantes con la mediana de cada columna
-    df_num = df_num.fillna(df_num.median())
-
-    return df_full, df_num, vars_ok
+# Frases de negocio para nombrar componentes según el signo de la carga dominante.
+FRASES = {
+    "prima_relativa_pct": ("plazas caras", "plazas baratas"),
+    "volatilidad_cv_pct": ("precio inestable", "precio estable"),
+    "margen_relativo_pct": ("margen amplio", "margen estrecho"),
+    "dependencia_michoacan_pct": ("abasto michoacano", "abasto diversificado"),
+    "diversidad_origenes": ("muchos orígenes", "pocos orígenes"),
+    "actividad_dias_semana": ("cotización frecuente", "cotización esporádica"),
+}
+REGIONES = {
+    "Norte": ["Baja California", "Baja California Sur", "Chihuahua", "Coahuila", "Durango",
+              "Nuevo León", "Sinaloa", "Sonora", "Tamaulipas"],
+    "Occidente-Bajío": ["Aguascalientes", "Colima", "Guanajuato", "Jalisco", "Michoacán",
+                        "Nayarit", "Querétaro", "San Luis Potosí", "Zacatecas"],
+    "Centro": ["DF", "México", "Hidalgo", "Morelos", "Puebla", "Guerrero"],
+    "Sur-Sureste": ["Campeche", "Chiapas", "Oaxaca", "Quintana Roo", "Tabasco", "Veracruz",
+                    "Yucatán"],
+}
+ESTADO_A_REGION = {estado: region for region, estados in REGIONES.items() for estado in estados}
+COLORES = ["#2f7d4f", "#c0632b", "#3b6ea8", "#8a5aa8", "#b8902a", "#4a8f8f"]
 
 
-def _test_mardia(X: np.ndarray) -> dict:
-    """
-    Test de Mardia de normalidad multivariada.
-    Calcula el sesgo (skewness) y la curtosis (kurtosis) multivariados
-    y sus p-values usando la aproximación chi-cuadrado.
-    """
+def region(mercado: str) -> str:
+    estado = mercado.split(":")[0].strip()
+    return ESTADO_A_REGION.get(estado, "Sin región")
+
+
+def _entropia(serie: pd.Series) -> float:
+    p = serie.value_counts(normalize=True).to_numpy()
+    return float(-(p * np.log2(p)).sum())
+
+
+def preparar(cot: pd.DataFrame) -> pd.DataFrame:
+    """Agrega variables derivadas por cotización: prima vs. nacional y margen."""
+    cot = cot.dropna(subset=["frecuente_mxn_kg", "minimo_mxn_kg", "maximo_mxn_kg"]).copy()
+    cot["fecha"] = pd.to_datetime(cot["fecha"])
+    nacional = cot.groupby("fecha")["frecuente_mxn_kg"].transform("median")
+    cot["prima_relativa_pct"] = 100 * (cot["frecuente_mxn_kg"] / nacional - 1)
+    cot["margen_relativo_pct"] = 100 * (cot["maximo_mxn_kg"] - cot["minimo_mxn_kg"]) / cot["frecuente_mxn_kg"]
+    cot["michoacan"] = cot["origen"].eq("Michoacán")
+    cot["semana"] = cot["fecha"] - pd.to_timedelta(cot["fecha"].dt.dayofweek, unit="D")
+    cot["trimestre"] = cot["fecha"].dt.to_period("Q").astype(str)
+    cot["region"] = cot["mercado"].map(region)
+    return cot
+
+
+def perfil(grupo: pd.DataFrame) -> pd.Series:
+    """Las seis variables de un grupo de cotizaciones (un mercado o mercado-trimestre)."""
+    semanal = grupo.groupby("semana")["frecuente_mxn_kg"].median()
+    dias = grupo.groupby("semana")["fecha"].nunique()
+    return pd.Series({
+        "prima_relativa_pct": grupo["prima_relativa_pct"].median(),
+        "volatilidad_cv_pct": 100 * semanal.std() / semanal.mean() if len(semanal) > 2 else np.nan,
+        "margen_relativo_pct": grupo["margen_relativo_pct"].median(),
+        "dependencia_michoacan_pct": 100 * grupo["michoacan"].mean(),
+        "diversidad_origenes": _entropia(grupo["origen"]),
+        "actividad_dias_semana": dias.mean(),
+        "cotizaciones": len(grupo),
+    })
+
+
+def matriz_mercados(cot: pd.DataFrame) -> pd.DataFrame:
+    conteo = cot["mercado"].value_counts()
+    validos = conteo[conteo >= MIN_COTIZACIONES].index
+    tabla = (cot[cot["mercado"].isin(validos)]
+             .groupby("mercado")[cot.columns.tolist()]
+             .apply(perfil))
+    tabla["region"] = [region(m) for m in tabla.index]
+    return tabla.dropna(subset=list(VARIABLES))
+
+
+def mardia(X: np.ndarray) -> tuple[dict, np.ndarray]:
+    """Prueba de Mardia: sesgo (chi²) y curtosis (z) multivariados."""
     n, p = X.shape
-    # Centrar
-    mu = X.mean(axis=0)
-    Xc = X - mu
-    S = np.cov(X.T)
-    Sinv = np.linalg.pinv(S)
-
-    # Distancias de Mahalanobis cuadradas
-    D2 = np.array([Xc[i] @ Sinv @ Xc[i] for i in range(n)])
-
-    # Mardia skewness b1p
-    # b1p = (1/n²) ΣΣ g(xi,xj)³ donde g es producto interno en métrica de Mahalanobis
-    G = Xc @ Sinv @ Xc.T  # matrix n×n
-    b1p = float(np.sum(G ** 3)) / (n ** 2)
-    # Estadístico chi-cuadrado
-    chi2_skew = n * b1p / 6.0
-    df_skew = p * (p + 1) * (p + 2) / 6.0
-    p_skew = float(1 - stats.chi2.cdf(chi2_skew, df=df_skew))
-
-    # Mardia kurtosis b2p
-    b2p = float(np.sum(D2 ** 2)) / n
-    # Estadístico z
-    mean_b2p = p * (p + 2)
-    var_b2p = 8.0 * p * (p + 2) / n
-    z_kurt = (b2p - mean_b2p) / np.sqrt(var_b2p)
-    p_kurt = float(2 * (1 - stats.norm.cdf(abs(z_kurt))))
-
+    Xc = X - X.mean(axis=0)
+    S = np.cov(X, rowvar=False, bias=True)
+    G = Xc @ np.linalg.pinv(S) @ Xc.T
+    d2 = np.diag(G)
+    b1 = float((G ** 3).sum() / n ** 2)
+    b2 = float((d2 ** 2).sum() / n)
+    gl = p * (p + 1) * (p + 2) / 6
+    p_sesgo = float(stats.chi2.sf(n * b1 / 6, gl))
+    z = (b2 - p * (p + 2)) / np.sqrt(8 * p * (p + 2) / n)
+    p_curtosis = float(2 * stats.norm.sf(abs(z)))
+    normal = p_sesgo >= 0.05 and p_curtosis >= 0.05
     return {
-        "mardia_skew_b1p": round(b1p, 4),
-        "chi2_skew": round(chi2_skew, 4),
-        "df_skew": int(df_skew),
-        "p_skew": round(p_skew, 4),
-        "mardia_kurt_b2p": round(b2p, 4),
-        "z_kurt": round(z_kurt, 4),
-        "p_kurt": round(p_kurt, 4),
-        "normal_multivariada": bool(p_skew > 0.05 and p_kurt > 0.05),
+        "n": n, "p": p,
+        "b1p_sesgo": b1, "chi2_sesgo": n * b1 / 6, "gl_sesgo": gl, "p_sesgo": p_sesgo,
+        "b2p_curtosis": b2, "z_curtosis": float(z), "p_curtosis": p_curtosis,
+        "normal_multivariada": normal,
         "interpretacion": (
-            "La distribución es aproximadamente normal multivariada (p > 0.05 en ambas pruebas)."
-            if p_skew > 0.05 and p_kurt > 0.05
-            else "La distribución NO es normal multivariada. Las proyecciones son exploratorias "
-                 "y se interpretan con cautela."
-        ),
-    }, D2
+            "No se rechaza la normalidad multivariada (p ≥ 0.05 en sesgo y curtosis)."
+            if normal else
+            "Se rechaza la normalidad multivariada. Por eso la significancia del MANOVA "
+            "se confirma con una prueba de permutación que no depende de ese supuesto, "
+            "y el PCA se usa como herramienta descriptiva."),
+    }, d2
 
 
-def _manova(df_full: pd.DataFrame, df_num: pd.DataFrame, vars_ok: list) -> dict:
-    """Ejecuta MANOVA comparando los mercados en todas las variables numéricas."""
-    df_work = df_full[[GRUPO_COL] + vars_ok].copy().dropna()
-    # Tomar solo los 4 mercados objetivo (con más datos)
-    top_mercados = (
-        df_work[GRUPO_COL].value_counts().head(4).index.tolist()
-    )
-    df_work = df_work[df_work[GRUPO_COL].isin(top_mercados)]
+def nombrar(cargas: pd.Series) -> str:
+    """Nombre de negocio a partir de las dos cargas de mayor magnitud."""
+    top = cargas.abs().sort_values(ascending=False).index[:2]
+    partes = [FRASES[v][0 if cargas[v] > 0 else 1] for v in top]
+    return f"{partes[0].capitalize()} y {partes[1]}"
 
-    dep_vars = " + ".join(vars_ok)
-    formula = f"{dep_vars} ~ C({GRUPO_COL})"
-    try:
-        manova = MANOVA.from_formula(formula, data=df_work)
-        result = manova.mv_test()
-        # Extraer Wilks Lambda y Pillai Trace del resultado
-        tabla = result.results["C(mercado)"]["stat"]
-        wilks_row = tabla[tabla.index.str.contains("Wilks", case=False)]
-        pillai_row = tabla[tabla.index.str.contains("Pillai", case=False)]
-        wilks_val = float(wilks_row["Value"].iloc[0]) if not wilks_row.empty else None
-        wilks_p = float(wilks_row["Pr > F"].iloc[0]) if not wilks_row.empty else None
-        pillai_val = float(pillai_row["Value"].iloc[0]) if not pillai_row.empty else None
-        pillai_p = float(pillai_row["Pr > F"].iloc[0]) if not pillai_row.empty else None
-        significativo = bool(wilks_p is not None and wilks_p < 0.05)
-        return {
-            "mercados_comparados": top_mercados,
-            "wilks_lambda": round(wilks_val, 4) if wilks_val else None,
-            "wilks_p": round(wilks_p, 4) if wilks_p else None,
-            "pillai_trace": round(pillai_val, 4) if pillai_val else None,
-            "pillai_p": round(pillai_p, 4) if pillai_p else None,
-            "diferencia_significativa": significativo,
-            "interpretacion": (
-                "Los mercados difieren significativamente en su perfil de precios, clima y actividad social (p < 0.05). "
-                "No es equivalente a correr ANOVAs separados: aquí se controla la correlación entre variables."
-                if significativo
-                else "No hay diferencia multivariada significativa entre mercados (p ≥ 0.05). "
-                     "Las diferencias individuales pueden estar enmascaradas por la correlación entre variables."
-            ),
+
+def pca(Z: np.ndarray, columnas: list[str]) -> tuple[dict, np.ndarray, PCA]:
+    modelo = PCA().fit(Z)
+    scores = modelo.transform(Z)
+    componentes = []
+    for i, var in enumerate(modelo.explained_variance_ratio_):
+        cargas = pd.Series(modelo.components_[i], index=columnas)
+        # Convención: la carga de mayor magnitud es positiva (signo interpretable).
+        if cargas[cargas.abs().idxmax()] < 0:
+            cargas, scores[:, i] = -cargas, -scores[:, i]
+            modelo.components_[i] = -modelo.components_[i]
+        componentes.append({
+            "componente": f"PC{i + 1}",
+            "nombre_negocio": nombrar(cargas),
+            "valor_propio": float(modelo.explained_variance_[i]),
+            "varianza_explicada_pct": float(100 * var),
+            "varianza_acumulada_pct": float(100 * modelo.explained_variance_ratio_[: i + 1].sum()),
+            "cargas": cargas.round(4).to_dict(),
+        })
+    kaiser = int((modelo.explained_variance_ > 1).sum())
+    return {"componentes": componentes, "retener_kaiser": kaiser}, scores, modelo
+
+
+def perfiles(Z: np.ndarray, tabla: pd.DataFrame) -> dict:
+    """Clusters jerárquicos de Ward; k entre 2 y 6 por silueta.
+
+    Solo se aceptan particiones en las que cada perfil tiene al menos 3 mercados:
+    un "perfil" de uno o dos mercados describe casos aislados, no un tipo de plaza.
+    """
+    enlace = linkage(Z, method="ward")
+    siluetas, admisibles = {}, []
+    for k in range(2, min(7, len(Z))):
+        etiquetas = fcluster(enlace, k, "maxclust")
+        siluetas[k] = float(silhouette_score(Z, etiquetas))
+        if np.bincount(etiquetas)[1:].min() >= 3:
+            admisibles.append(k)
+    k = max(admisibles or siluetas, key=siluetas.get)
+    etiquetas = fcluster(enlace, k, "maxclust")
+    medias = tabla.assign(perfil=etiquetas).groupby("perfil")[list(VARIABLES)].mean()
+    global_ = tabla[list(VARIABLES)].mean()
+    desc = {}
+    for perfil_id, fila in medias.iterrows():
+        z = (fila - global_) / tabla[list(VARIABLES)].std()
+        rasgos = [FRASES[v][0 if z[v] > 0 else 1] for v in z.abs().sort_values(ascending=False).index[:2]]
+        miembros = tabla.index[etiquetas == perfil_id].tolist()
+        desc[int(perfil_id)] = {
+            "nombre": f"{rasgos[0].capitalize()}, {rasgos[1]}",
+            "mercados": miembros,
+            "n": len(miembros),
+            "medias": fila.round(2).to_dict(),
         }
-    except Exception as exc:
-        return {"error": str(exc), "interpretacion": "MANOVA no pudo ejecutarse con los datos actuales."}
+    return {"k": k, "siluetas": siluetas, "etiquetas": etiquetas.tolist(), "perfiles": desc}
 
 
-def _pca_y_biplot(X_std: np.ndarray, vars_ok: list, etiquetas: list, out: pathlib.Path) -> dict:
-    """Ejecuta PCA, genera sedimentación, biplot y devuelve estadísticos."""
-    n_comp = min(len(vars_ok), 5)
-    pca = PCA(n_components=n_comp)
-    scores = pca.fit_transform(X_std)
-    loadings = pca.components_.T  # shape (n_vars, n_comp)
-    var_exp = pca.explained_variance_ratio_
+def _pillai(Y: np.ndarray, grupos: np.ndarray) -> float:
+    media = Y.mean(axis=0)
+    H = np.zeros((Y.shape[1], Y.shape[1]))
+    E = np.zeros_like(H)
+    for g in np.unique(grupos):
+        Yg = Y[grupos == g]
+        d = (Yg.mean(axis=0) - media)[:, None]
+        H += len(Yg) * d @ d.T
+        R = Yg - Yg.mean(axis=0)
+        E += R.T @ R
+    return float(np.trace(H @ np.linalg.pinv(H + E)))
 
-    # --- Scree plot / sedimentación ---
-    fig_scree = go.Figure()
-    fig_scree.add_trace(go.Bar(
-        x=[f"PC{i+1}" for i in range(n_comp)],
-        y=[round(v * 100, 1) for v in var_exp],
-        marker_color="#2ecc71",
-        name="Varianza explicada (%)",
-    ))
-    fig_scree.add_trace(go.Scatter(
-        x=[f"PC{i+1}" for i in range(n_comp)],
-        y=[round(sum(var_exp[:i+1]) * 100, 1) for i in range(n_comp)],
-        mode="lines+markers",
-        name="Varianza acumulada (%)",
-        line=dict(color="#e74c3c"),
-    ))
-    fig_scree.update_layout(
-        title="Gráfica de Sedimentación (Scree Plot) – PCA Precios del Aguacate",
-        xaxis_title="Componente Principal",
-        yaxis_title="Varianza Explicada (%)",
-        legend=dict(x=0.5, y=0.95),
-        template="plotly_white",
-    )
-    pio.write_html(fig_scree, str(out / "sedimentacion_pca.html"), full_html=False, include_plotlyjs="cdn")
 
-    # --- Biplot (PC1 vs PC2) ---
-    # Colores por mercado (etiquetas)
-    mercados_unicos = list(dict.fromkeys(etiquetas))[:8]
-    colores = ["#e74c3c","#3498db","#2ecc71","#f39c12","#9b59b6","#1abc9c","#e67e22","#34495e"]
-    color_map = {m: colores[i % len(colores)] for i, m in enumerate(mercados_unicos)}
+def manova(cot: pd.DataFrame, mercados: list[str]) -> dict:
+    """MANOVA región sobre mercado × trimestre, con permutación por mercado completo."""
+    sub = cot[cot["mercado"].isin(mercados)]
+    panel = sub.groupby(["mercado", "trimestre"])[sub.columns.tolist()].apply(perfil)
+    panel = panel[panel["cotizaciones"] >= 20].dropna(subset=list(VARIABLES)).reset_index()
+    panel["region"] = panel["mercado"].map(region)
+    variables = list(VARIABLES)
+    Z = panel[variables].apply(lambda s: (s - s.mean()) / s.std())
+    datos = Z.assign(region=panel["region"].to_numpy())
+    prueba = MANOVA.from_formula(" + ".join(variables) + " ~ C(region)", data=datos).mv_test()
+    tabla = prueba.results["C(region)"]["stat"]
 
-    fig_biplot = go.Figure()
-    # Puntos de datos agrupados por mercado
-    for mrc in mercados_unicos:
-        idx = [i for i, e in enumerate(etiquetas) if e == mrc]
-        idx_sample = idx[::max(1, len(idx)//200)]  # max 200 pts por mercado
-        fig_biplot.add_trace(go.Scatter(
-            x=scores[idx_sample, 0],
-            y=scores[idx_sample, 1],
-            mode="markers",
-            marker=dict(size=4, color=color_map[mrc], opacity=0.6),
-            name=mrc[:30],
-        ))
-    # Vectores de loadings
-    scale = max(abs(scores[:, 0]).max(), abs(scores[:, 1]).max()) * 0.4
-    for j, var in enumerate(vars_ok):
-        fig_biplot.add_annotation(
-            ax=0, ay=0,
-            x=loadings[j, 0] * scale,
-            y=loadings[j, 1] * scale,
-            xref="x", yref="y", axref="x", ayref="y",
-            showarrow=True, arrowhead=2, arrowsize=1.5,
-            arrowcolor="#2c3e50",
-        )
-        fig_biplot.add_annotation(
-            x=loadings[j, 0] * scale * 1.15,
-            y=loadings[j, 1] * scale * 1.15,
-            text=f"<b>{var}</b>",
-            showarrow=False,
-            font=dict(size=9, color="#2c3e50"),
-        )
-    pc1_pct = round(var_exp[0] * 100, 1)
-    pc2_pct = round(var_exp[1] * 100, 1)
-    pc1_name = NOMBRES_PC.get("PC1", "PC1")
-    pc2_name = NOMBRES_PC.get("PC2", "PC2")
-    fig_biplot.update_layout(
-        title=f"Mapa de Componentes Principales – Observatorio del Aguacate<br>"
-              f"<sub>{pc1_name} ({pc1_pct}% varianza) vs {pc2_name} ({pc2_pct}% varianza)</sub>",
-        xaxis_title=f"PC1 – {pc1_name} ({pc1_pct}%)",
-        yaxis_title=f"PC2 – {pc2_name} ({pc2_pct}%)",
-        template="plotly_white",
-        legend=dict(title="Mercado", x=1.01, y=1),
-    )
-    pio.write_html(fig_biplot, str(out / "biplot_pca.html"), full_html=False, include_plotlyjs="cdn")
+    def fila(nombre):
+        r = tabla.loc[nombre]
+        return {"valor": float(r["Value"]), "F": float(r["F Value"]),
+                "gl_num": float(r["Num DF"]), "gl_den": float(r["Den DF"]), "p": float(r["Pr > F"])}
 
+    # Permutación: se barajan las regiones entre mercados completos, para respetar que
+    # los trimestres de un mismo mercado no son independientes.
+    Y = Z.to_numpy()
+    obs = _pillai(Y, panel["region"].to_numpy())
+    reg_mercado = panel.drop_duplicates("mercado").set_index("mercado")["region"]
+    rng = np.random.default_rng(SEMILLA)
+    mayores = 0
+    for _ in range(PERMUTACIONES):
+        barajado = dict(zip(reg_mercado.index, rng.permutation(reg_mercado.to_numpy())))
+        mayores += _pillai(Y, panel["mercado"].map(barajado).to_numpy()) >= obs
+    p_perm = (mayores + 1) / (PERMUTACIONES + 1)
+
+    anovas = {}
+    for v in variables:
+        modelo = ols(f"{v} ~ C(region)", data=panel).fit()
+        p = float(anova_lm(modelo, typ=2).loc["C(region)", "PR(>F)"])
+        anovas[v] = {"p": p, "p_bonferroni": min(1.0, p * len(variables)),
+                     "eta2": float(modelo.rsquared)}
+    medias = panel.groupby("region")[variables].mean().round(2)
     return {
-        "componentes": [
-            {
-                "componente": f"PC{i+1}",
-                "nombre_negocio": NOMBRES_PC.get(f"PC{i+1}", f"PC{i+1}"),
-                "varianza_explicada_pct": round(float(var_exp[i]) * 100, 2),
-                "varianza_acumulada_pct": round(float(sum(var_exp[:i+1])) * 100, 2),
-                "loadings": {vars_ok[j]: round(float(loadings[j, i]), 4) for j in range(len(vars_ok))},
-            }
-            for i in range(n_comp)
-        ],
-        "interpretacion": (
-            f"PC1 ({pc1_name}, {pc1_pct}%) captura la variación conjunta de los precios mayoristas. "
-            f"PC2 ({pc2_name}, {pc2_pct}%) recoge el efecto del clima y el tipo de cambio. "
-            f"Juntos explican el {round(pc1_pct + pc2_pct, 1)}% de la varianza total del mercado."
-        ),
-    }, scores
-
-
-def _qq_mahalanobis(D2: np.ndarray, out: pathlib.Path) -> None:
-    """Genera la gráfica Q-Q de distancias de Mahalanobis."""
-    n, p = len(D2), 8  # p = número de variables
-    q_emp = np.sort(D2)
-    q_teo = stats.chi2.ppf(np.linspace(0.5 / n, 1 - 0.5 / n, n), df=p)
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=q_teo, y=q_emp, mode="markers",
-                             marker=dict(size=3, color="#3498db", opacity=0.5),
-                             name="Distancias Mahalanobis"))
-    max_val = max(q_teo.max(), q_emp.max())
-    fig.add_trace(go.Scatter(x=[0, max_val], y=[0, max_val], mode="lines",
-                             line=dict(color="#e74c3c", dash="dash"), name="Línea referencia normal"))
-    fig.update_layout(
-        title="Q-Q Plot de Distancias de Mahalanobis (Supuesto de Normalidad Multivariada)",
-        xaxis_title="Cuantiles χ² teóricos",
-        yaxis_title="Distancias de Mahalanobis empíricas",
-        template="plotly_white",
-    )
-    pio.write_html(fig, str(out / "qq_mahalanobis.html"), full_html=False, include_plotlyjs="cdn")
-
-
-def _cov_corr(df_num: pd.DataFrame) -> dict:
-    """Retorna matrices de covarianza y correlación como diccionarios."""
-    cov = df_num.cov().round(4)
-    corr = df_num.corr().round(4)
-    return {
-        "covarianzas": cov.to_dict(),
-        "correlaciones": corr.to_dict(),
-        "descripcion": (
-            "La matriz de covarianzas mide la variación conjunta entre pares de variables. "
-            "La matriz de correlaciones normaliza ese valor entre -1 y +1, facilitando la comparación."
-        ),
+        "unidad": "mercado × trimestre",
+        "observaciones": int(len(panel)),
+        "mercados": int(panel["mercado"].nunique()),
+        "grupos": panel["region"].value_counts().to_dict(),
+        "wilks": fila("Wilks' lambda"),
+        "pillai": fila("Pillai's trace"),
+        "pillai_p_permutacion": p_perm,
+        "permutaciones": PERMUTACIONES,
+        "significativo": bool(p_perm < 0.05),
+        "anovas_separados": anovas,
+        "medias_por_region": medias.to_dict(orient="index"),
+        "por_que_no_varios_anova": (
+            f"Con {len(variables)} ANOVAs separados al 5 % la probabilidad de al menos un "
+            f"falso positivo sube a {100 * (1 - 0.95 ** len(variables)):.0f} %, y cada ANOVA "
+            "ignora que las variables están correlacionadas. MANOVA prueba todas a la vez "
+            "con un solo nivel de significancia y usa la matriz de covarianzas."),
     }
 
 
-def ejecutar(csv_path: str | pathlib.Path = CSV_CURADO) -> dict:
-    """Punto de entrada principal. Devuelve el diccionario de resultados y escribe archivos."""
-    global CSV_CURADO
-    CSV_CURADO = pathlib.Path(csv_path)
+# ----------------------------------------------------------------- gráficas
+def _layout(fig, titulo, x, y):
+    fig.update_layout(title=titulo, xaxis_title=x, yaxis_title=y, template="plotly_white",
+                      font=dict(family="Inter, system-ui, sans-serif", size=13),
+                      margin=dict(l=60, r=20, t=60, b=50), legend=dict(orientation="h", y=-0.2))
+    return fig
 
-    OUT.mkdir(parents=True, exist_ok=True)
 
-    print("[Multivariado] Cargando dataset curado...")
-    df_full, df_num, vars_ok = _cargar_y_preparar()
-    n, p = df_num.shape
-    print(f"  → {n} filas, {p} variables: {vars_ok}")
+def graficas(res: dict, tabla: pd.DataFrame, scores: np.ndarray, d2: np.ndarray, modelo: PCA,
+             out: pathlib.Path = OUT) -> None:
+    comps = res["pca"]["componentes"]
+    nombres = [c["componente"] for c in comps]
+    scree = go.Figure()
+    scree.add_bar(x=nombres, y=[c["varianza_explicada_pct"] for c in comps],
+                  name="Varianza explicada", marker_color="#2f7d4f")
+    scree.add_scatter(x=nombres, y=[c["varianza_acumulada_pct"] for c in comps],
+                      name="Acumulada", mode="lines+markers", line=dict(color="#c0632b"))
+    _layout(scree, "Sedimentación del PCA", "Componente", "% de varianza")
+    scree.write_html(out / "sedimentacion_pca.html", include_plotlyjs="cdn", full_html=False)
 
-    # Estandarizar
-    scaler = StandardScaler()
-    X_std = scaler.fit_transform(df_num.values)
+    n, p = d2.shape[0], len(VARIABLES)
+    teo = stats.chi2.ppf((np.arange(1, n + 1) - 0.5) / n, df=p)
+    qq = go.Figure()
+    qq.add_scatter(x=teo, y=np.sort(d2), mode="markers", name="Mercados",
+                   marker=dict(color="#3b6ea8", size=8))
+    lim = float(max(teo.max(), d2.max()))
+    qq.add_scatter(x=[0, lim], y=[0, lim], mode="lines", name="Normal multivariada",
+                   line=dict(dash="dash", color="#888"))
+    _layout(qq, "Q-Q de distancias de Mahalanobis", f"Cuantiles χ² ({p} gl)", "Distancia² observada")
+    qq.write_html(out / "qq_mahalanobis.html", include_plotlyjs="cdn", full_html=False)
 
-    # Etiquetas de mercado (para biplot)
-    etiquetas = df_full[GRUPO_COL].fillna("Sin mercado").astype(str).tolist()
+    etiquetas = np.array(res["perfiles"]["etiquetas"])
+    bi = go.Figure()
+    for i, (pid, info) in enumerate(res["perfiles"]["perfiles"].items()):
+        m = etiquetas == pid
+        bi.add_scatter(x=scores[m, 0], y=scores[m, 1], mode="markers+text",
+                       text=[t.split(":")[0] for t in tabla.index[m]], textposition="top center",
+                       textfont=dict(size=9), hovertext=tabla.index[m].tolist(), hoverinfo="text",
+                       marker=dict(size=11, color=COLORES[i % len(COLORES)]),
+                       name=f"Perfil {pid}: {info['nombre']}")
+    escala = float(np.abs(scores[:, :2]).max()) * 0.9
+    for j, var in enumerate(VARIABLES):
+        x, y = modelo.components_[0, j] * escala, modelo.components_[1, j] * escala
+        bi.add_annotation(x=x, y=y, ax=0, ay=0, xref="x", yref="y", axref="x", ayref="y",
+                          showarrow=True, arrowhead=2, arrowcolor="#555", arrowwidth=1.4)
+        bi.add_annotation(x=x * 1.12, y=y * 1.12, text=var.split("_")[0], showarrow=False,
+                          font=dict(size=11, color="#333"))
+    _layout(bi, "Mapa de centrales de abasto (biplot PC1 × PC2)",
+            f"PC1 · {comps[0]['nombre_negocio']} ({comps[0]['varianza_explicada_pct']:.1f} %)",
+            f"PC2 · {comps[1]['nombre_negocio']} ({comps[1]['varianza_explicada_pct']:.1f} %)")
+    bi.update_layout(height=620)
+    bi.write_html(out / "biplot_pca.html", include_plotlyjs="cdn", full_html=False)
 
-    print("[Multivariado] Calculando matrices de covarianza y correlación...")
-    matrices = _cov_corr(df_num)
 
-    print("[Multivariado] Test de Mardia (normalidad multivariada)...")
-    mardia, D2 = _test_mardia(X_std)
-    _qq_mahalanobis(D2, OUT)
+def ejecutar(csv_path: str | pathlib.Path = CSV_CURADO, out: pathlib.Path = OUT) -> dict:
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    cot = preparar(pd.read_csv(csv_path))
+    tabla = matriz_mercados(cot)
+    variables = list(VARIABLES)
+    X = tabla[variables].to_numpy(dtype=float)
+    Z = StandardScaler().fit_transform(X)
 
-    print("[Multivariado] Análisis de Componentes Principales (PCA)...")
-    pca_res, scores = _pca_y_biplot(X_std, vars_ok, etiquetas, OUT)
+    prueba_mardia, d2 = mardia(Z)
+    res_pca, scores, modelo = pca(Z, variables)
+    res_perfiles = perfiles(Z, tabla)
+    res_manova = manova(cot, tabla.index.tolist())
 
-    print("[Multivariado] MANOVA (comparación de mercados)...")
-    manova_res = _manova(df_full, df_num, vars_ok)
+    tabla_salida = tabla.assign(
+        PC1=scores[:, 0], PC2=scores[:, 1], perfil=res_perfiles["etiquetas"])
+    tabla_salida.round(4).to_csv(out / "matriz_mercados.csv", index_label="mercado")
 
     resultados = {
         "_meta": {
-            "generado_utc": pd.Timestamp.utcnow().isoformat(),
-            "filas_analizadas": n,
-            "variables": vars_ok,
-            "fuente": str(CSV_CURADO.relative_to(ROOT)),
+            "generado_utc": pd.Timestamp.now(tz="UTC").isoformat(),
+            "fuente": pathlib.Path(csv_path).name,
+            "unidad_de_analisis": "central de abasto (mercado)",
+            "mercados": int(len(tabla)),
+            "min_cotizaciones_por_mercado": MIN_COTIZACIONES,
+            "variables": VARIABLES,
         },
-        "matrices": matrices,
-        "mardia": mardia,
-        "pca": pca_res,
-        "manova": manova_res,
+        "matrices": {
+            "vector_medias": tabla[variables].mean().round(4).to_dict(),
+            "covarianzas": tabla[variables].cov().round(4).to_dict(),
+            "correlaciones": tabla[variables].corr().round(4).to_dict(),
+        },
+        "mardia": prueba_mardia,
+        "pca": res_pca,
+        "perfiles": res_perfiles,
+        "manova": res_manova,
     }
-
-    out_json = OUT / "resultados_multivariados.json"
-    out_json.write_text(json.dumps(resultados, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[Multivariado] ✓ Resultados en {out_json}")
-    print(f"[Multivariado] ✓ Biplot en {OUT / 'biplot_pca.html'}")
-    print(f"[Multivariado] ✓ Q-Q Mahalanobis en {OUT / 'qq_mahalanobis.html'}")
-    print(f"[Multivariado] ✓ Sedimentación en {OUT / 'sedimentacion_pca.html'}")
+    graficas(resultados, tabla, scores, d2, modelo, out)
+    (out / "resultados_multivariados.json").write_text(
+        json.dumps(resultados, ensure_ascii=False, indent=2, default=float), encoding="utf-8")
     return resultados
 
 
 if __name__ == "__main__":
     r = ejecutar()
-    print("\n=== RESUMEN ===")
-    print(f"Mardia sesgo p={r['mardia']['p_skew']}  curtosis p={r['mardia']['p_kurt']}")
-    print(f"PCA: {r['pca']['componentes'][0]['varianza_acumulada_pct']}% con PC1+PC2")
-    manova_ok = r["manova"].get("diferencia_significativa")
-    print(f"MANOVA significativo: {manova_ok}")
+    c = r["pca"]["componentes"]
+    print(f"Mercados: {r['_meta']['mercados']} · variables: {len(VARIABLES)}")
+    print(f"Mardia: p_sesgo={r['mardia']['p_sesgo']:.4f} p_curtosis={r['mardia']['p_curtosis']:.4f}")
+    for comp in c[:3]:
+        print(f"{comp['componente']} {comp['varianza_explicada_pct']:.1f}% · {comp['nombre_negocio']}")
+    print(f"Perfiles (k={r['perfiles']['k']}):")
+    for pid, info in r["perfiles"]["perfiles"].items():
+        print(f"  {pid}. {info['nombre']} ({info['n']} mercados)")
+    m = r["manova"]
+    print(f"MANOVA región: Wilks={m['wilks']['valor']:.3f} p={m['wilks']['p']:.2g} · "
+          f"Pillai={m['pillai']['valor']:.3f} p={m['pillai']['p']:.2g} · "
+          f"p permutación={m['pillai_p_permutacion']:.3f}")
