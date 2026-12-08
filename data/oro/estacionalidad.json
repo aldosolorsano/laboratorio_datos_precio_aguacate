@@ -1,6 +1,6 @@
 {
-  "periodo": "2023-11 a 2026-11",
-  "meses_observados": 37,
+  "periodo": "2023-11 a 2026-12",
+  "meses_observados": 38,
   "indice_por_mes": {
     "enero": {
       "promedio": 84.1,
@@ -39,47 +39,47 @@
       "anios": 3
     },
     "julio": {
-      "promedio": 124.6,
+      "promedio": 125.0,
       "minimo": 113.8,
       "maximo": 136.4,
       "anios": 3
     },
     "agosto": {
-      "promedio": 116.1,
+      "promedio": 116.6,
       "minimo": 108.7,
       "maximo": 129.8,
       "anios": 3
     },
     "septiembre": {
-      "promedio": 105.6,
+      "promedio": 106.2,
       "minimo": 99.9,
       "maximo": 117.2,
       "anios": 3
     },
     "octubre": {
-      "promedio": 89.8,
+      "promedio": 90.3,
       "minimo": 80.9,
       "maximo": 105.4,
       "anios": 3
     },
     "noviembre": {
-      "promedio": 88.0,
+      "promedio": 88.5,
       "minimo": 79.5,
       "maximo": 102.9,
       "anios": 4
     },
     "diciembre": {
-      "promedio": 87.6,
+      "promedio": 86.5,
       "minimo": 79.8,
       "maximo": 96.6,
-      "anios": 3
+      "anios": 4
     }
   },
   "mes_mas_caro": "julio",
   "mes_mas_barato": "febrero",
   "kruskal_wallis": {
-    "H": 25.4445234708393,
-    "p": 0.007843761606802068
+    "H": 26.359649122807042,
+    "p": 0.005735576643194184
   },
   "significativo": true,
   "serie": [
@@ -246,27 +246,32 @@
     {
       "mes": "2026-07",
       "precio": 55.56,
-      "indice": 123.5
+      "indice": 124.9
     },
     {
       "mes": "2026-08",
       "precio": 50.0,
-      "indice": 109.9
+      "indice": 111.4
     },
     {
       "mes": "2026-09",
       "precio": 46.1,
-      "indice": 99.9
+      "indice": 101.4
     },
     {
       "mes": "2026-10",
       "precio": 39.0,
-      "indice": 83.1
+      "indice": 84.7
     },
     {
       "mes": "2026-11",
       "precio": 38.89,
-      "indice": 81.6
+      "indice": 83.5
+    },
+    {
+      "mes": "2026-12",
+      "precio": 39.0,
+      "indice": 83.1
     }
   ]
 }

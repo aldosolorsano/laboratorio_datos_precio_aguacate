@@ -6,12 +6,23 @@
       "palta",
       "avocado"
     ],
-    "capturado_utc": "2026-12-08T01:04:56.515860+00:00",
-    "total_publicaciones": 299,
+    "capturado_utc": "2026-12-08T03:28:42.470322+00:00",
+    "total_publicaciones": 300,
     "total_comentarios": 50,
     "tipo_datos": "metricas cuantitativas agregadas"
   },
   "registros": [
+    {
+      "id": "117748327468848762",
+      "red_social": "mastodon",
+      "tag_busqueda": "aguacate",
+      "fecha": "2026-12-08",
+      "created_at_utc": "2026-12-08T02:28:11.000Z",
+      "respuestas": 0,
+      "compartidos": 0,
+      "favoritos": 1,
+      "interacciones_totales": 1
+    },
     {
       "id": "117689608377934536",
       "red_social": "mastodon",
