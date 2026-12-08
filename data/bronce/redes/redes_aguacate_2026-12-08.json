@@ -6,12 +6,23 @@
       "palta",
       "avocado"
     ],
-    "capturado_utc": "2026-12-08T03:28:42.470322+00:00",
-    "total_publicaciones": 300,
+    "capturado_utc": "2026-12-08T22:55:40.768027+00:00",
+    "total_publicaciones": 301,
     "total_comentarios": 50,
     "tipo_datos": "metricas cuantitativas agregadas"
   },
   "registros": [
+    {
+      "id": "117750668960635664",
+      "red_social": "mastodon",
+      "tag_busqueda": "aguacate",
+      "fecha": "2026-12-08",
+      "created_at_utc": "2026-12-08T11:44:56.000Z",
+      "respuestas": 0,
+      "compartidos": 0,
+      "favoritos": 0,
+      "interacciones_totales": 0
+    },
     {
       "id": "117748327468848762",
       "red_social": "mastodon",
@@ -1562,6 +1573,17 @@
       "compartidos": 0,
       "favoritos": 1,
       "interacciones_totales": 1
+    },
+    {
+      "id": "117752116120228718",
+      "red_social": "mastodon",
+      "tag_busqueda": "avocado",
+      "fecha": "2026-12-08",
+      "created_at_utc": "2026-12-08T18:31:37.000Z",
+      "respuestas": 0,
+      "compartidos": 2,
+      "favoritos": 3,
+      "interacciones_totales": 5
     },
     {
       "id": "117745968613009133",
@@ -3296,17 +3318,6 @@
       "tag_busqueda": "avocado",
       "fecha": "2026-03-15",
       "created_at_utc": "2026-03-15T07:34:57.979Z",
-      "respuestas": 0,
-      "compartidos": 0,
-      "favoritos": 0,
-      "interacciones_totales": 0
-    },
-    {
-      "id": "116224027293115192",
-      "red_social": "mastodon",
-      "tag_busqueda": "avocado",
-      "fecha": "2026-03-13",
-      "created_at_utc": "2026-03-13T21:38:36.466Z",
       "respuestas": 0,
       "compartidos": 0,
       "favoritos": 0,
