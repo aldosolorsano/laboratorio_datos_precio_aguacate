@@ -1,0 +1,36 @@
+Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+==========================================================
+
+Dataset: Precios mayoristas del aguacate Hass en México y variables de contexto (2023–2026)
+Archivos: precios_aguacate_mexico.csv · precios_aguacate_mexico.parquet
+Titulares: Aldo Israel Solórzano Sánchez, Elías Meléndez Guzmán y
+           Luis Fernando Machuca Carrillo — Trusted Data Lab, TecNM campus Colima, 2026
+
+Este dataset se publica bajo la licencia Creative Commons Atribución 4.0 Internacional.
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
+Resumen:              https://creativecommons.org/licenses/by/4.0/deed.es
+
+Usted es libre de:
+  - Compartir: copiar y redistribuir el material en cualquier medio o formato.
+  - Adaptar: remezclar, transformar y construir a partir del material,
+    para cualquier propósito, incluso comercialmente.
+
+Bajo la condición de:
+  - Atribución: dar crédito de manera adecuada, enlazar a la licencia e indicar
+    si se realizaron cambios.
+
+Atribución sugerida:
+  Solórzano Sánchez, A. I., Meléndez Guzmán, E. y Machuca Carrillo, L. F. (2026).
+  Precios mayoristas del aguacate Hass en México y variables de contexto (2023–2026),
+  versión 4.1. Trusted Data Lab, TecNM Colima.
+  https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate
+
+Atribución de fuentes de origen (obligatoria al redistribuir):
+  - Precios: Secretaría de Economía, SNIIM (datos abiertos del Gobierno de México).
+  - Tipo de cambio FIX: Banco de México, Sistema de Información Económica (serie SF43718).
+  - Clima: Open-Meteo.com (CC BY 4.0), datos de reanálisis ERA5 de Copernicus/ECMWF.
+  - Menciones en redes: conteos agregados calculados a partir de la API pública de
+    mastodon.social. No se redistribuye ningún contenido ni dato personal.
+
+Sin garantías: el dataset se ofrece "tal cual". Ver docs/E3/datasheet.md para usos
+recomendados, no recomendados y limitaciones.

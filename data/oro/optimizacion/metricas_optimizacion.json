@@ -1,38 +1,38 @@
 {
   "_meta": {
     "descripcion": "Comparativa cuantitativa formal del Pipeline Base vs Pipeline Optimizado (E3)",
-    "generado_utc": "2026-11-26T19:01:43Z",
+    "generado_utc": "2026-12-03T04:09:42Z",
     "entorno": "Python 3.12, Pandas 2.3.3, PyArrow 26.0.1"
   },
   "limpieza_y_transformacion": {
-    "tiempo_base_segundos": 5.836,
-    "tiempo_optimizado_segundos": 2.963,
-    "aceleracion_factor": "1.97x",
-    "ahorro_tiempo_pct": 49.2,
+    "tiempo_base_segundos": 4.152,
+    "tiempo_optimizado_segundos": 1.45,
+    "aceleracion_factor": "2.86x",
+    "ahorro_tiempo_pct": 65.1,
     "tecnica": "Vectorización NumPy/Pandas en lugar de bucles Decimal y validación por caso"
   },
   "memoria_ram": {
-    "dataframe_base_mb": 6.94,
-    "dataframe_optimizado_mb": 2.82,
+    "dataframe_base_mb": 13.57,
+    "dataframe_optimizado_mb": 5.51,
     "reduccion_memoria_pct": 59.4,
     "tecnica": "Downcasting de float64 a float32 y object strings a category"
   },
   "almacenamiento_e_io": {
-    "tamano_csv_mb": 2.47,
-    "tamano_parquet_mb": 0.07,
-    "ahorro_almacenamiento_pct": 97.1,
-    "tiempo_lectura_csv_s": 0.037,
-    "tiempo_lectura_parquet_s": 0.0285,
-    "aceleracion_lectura": "1.3x",
-    "tiempo_escritura_csv_s": 0.0794,
-    "tiempo_escritura_parquet_s": 0.0358,
-    "aceleracion_escritura": "2.2x",
+    "tamano_csv_mb": 4.8,
+    "tamano_parquet_mb": 0.13,
+    "ahorro_almacenamiento_pct": 97.2,
+    "tiempo_lectura_csv_s": 0.0323,
+    "tiempo_lectura_parquet_s": 0.0104,
+    "aceleracion_lectura": "3.1x",
+    "tiempo_escritura_csv_s": 0.0912,
+    "tiempo_escritura_parquet_s": 0.0242,
+    "aceleracion_escritura": "3.8x",
     "formato": "Apache Parquet con compresión Snappy"
   },
   "calidad_y_errores": {
-    "filas_procesadas_exitosas": 15338,
-    "filas_en_cuarentena": 4,
-    "tasa_error_pct": 0.026,
+    "filas_procesadas_exitosas": 30020,
+    "filas_en_cuarentena": 8,
+    "tasa_error_pct": 0.027,
     "trazabilidad_bronce_a_oro_pct": 100.0,
     "mecanismo_aislamiento": "Aislamiento estricto de anomalías a data/cuarentena/precios_sniim.csv sin detener el pipeline"
   }

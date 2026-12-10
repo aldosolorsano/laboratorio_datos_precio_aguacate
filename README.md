@@ -2,7 +2,7 @@
 
 [![CI · puertas de calidad](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/ci.yml/badge.svg)](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/ci.yml)
 [![captura-bronce](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/captura.yml/badge.svg)](https://github.com/aldosolorsano/laboratorio_datos_precio_aguacate/actions/workflows/captura.yml)
-Dataset: CC BY 4.0 · Código: MIT
+Dataset: [CC BY 4.0](data/curado/LICENSE) · Código: [MIT](LICENSE)
 
 Observatorio de precios mayoristas del aguacate Hass en 46 centrales de abasto de México. Responde **cuándo y a dónde conviene vender o comprar** y **cuánto se puede anticipar el precio**, y certifica con normas de calidad que sus cifras son confiables.
 
@@ -67,4 +67,4 @@ SNIIM · Banxico · Open-Meteo · Mastodon
 
 ## Entregas
 
-[E0](docs/E0/ENTREGA.md) · [E1](docs/E1/ENTREGA.md) · [E2](docs/E2/ENTREGA.md) · [E3](docs/E3/ENTREGA.md) · [E4](docs/E4/ENTREGA.md) · [relatoría final](docs/relatoria-final.md) · [revisión interna](docs/E4/revision-interna.md) · [ética de datos](docs/etica-datos.md)
+[E0](docs/E0/ENTREGA.md) · [E1](docs/E1/ENTREGA.md) · [E2](docs/E2/ENTREGA.md) · [E3](docs/E3/ENTREGA.md) · [E4](docs/E4/ENTREGA.md) · [relatoría final](docs/relatoria-final.md) · [revisión interna](docs/E4/revision-interna.md) · [ética de datos](docs/etica-datos.md) · [optimización medida](docs/E3/optimizacion-medida.md) · [plan B y defensa](docs/E4/plan-b-y-defensa.md)
