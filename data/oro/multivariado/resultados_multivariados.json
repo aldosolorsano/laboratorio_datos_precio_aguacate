@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generado_utc": "2026-12-08T03:29:10.978111+00:00",
+    "generado_utc": "2026-12-15T11:20:04.535940+00:00",
     "fuente": "precios_aguacate_mexico.csv",
     "unidad_de_analisis": "central de abasto (mercado)",
     "mercados": 42,
@@ -16,110 +16,110 @@
   },
   "matrices": {
     "vector_medias": {
-      "prima_relativa_pct": 6.06,
-      "volatilidad_cv_pct": 26.8445,
-      "margen_relativo_pct": 8.33,
-      "dependencia_michoacan_pct": 46.6202,
-      "diversidad_origenes": 0.1168,
-      "actividad_dias_semana": 4.4701
+      "prima_relativa_pct": 6.1163,
+      "volatilidad_cv_pct": 26.8666,
+      "margen_relativo_pct": 8.3314,
+      "dependencia_michoacan_pct": 46.6406,
+      "diversidad_origenes": 0.118,
+      "actividad_dias_semana": 4.471
     },
     "covarianzas": {
       "prima_relativa_pct": {
-        "prima_relativa_pct": 564.2757,
-        "volatilidad_cv_pct": -43.7848,
-        "margen_relativo_pct": -44.8952,
-        "dependencia_michoacan_pct": -231.1547,
-        "diversidad_origenes": -1.1833,
-        "actividad_dias_semana": 1.5235
+        "prima_relativa_pct": 566.3472,
+        "volatilidad_cv_pct": -44.3385,
+        "margen_relativo_pct": -43.9594,
+        "dependencia_michoacan_pct": -233.8991,
+        "diversidad_origenes": -1.1648,
+        "actividad_dias_semana": 1.5374
       },
       "volatilidad_cv_pct": {
-        "prima_relativa_pct": -43.7848,
-        "volatilidad_cv_pct": 29.6143,
-        "margen_relativo_pct": 0.9661,
-        "dependencia_michoacan_pct": 139.9267,
-        "diversidad_origenes": 0.2172,
-        "actividad_dias_semana": -0.1354
+        "prima_relativa_pct": -44.3385,
+        "volatilidad_cv_pct": 29.8503,
+        "margen_relativo_pct": 1.1169,
+        "dependencia_michoacan_pct": 141.1574,
+        "diversidad_origenes": 0.2159,
+        "actividad_dias_semana": -0.1274
       },
       "margen_relativo_pct": {
-        "prima_relativa_pct": -44.8952,
-        "volatilidad_cv_pct": 0.9661,
-        "margen_relativo_pct": 63.4587,
-        "dependencia_michoacan_pct": -6.6053,
-        "diversidad_origenes": -0.2181,
-        "actividad_dias_semana": 0.7253
+        "prima_relativa_pct": -43.9594,
+        "volatilidad_cv_pct": 1.1169,
+        "margen_relativo_pct": 63.7105,
+        "dependencia_michoacan_pct": -6.4262,
+        "diversidad_origenes": -0.216,
+        "actividad_dias_semana": 0.727
       },
       "dependencia_michoacan_pct": {
-        "prima_relativa_pct": -231.1547,
-        "volatilidad_cv_pct": 139.9267,
-        "margen_relativo_pct": -6.6053,
-        "dependencia_michoacan_pct": 2329.1352,
-        "diversidad_origenes": 0.0222,
-        "actividad_dias_semana": 2.5456
+        "prima_relativa_pct": -233.8991,
+        "volatilidad_cv_pct": 141.1574,
+        "margen_relativo_pct": -6.4262,
+        "dependencia_michoacan_pct": 2328.2115,
+        "diversidad_origenes": -0.0386,
+        "actividad_dias_semana": 2.5749
       },
       "diversidad_origenes": {
-        "prima_relativa_pct": -1.1833,
-        "volatilidad_cv_pct": 0.2172,
-        "margen_relativo_pct": -0.2181,
-        "dependencia_michoacan_pct": 0.0222,
-        "diversidad_origenes": 0.0748,
-        "actividad_dias_semana": 0.0244
+        "prima_relativa_pct": -1.1648,
+        "volatilidad_cv_pct": 0.2159,
+        "margen_relativo_pct": -0.216,
+        "dependencia_michoacan_pct": -0.0386,
+        "diversidad_origenes": 0.075,
+        "actividad_dias_semana": 0.0249
       },
       "actividad_dias_semana": {
-        "prima_relativa_pct": 1.5235,
-        "volatilidad_cv_pct": -0.1354,
-        "margen_relativo_pct": 0.7253,
-        "dependencia_michoacan_pct": 2.5456,
-        "diversidad_origenes": 0.0244,
-        "actividad_dias_semana": 0.6547
+        "prima_relativa_pct": 1.5374,
+        "volatilidad_cv_pct": -0.1274,
+        "margen_relativo_pct": 0.727,
+        "dependencia_michoacan_pct": 2.5749,
+        "diversidad_origenes": 0.0249,
+        "actividad_dias_semana": 0.6554
       }
     },
     "correlaciones": {
       "prima_relativa_pct": {
         "prima_relativa_pct": 1.0,
-        "volatilidad_cv_pct": -0.3387,
-        "margen_relativo_pct": -0.2373,
-        "dependencia_michoacan_pct": -0.2016,
-        "diversidad_origenes": -0.1821,
-        "actividad_dias_semana": 0.0793
+        "volatilidad_cv_pct": -0.341,
+        "margen_relativo_pct": -0.2314,
+        "dependencia_michoacan_pct": -0.2037,
+        "diversidad_origenes": -0.1788,
+        "actividad_dias_semana": 0.0798
       },
       "volatilidad_cv_pct": {
-        "prima_relativa_pct": -0.3387,
+        "prima_relativa_pct": -0.341,
         "volatilidad_cv_pct": 1.0,
-        "margen_relativo_pct": 0.0223,
-        "dependencia_michoacan_pct": 0.5328,
-        "diversidad_origenes": 0.1459,
-        "actividad_dias_semana": -0.0308
+        "margen_relativo_pct": 0.0256,
+        "dependencia_michoacan_pct": 0.5354,
+        "diversidad_origenes": 0.1443,
+        "actividad_dias_semana": -0.0288
       },
       "margen_relativo_pct": {
-        "prima_relativa_pct": -0.2373,
-        "volatilidad_cv_pct": 0.0223,
+        "prima_relativa_pct": -0.2314,
+        "volatilidad_cv_pct": 0.0256,
         "margen_relativo_pct": 1.0,
-        "dependencia_michoacan_pct": -0.0172,
-        "diversidad_origenes": -0.1001,
+        "dependencia_michoacan_pct": -0.0167,
+        "diversidad_origenes": -0.0988,
         "actividad_dias_semana": 0.1125
       },
       "dependencia_michoacan_pct": {
-        "prima_relativa_pct": -0.2016,
-        "volatilidad_cv_pct": 0.5328,
-        "margen_relativo_pct": -0.0172,
+        "prima_relativa_pct": -0.2037,
+        "volatilidad_cv_pct": 0.5354,
+        "margen_relativo_pct": -0.0167,
         "dependencia_michoacan_pct": 1.0,
-        "diversidad_origenes": 0.0017,
-        "actividad_dias_semana": 0.0652
+        "diversidad_origenes": -0.0029,
+        "actividad_dias_semana": 0.0659
       },
       "diversidad_origenes": {
-        "prima_relativa_pct": -0.1821,
-        "volatilidad_cv_pct": 0.1459,
-        "margen_relativo_pct": -0.1001,
-        "dependencia_michoacan_pct": 0.0017,
+        "prima_relativa_pct": -0.1788,
+        "volatilidad_cv_pct": 0.1443,
+        "margen_relativo_pct": -0.0988,
+        "dependencia_michoacan_pct": -0.0029,
         "diversidad_origenes": 1.0,
-        "actividad_dias_semana": 0.1105
+        "actividad_dias_semana": 0.1123
       },
       "actividad_dias_semana": {
-        "prima_relativa_pct": 0.0793,
-        "volatilidad_cv_pct": -0.0308,
+        "prima_relativa_pct": 0.0798,
+        "volatilidad_cv_pct": -0.0288,
         "margen_relativo_pct": 0.1125,
-        "dependencia_michoacan_pct": 0.0652,
-        "diversidad_origenes": 0.1105,
+        "dependencia_michoacan_pct": 0.0659,
+        "diversidad_origenes": 0.1123,
         "actividad_dias_semana": 1.0
       }
     }
@@ -127,13 +127,13 @@
   "mardia": {
     "n": 42,
     "p": 6,
-    "b1p_sesgo": 25.56355522215068,
-    "chi2_sesgo": 178.94488655505475,
+    "b1p_sesgo": 25.390065380681047,
+    "chi2_sesgo": 177.73045766476733,
     "gl_sesgo": 56.0,
-    "p_sesgo": 9.002708461782312e-15,
-    "b2p_curtosis": 55.55640594878493,
-    "z_curtosis": 2.4990463682417494,
-    "p_curtosis": 0.012452801617386168,
+    "p_sesgo": 1.3786751507677743e-14,
+    "b2p_curtosis": 55.40952622226508,
+    "z_curtosis": 2.450470464615662,
+    "p_curtosis": 0.014266966677791563,
     "normal_multivariada": false,
     "interpretacion": "Se rechaza la normalidad multivariada. Por eso la significancia del MANOVA se confirma con una prueba de permutación que no depende de ese supuesto, y el PCA se usa como herramienta descriptiva."
   },
@@ -142,91 +142,91 @@
       {
         "componente": "PC1",
         "nombre_negocio": "Precio inestable y abasto michoacano",
-        "valor_propio": 1.8330898302696976,
-        "varianza_explicada_pct": 29.824080571848256,
-        "varianza_acumulada_pct": 29.824080571848256,
+        "valor_propio": 1.8353007498227314,
+        "varianza_explicada_pct": 29.860051882036487,
+        "varianza_acumulada_pct": 29.860051882036487,
         "cargas": {
-          "prima_relativa_pct": -0.4951,
-          "volatilidad_cv_pct": 0.625,
-          "margen_relativo_pct": 0.1298,
-          "dependencia_michoacan_pct": 0.5475,
-          "diversidad_origenes": 0.2172,
-          "actividad_dias_semana": 0.0201
+          "prima_relativa_pct": -0.4945,
+          "volatilidad_cv_pct": 0.6263,
+          "margen_relativo_pct": 0.13,
+          "dependencia_michoacan_pct": 0.5491,
+          "diversidad_origenes": 0.2106,
+          "actividad_dias_semana": 0.0214
         }
       },
       {
         "componente": "PC2",
         "nombre_negocio": "Margen amplio y cotización frecuente",
-        "valor_propio": 1.1717838754351306,
-        "varianza_explicada_pct": 19.06473765588903,
-        "varianza_acumulada_pct": 48.88881822773728,
+        "valor_propio": 1.166338072476363,
+        "varianza_explicada_pct": 18.97613530616304,
+        "varianza_acumulada_pct": 48.83618718819953,
         "cargas": {
-          "prima_relativa_pct": -0.2958,
-          "volatilidad_cv_pct": -0.1812,
-          "margen_relativo_pct": 0.8414,
-          "dependencia_michoacan_pct": -0.2126,
-          "diversidad_origenes": -0.1495,
-          "actividad_dias_semana": 0.3226
+          "prima_relativa_pct": -0.2806,
+          "volatilidad_cv_pct": -0.1782,
+          "margen_relativo_pct": 0.8405,
+          "dependencia_michoacan_pct": -0.2093,
+          "diversidad_origenes": -0.1373,
+          "actividad_dias_semana": 0.347
         }
       },
       {
         "componente": "PC3",
         "nombre_negocio": "Muchos orígenes y cotización frecuente",
-        "valor_propio": 1.1180563875003067,
-        "varianza_explicada_pct": 18.19059995536213,
-        "varianza_acumulada_pct": 67.07941818309942,
+        "valor_propio": 1.120593701055501,
+        "varianza_explicada_pct": 18.231881644156953,
+        "varianza_acumulada_pct": 67.06806883235649,
         "cargas": {
-          "prima_relativa_pct": 0.0915,
-          "volatilidad_cv_pct": -0.0735,
-          "margen_relativo_pct": -0.1491,
-          "dependencia_michoacan_pct": -0.0984,
-          "diversidad_origenes": 0.6934,
-          "actividad_dias_semana": 0.6881
+          "prima_relativa_pct": 0.0942,
+          "volatilidad_cv_pct": -0.0654,
+          "margen_relativo_pct": -0.169,
+          "dependencia_michoacan_pct": -0.0972,
+          "diversidad_origenes": 0.7049,
+          "actividad_dias_semana": 0.6723
         }
       },
       {
         "componente": "PC4",
         "nombre_negocio": "Cotización frecuente y pocos orígenes",
-        "valor_propio": 1.0346034473173218,
-        "varianza_explicada_pct": 16.832833865083412,
-        "varianza_acumulada_pct": 83.91225204818282,
+        "valor_propio": 1.0343962177845283,
+        "varianza_explicada_pct": 16.82946227347843,
+        "varianza_acumulada_pct": 83.89753110583491,
         "cargas": {
-          "prima_relativa_pct": 0.4539,
-          "volatilidad_cv_pct": 0.1158,
-          "margen_relativo_pct": 0.0014,
-          "dependencia_michoacan_pct": 0.4644,
-          "diversidad_origenes": -0.5199,
-          "actividad_dias_semana": 0.5427
+          "prima_relativa_pct": 0.4626,
+          "volatilidad_cv_pct": 0.1141,
+          "margen_relativo_pct": -0.0142,
+          "dependencia_michoacan_pct": 0.4642,
+          "diversidad_origenes": -0.5103,
+          "actividad_dias_semana": 0.5449
         }
       },
       {
         "componente": "PC5",
         "nombre_negocio": "Plazas caras y margen amplio",
-        "valor_propio": 0.5530117343499801,
-        "varianza_explicada_pct": 8.997413138233803,
-        "varianza_acumulada_pct": 92.90966518641662,
+        "valor_propio": 0.5575308975047585,
+        "varianza_explicada_pct": 9.07093920543456,
+        "varianza_acumulada_pct": 92.96847031126947,
         "cargas": {
-          "prima_relativa_pct": 0.6697,
-          "volatilidad_cv_pct": 0.2429,
-          "margen_relativo_pct": 0.4956,
-          "dependencia_michoacan_pct": 0.0747,
-          "diversidad_origenes": 0.3725,
-          "actividad_dias_semana": -0.3203
+          "prima_relativa_pct": 0.6706,
+          "volatilidad_cv_pct": 0.2493,
+          "margen_relativo_pct": 0.4897,
+          "dependencia_michoacan_pct": 0.0741,
+          "diversidad_origenes": 0.3708,
+          "actividad_dias_semana": -0.3246
         }
       },
       {
         "componente": "PC6",
         "nombre_negocio": "Precio inestable y abasto diversificado",
-        "valor_propio": 0.43579618854219876,
-        "varianza_explicada_pct": 7.090334813583392,
-        "varianza_acumulada_pct": 100.00000000000003,
+        "valor_propio": 0.43218182477075473,
+        "varianza_explicada_pct": 7.031529688730529,
+        "varianza_acumulada_pct": 100.0,
         "cargas": {
-          "prima_relativa_pct": 0.067,
-          "volatilidad_cv_pct": 0.7062,
-          "margen_relativo_pct": -0.0852,
-          "dependencia_michoacan_pct": -0.6512,
-          "diversidad_origenes": -0.2014,
-          "actividad_dias_semana": 0.1578
+          "prima_relativa_pct": 0.0651,
+          "volatilidad_cv_pct": 0.7047,
+          "margen_relativo_pct": -0.0897,
+          "dependencia_michoacan_pct": -0.6513,
+          "diversidad_origenes": -0.205,
+          "actividad_dias_semana": 0.1576
         }
       }
     ],
@@ -235,11 +235,11 @@
   "perfiles": {
     "k": 5,
     "siluetas": {
-      "2": 0.2397406821513701,
-      "3": 0.2777392976038079,
-      "4": 0.33829908328041824,
-      "5": 0.379735124841011,
-      "6": 0.3755904582527157
+      "2": 0.23938306316217728,
+      "3": 0.27737661755664883,
+      "4": 0.33785369380142855,
+      "5": 0.37860543851064205,
+      "6": 0.3729750524618651
     },
     "etiquetas": [
       1,
@@ -296,10 +296,10 @@
         ],
         "n": 4,
         "medias": {
-          "prima_relativa_pct": -9.39,
-          "volatilidad_cv_pct": 29.4,
-          "margen_relativo_pct": 6.57,
-          "dependencia_michoacan_pct": 63.42,
+          "prima_relativa_pct": -9.45,
+          "volatilidad_cv_pct": 29.46,
+          "margen_relativo_pct": 6.62,
+          "dependencia_michoacan_pct": 63.48,
           "diversidad_origenes": 0.9,
           "actividad_dias_semana": 4.74
         }
@@ -326,8 +326,8 @@
         "n": 15,
         "medias": {
           "prima_relativa_pct": -2.0,
-          "volatilidad_cv_pct": 30.26,
-          "margen_relativo_pct": 8.74,
+          "volatilidad_cv_pct": 30.31,
+          "margen_relativo_pct": 8.73,
           "dependencia_michoacan_pct": 99.99,
           "diversidad_origenes": 0.0,
           "actividad_dias_semana": 4.71
@@ -343,7 +343,7 @@
         "n": 3,
         "medias": {
           "prima_relativa_pct": -2.4,
-          "volatilidad_cv_pct": 26.41,
+          "volatilidad_cv_pct": 26.39,
           "margen_relativo_pct": 5.6,
           "dependencia_michoacan_pct": 33.12,
           "diversidad_origenes": 0.02,
@@ -363,11 +363,11 @@
         ],
         "n": 7,
         "medias": {
-          "prima_relativa_pct": 1.01,
-          "volatilidad_cv_pct": 24.21,
-          "margen_relativo_pct": 20.72,
-          "dependencia_michoacan_pct": 0.44,
-          "diversidad_origenes": 0.06,
+          "prima_relativa_pct": 1.16,
+          "volatilidad_cv_pct": 24.24,
+          "margen_relativo_pct": 20.71,
+          "dependencia_michoacan_pct": 0.53,
+          "diversidad_origenes": 0.07,
           "actividad_dias_semana": 4.75
         }
       },
@@ -390,8 +390,8 @@
         ],
         "n": 13,
         "medias": {
-          "prima_relativa_pct": 24.79,
-          "volatilidad_cv_pct": 23.63,
+          "prima_relativa_pct": 24.9,
+          "volatilidad_cv_pct": 23.62,
           "margen_relativo_pct": 2.36,
           "dependencia_michoacan_pct": 7.85,
           "diversidad_origenes": 0.06,
@@ -402,95 +402,95 @@
   },
   "manova": {
     "unidad": "mercado × trimestre",
-    "observaciones": 501,
+    "observaciones": 503,
     "mercados": 41,
     "grupos": {
       "Norte": 148,
-      "Occidente-Bajío": 137,
-      "Sur-Sureste": 132,
+      "Occidente-Bajío": 138,
+      "Sur-Sureste": 133,
       "Centro": 84
     },
     "wilks": {
-      "valor": 0.5253491857626326,
-      "F": 19.76411141125952,
+      "valor": 0.5254357941007787,
+      "F": 19.838743271009886,
       "gl_num": 18.0,
-      "gl_den": 1392.0714267493643,
-      "p": 7.131733177637897e-57
+      "gl_den": 1397.7282809988565,
+      "p": 4.022201312294115e-57
     },
     "pillai": {
-      "valor": 0.5768270046806823,
-      "F": 19.59913309688584,
+      "valor": 0.5767509056308887,
+      "F": 19.67526779491058,
       "gl_num": 18.0,
-      "gl_den": 1482.0,
-      "p": 8.860382812476441e-57
+      "gl_den": 1488.0,
+      "p": 4.929530175027931e-57
     },
-    "pillai_p_permutacion": 0.003,
+    "pillai_p_permutacion": 0.004,
     "permutaciones": 999,
     "significativo": true,
     "anovas_separados": {
       "prima_relativa_pct": {
-        "p": 4.05992668885381e-11,
-        "p_bonferroni": 2.435956013312286e-10,
-        "eta2": 0.09812331217164227
+        "p": 5.74328572098004e-11,
+        "p_bonferroni": 3.445971432588024e-10,
+        "eta2": 0.09647215685072985
       },
       "volatilidad_cv_pct": {
-        "p": 0.5687868813269774,
+        "p": 0.5793806283095753,
         "p_bonferroni": 1.0,
-        "eta2": 0.0040470268948147314
+        "eta2": 0.003929279666551877
       },
       "margen_relativo_pct": {
-        "p": 2.3784287888438897e-17,
-        "p_bonferroni": 1.4270572733063337e-16,
-        "eta2": 0.1494262039338149
+        "p": 2.272949168884544e-17,
+        "p_bonferroni": 1.3637695013307264e-16,
+        "eta2": 0.14903129203430798
       },
       "dependencia_michoacan_pct": {
-        "p": 1.4293339138082786e-23,
-        "p_bonferroni": 8.576003482849672e-23,
-        "eta2": 0.19751131589774196
+        "p": 1.218643013647372e-23,
+        "p_bonferroni": 7.311858081884232e-23,
+        "eta2": 0.19732130649256252
       },
       "diversidad_origenes": {
-        "p": 1.060059980933374e-15,
-        "p_bonferroni": 6.360359885600244e-15,
-        "eta2": 0.1361726830287544
+        "p": 1.319741896201255e-15,
+        "p_bonferroni": 7.91845137720753e-15,
+        "eta2": 0.13489725387392149
       },
       "actividad_dias_semana": {
-        "p": 0.00010146765045821275,
-        "p_bonferroni": 0.0006088059027492765,
-        "eta2": 0.04148121259271287
+        "p": 3.481395776126356e-05,
+        "p_bonferroni": 0.00020888374656758137,
+        "eta2": 0.04559302199519655
       }
     },
     "medias_por_region": {
       "Centro": {
         "prima_relativa_pct": 1.66,
         "volatilidad_cv_pct": 11.18,
-        "margen_relativo_pct": 17.61,
+        "margen_relativo_pct": 17.58,
         "dependencia_michoacan_pct": 66.73,
         "diversidad_origenes": 0.03,
-        "actividad_dias_semana": 4.46
-      },
-      "Norte": {
-        "prima_relativa_pct": 19.52,
-        "volatilidad_cv_pct": 10.2,
-        "margen_relativo_pct": 6.06,
-        "dependencia_michoacan_pct": 56.07,
-        "diversidad_origenes": 0.01,
         "actividad_dias_semana": 4.47
       },
+      "Norte": {
+        "prima_relativa_pct": 19.51,
+        "volatilidad_cv_pct": 10.18,
+        "margen_relativo_pct": 6.05,
+        "dependencia_michoacan_pct": 56.07,
+        "diversidad_origenes": 0.01,
+        "actividad_dias_semana": 4.48
+      },
       "Occidente-Bajío": {
-        "prima_relativa_pct": -3.37,
-        "volatilidad_cv_pct": 11.14,
-        "margen_relativo_pct": 5.86,
-        "dependencia_michoacan_pct": 54.86,
+        "prima_relativa_pct": -3.15,
+        "volatilidad_cv_pct": 11.12,
+        "margen_relativo_pct": 5.85,
+        "dependencia_michoacan_pct": 54.46,
         "diversidad_origenes": 0.24,
-        "actividad_dias_semana": 4.24
+        "actividad_dias_semana": 4.22
       },
       "Sur-Sureste": {
-        "prima_relativa_pct": 10.08,
-        "volatilidad_cv_pct": 11.16,
-        "margen_relativo_pct": 9.74,
-        "dependencia_michoacan_pct": 10.56,
+        "prima_relativa_pct": 10.03,
+        "volatilidad_cv_pct": 11.09,
+        "margen_relativo_pct": 9.64,
+        "dependencia_michoacan_pct": 10.53,
         "diversidad_origenes": 0.03,
-        "actividad_dias_semana": 4.24
+        "actividad_dias_semana": 4.22
       }
     },
     "por_que_no_varios_anova": "Con 6 ANOVAs separados al 5 % la probabilidad de al menos un falso positivo sube a 26 %, y cada ANOVA ignora que las variables están correlacionadas. MANOVA prueba todas a la vez con un solo nivel de significancia y usa la matriz de covarianzas."

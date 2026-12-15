@@ -1,43 +1,43 @@
 mercado,prima_relativa_pct,volatilidad_cv_pct,margen_relativo_pct,dependencia_michoacan_pct,diversidad_origenes,actividad_dias_semana,cotizaciones,region,PC1,PC2,perfil
-Aguascalientes: Centro Comercial Agropecuario de Aguascalientes,-17.9683,33.1347,9.434,69.4853,0.9763,4.7531,1088.0,Occidente-Bajío,2.2168,-0.2545,1
-"Baja California : Central de Abasto INDIA, Tijuana",9.0909,25.568,0.0,100.0,-0.0,4.719,722.0,Norte,0.1756,-0.9587,2
-Baja California Sur: Unión de Comerciantes de La Paz,37.5,23.5636,0.0,0.0,-0.0,4.7099,763.0,Norte,-1.8052,-0.8069,5
-"Campeche: Mercado ""Pedro Sáinz de Baranda"", Campeche",-28.7749,22.7143,5.0,0.0,-0.0,4.7099,763.0,Sur-Sureste,-0.4234,0.5916,5
-Chiapas: Central de Abasto de Tuxtla Gutiérrez,0.2639,25.2602,23.0769,0.0,-0.0,4.7593,771.0,Sur-Sureste,-0.4406,2.0922,4
-Chihuahua: Mercado de Abasto de Cd. Juárez,0.0,32.0739,0.0,99.8701,0.0143,4.7531,770.0,Norte,1.1345,-1.057,2
-"Coahuila: Central de Abasto de La Laguna, Torreón",-10.0,36.9911,9.375,100.0,-0.0,4.7222,765.0,Norte,2.0609,-0.0995,2
-Colima: Centros de distribución de Colima,27.2414,22.6538,4.0,0.0,-0.0,1.9689,317.0,Occidente-Bajío,-1.6974,-1.3255,3
-DF: Central de Abasto de Iztapalapa DF,-10.2564,32.7998,15.1515,100.0,-0.0,4.7531,770.0,Centro,1.6752,0.675,2
-Durango: Centro de Distribución y Abasto de Gómez Palacio,22.2222,33.6523,9.4851,100.0,-0.0,4.6879,736.0,Norte,0.994,-0.3952,2
-Guanajuato: Central de Abasto de León,2.8571,28.4936,5.0,100.0,-0.0,4.7407,768.0,Occidente-Bajío,0.7302,-0.4354,2
-Guerrero: Central de Abastos de Acapulco,73.3333,19.3736,0.0,100.0,-0.0,4.7188,604.0,Centro,-1.8997,-1.5596,5
-Hidalgo: Central de Abasto de Pachuca,-22.7381,18.8169,28.5714,0.0,-0.0,4.7531,770.0,Centro,-0.6138,3.1842,4
-Jalisco: Mercado Felipe Ángeles de Guadalajara,-11.1111,28.3069,0.0,50.0,1.0,4.7469,1538.0,Occidente-Bajío,1.1505,-1.1154,1
-Jalisco: Mercado de Abasto de Guadalajara,-14.298,29.6677,8.6956,50.0,1.0,4.7469,1538.0,Occidente-Bajío,1.5193,-0.1915,1
-Michoacán: Mercado de Abasto de Morelia,-7.9351,24.7187,8.5455,100.0,-0.0,4.7081,758.0,Occidente-Bajío,0.5767,0.1937,2
-Morelos: Central de Abasto de Cuautla,-9.0909,28.0269,8.3333,100.0,-0.0,4.5567,442.0,Centro,0.9784,0.013,2
-"Morelos: Mercado ""Adolfo López Mateos"" de Cuernavaca",0.0,34.2337,11.1111,99.3631,0.0556,1.0,157.0,Centro,1.5021,-1.4771,3
-México: Central de Abasto de Ecatepec,5.8258,26.4803,8.1667,84.2037,0.6403,4.7222,766.0,Centro,0.8186,-0.3577,1
-México: Central de Abasto de Toluca,0.0,35.5118,18.1818,100.0,-0.0,4.7407,768.0,Centro,1.8237,0.7733,2
-Nayarit: Mercado de abasto 'Adolfo López Mateos' de Tepic,4.2105,34.2746,3.8462,0.0,0.019,4.3968,555.0,Occidente-Bajío,0.2129,-0.4741,5
-Nayarit: Nayarabastos de Tepic,7.1429,33.9485,3.7037,0.0,-0.0,4.3968,554.0,Occidente-Bajío,0.0955,-0.5047,5
-"Nuevo León: Mercado de Abasto ""Estrella"" de San Nicolás de los Garza",5.5556,28.9683,9.0909,100.0,-0.0,4.5753,334.0,Norte,0.7918,-0.1148,2
-Oaxaca: Módulo de Abasto de Oaxaca,-34.4444,22.3469,1.6949,0.0,-0.0,1.9565,315.0,Sur-Sureste,-0.4701,-0.7891,3
-Puebla: Central de Abasto de Puebla,-20.0,24.8071,25.0,0.0,0.1162,4.7346,767.0,Centro,0.0588,2.4942,4
-Querétaro: Mercado de Abasto de Querétaro,-1.8182,28.8726,13.3333,100.0,-0.0,4.7284,766.0,Occidente-Bajío,1.01,0.4967,2
-"Quintana Roo: Mercado de Chetumal, Quintana Roo",62.3311,25.5683,0.0,0.0,-0.0,4.7654,772.0,Sur-Sureste,-2.0946,-1.165,5
-San Luis Potosí: Centro de Abasto de San Luis Potosí,-13.6873,24.6515,5.3571,100.0,-0.0,4.7469,769.0,Occidente-Bajío,0.6386,-0.0567,2
-Sinaloa: Central de Abasto de Culiacán,30.0,21.3473,0.0,0.0,0.2138,4.7284,766.0,Norte,-1.7323,-0.7485,5
-Sinaloa: Zona de Abasto de Mazatlán,31.1527,20.9675,0.0,0.0,0.0279,4.6536,712.0,Norte,-1.9521,-0.6775,5
-Sonora: Central de Abasto de Cd. Obregón,-12.5,34.7085,5.1724,100.0,-0.0,4.6709,738.0,Norte,1.7777,-0.4611,2
-"Sonora: Mercado de Abasto ""Francisco I. Madero"" de Hermosillo",6.6667,32.3049,9.2308,100.0,-0.0,4.7469,769.0,Norte,1.1628,-0.1571,2
-Tabasco: Central de Abasto de Villahermosa,-11.1111,26.5854,14.8028,100.0,-0.0,4.7469,769.0,Sur-Sureste,0.9649,0.8554,2
-Tamaulipas: Módulo de Abasto de Reynosa,60.0,15.521,18.1271,0.0,-0.0,4.6582,736.0,Norte,-2.917,1.0977,5
-"Tamaulipas: Módulo de Abasto de Tampico, Madero y Altamira",-5.6842,29.2539,14.2069,0.0,0.131,4.7593,771.0,Norte,0.1081,1.0118,4
-Veracruz: Central de Abasto de Jalapa,22.2222,26.2937,16.6667,3.1088,0.1998,4.7654,772.0,Sur-Sureste,-0.693,0.9734,4
-Veracruz: Central de Abasto de Minatitlán,8.0,22.824,12.5,0.0,-0.0,4.7469,769.0,Sur-Sureste,-1.0618,0.9411,4
-Veracruz: Mercado Malibrán,25.0,22.2347,25.0,0.0,-0.0,4.7171,717.0,Sur-Sureste,-1.2834,2.071,4
-Yucatán: Central de Abasto de Mérida,7.5,29.5711,0.0,2.0186,0.1425,4.6,644.0,Sur-Sureste,-0.3391,-0.7635,5
-Yucatán: Centro Mayorista Oxkutzcab,28.8136,24.3104,0.0,0.0,0.3691,4.4561,508.0,Sur-Sureste,-1.2448,-1.0292,5
-"Yucatán: Mercado ""Casa del Pueblo""",20.1201,18.9344,0.0,0.0,-0.0,4.4875,359.0,Sur-Sureste,-1.9823,-0.5215,5
-Zacatecas: Mercado de Abasto de Zacatecas,-11.1111,17.1308,0.0,0.0,-0.0,4.7346,767.0,Occidente-Bajío,-1.5269,0.0326,5
+Aguascalientes: Centro Comercial Agropecuario de Aguascalientes,-17.9683,33.1604,9.434,69.6249,0.9743,4.7546,1093.0,Occidente-Bajío,2.1938,-0.2154,1
+"Baja California : Central de Abasto INDIA, Tijuana",9.2402,25.4844,0.0,100.0,-0.0,4.7208,727.0,Norte,0.166,-0.9456,2
+Baja California Sur: Unión de Comerciantes de La Paz,37.5,23.5788,0.0,0.0,-0.0,4.7117,768.0,Norte,-1.8015,-0.7848,5
+"Campeche: Mercado ""Pedro Sáinz de Baranda"", Campeche",-28.7749,22.7636,5.0,0.0,-0.0,4.7117,768.0,Sur-Sureste,-0.4198,0.5658,5
+Chiapas: Central de Abasto de Tuxtla Gutiérrez,0.8492,25.2154,23.0769,0.0,-0.0,4.7607,776.0,Sur-Sureste,-0.4591,2.0793,4
+Chihuahua: Mercado de Abasto de Cd. Juárez,0.0,32.1639,0.0,99.871,0.0142,4.7546,775.0,Norte,1.1458,-1.0478,2
+"Coahuila: Central de Abasto de La Laguna, Torreón",-10.0,37.1265,9.375,100.0,-0.0,4.7239,770.0,Norte,2.076,-0.0998,2
+Colima: Centros de distribución de Colima,27.2414,22.7016,4.0,0.0,-0.0,1.9691,319.0,Occidente-Bajío,-1.6951,-1.3969,3
+DF: Central de Abasto de Iztapalapa DF,-10.2041,32.815,15.1515,100.0,-0.0,4.7546,775.0,Centro,1.6761,0.6739,2
+Durango: Centro de Distribución y Abasto de Gómez Palacio,22.2222,33.6841,9.4851,100.0,-0.0,4.6899,741.0,Norte,0.9998,-0.3737,2
+Guanajuato: Central de Abasto de León,3.0602,28.5028,5.0,100.0,-0.0,4.7423,773.0,Occidente-Bajío,0.7292,-0.4292,2
+Guerrero: Central de Abastos de Acapulco,73.3333,19.4518,0.0,100.0,-0.0,4.7209,609.0,Centro,-1.8818,-1.5112,5
+Hidalgo: Central de Abasto de Pachuca,-22.3108,18.7675,28.5714,0.0,-0.0,4.7546,775.0,Centro,-0.6297,3.1514,4
+Jalisco: Mercado Felipe Ángeles de Guadalajara,-11.1111,28.3853,0.0,50.0,1.0,4.7485,1548.0,Occidente-Bajío,1.1339,-1.0746,1
+Jalisco: Mercado de Abasto de Guadalajara,-14.5983,29.8101,8.6956,50.0,1.0,4.7485,1548.0,Occidente-Bajío,1.5159,-0.1533,1
+Michoacán: Mercado de Abasto de Morelia,-8.2896,24.8348,8.0,100.0,-0.0,4.7099,763.0,Occidente-Bajío,0.5909,0.1329,2
+Morelos: Central de Abasto de Cuautla,-9.0909,28.0269,8.3333,100.0,-0.0,4.5567,442.0,Centro,0.9795,0.0062,2
+"Morelos: Mercado ""Adolfo López Mateos"" de Cuernavaca",0.0,34.1999,11.1111,99.3671,0.0553,1.0,158.0,Centro,1.4907,-1.5783,3
+México: Central de Abasto de Ecatepec,5.8824,26.4735,8.3333,84.3061,0.6378,4.7239,771.0,Centro,0.8046,-0.3035,1
+México: Central de Abasto de Toluca,0.0,35.6121,18.75,100.0,-0.0,4.7423,773.0,Centro,1.845,0.8381,2
+Nayarit: Mercado de abasto 'Adolfo López Mateos' de Tepic,4.4444,34.1775,3.8462,0.0,0.0189,4.3858,558.0,Occidente-Bajío,0.1927,-0.4813,5
+Nayarit: Nayarabastos de Tepic,7.1429,33.8279,3.7037,0.0,-0.0,4.3858,557.0,Occidente-Bajío,0.0783,-0.5075,5
+"Nuevo León: Mercado de Abasto ""Estrella"" de San Nicolás de los Garza",5.5556,28.9683,9.0909,100.0,-0.0,4.5753,334.0,Norte,0.7937,-0.1108,2
+Oaxaca: Módulo de Abasto de Oaxaca,-34.4444,22.2752,1.6949,0.0,-0.0,1.9568,317.0,Sur-Sureste,-0.4856,-0.8978,3
+Puebla: Central de Abasto de Puebla,-19.771,24.8114,25.0,0.0,0.1156,4.7362,772.0,Centro,0.0488,2.4743,4
+Querétaro: Mercado de Abasto de Querétaro,-1.8182,28.8816,13.3333,100.0,-0.0,4.7301,771.0,Occidente-Bajío,1.0128,0.4993,2
+"Quintana Roo: Mercado de Chetumal, Quintana Roo",61.8497,25.704,0.0,0.0,-0.0,4.7669,777.0,Sur-Sureste,-2.0655,-1.1215,5
+San Luis Potosí: Centro de Abasto de San Luis Potosí,-13.671,24.6495,5.3571,100.0,-0.0,4.7485,774.0,Occidente-Bajío,0.64,-0.0617,2
+Sinaloa: Central de Abasto de Culiacán,30.0578,21.2805,0.0,0.0,0.2432,4.7301,771.0,Norte,-1.7217,-0.7356,5
+Sinaloa: Zona de Abasto de Mazatlán,31.6667,20.9178,0.0,0.0,0.0277,4.6558,717.0,Norte,-1.9675,-0.6656,5
+Sonora: Central de Abasto de Cd. Obregón,-12.5,34.8739,5.1724,100.0,-0.0,4.673,743.0,Norte,1.7965,-0.4656,2
+"Sonora: Mercado de Abasto ""Francisco I. Madero"" de Hermosillo",6.614,32.4586,9.2308,100.0,-0.0,4.7485,774.0,Norte,1.1833,-0.1487,2
+Tabasco: Central de Abasto de Villahermosa,-11.1111,26.6075,14.6855,100.0,-0.0,4.7485,774.0,Sur-Sureste,0.9671,0.8373,2
+Tamaulipas: Módulo de Abasto de Reynosa,61.194,15.474,18.1818,0.0,-0.0,4.6604,741.0,Norte,-2.9417,1.1155,5
+"Tamaulipas: Módulo de Abasto de Tampico, Madero y Altamira",-5.8493,29.3423,14.1385,0.0,0.1303,4.7607,776.0,Norte,0.1147,1.0042,4
+Veracruz: Central de Abasto de Jalapa,22.2222,26.3972,16.6667,3.7323,0.2299,4.7669,777.0,Sur-Sureste,-0.655,0.9716,4
+Veracruz: Central de Abasto de Minatitlán,8.0,22.9004,12.5,0.0,-0.0,4.7485,774.0,Sur-Sureste,-1.0527,0.9378,4
+Veracruz: Mercado Malibrán,25.0,22.2347,25.0,0.0,-0.0,4.7171,717.0,Sur-Sureste,-1.2823,2.0755,4
+Yucatán: Central de Abasto de Mérida,7.5,29.5301,0.0,2.0031,0.1416,4.6028,649.0,Sur-Sureste,-0.3497,-0.7512,5
+Yucatán: Centro Mayorista Oxkutzcab,28.8136,24.3104,0.0,0.0,0.3691,4.4561,508.0,Sur-Sureste,-1.2534,-1.0035,5
+"Yucatán: Mercado ""Casa del Pueblo""",20.1201,18.8383,0.0,0.0,-0.0,4.4938,364.0,Sur-Sureste,-1.9918,-0.5155,5
+Zacatecas: Mercado de Abasto de Zacatecas,-11.1111,17.176,0.0,0.0,-0.0,4.7362,772.0,Occidente-Bajío,-1.5213,0.0172,5

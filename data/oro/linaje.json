@@ -1,8 +1,8 @@
 {
   "_meta": {
     "pipeline": "e3-optimizado",
-    "generado_utc": "2026-12-08T03:28:55.485656+00:00",
-    "filas_curadas": 30208,
+    "generado_utc": "2026-12-15T11:19:55.979648+00:00",
+    "filas_curadas": 30394,
     "optimizaciones": [
       "vectorizacion",
       "downcasting_memoria_float32_category",
@@ -374,6 +374,14 @@
       {
         "ruta": "sniim/2026-12-08/aguacate_hass_primera_2026-11-17_2026-12-08_p02.html",
         "sha256": "8926d43be185e47f3713136cb9ba2ac0fba890bbbb764da4e469db9eec034462"
+      },
+      {
+        "ruta": "sniim/2026-12-15/aguacate_hass_primera_2026-11-24_2026-12-15_p01.html",
+        "sha256": "fcd5cbf9ad6c1b512744666ed9a44049b08e4677351b56aee3a7e3e365d2f49a"
+      },
+      {
+        "ruta": "sniim/2026-12-15/aguacate_hass_primera_2026-11-24_2026-12-15_p02.html",
+        "sha256": "64704758b6c632acb01fc35ec027aa7e298d47bce38ad203f48acb4c9ddd3f32"
       }
     ],
     "banxico_fix": [
@@ -487,7 +495,31 @@
       },
       {
         "ruta": "banxico/usdmxn_2026-12-08.json",
-        "sha256": "34d91b1f734d29fc5192618129bc00e198850d9733a24cff7d0ea22f654492e2"
+        "sha256": "261a592fabb23fb875291ea66c3a02d06d20f33b888dd8e327ddf76b88d19a86"
+      },
+      {
+        "ruta": "banxico/usdmxn_2026-12-10.json",
+        "sha256": "9e238f9873846627a78b23a89cc0060bf789672aa38ccb3a76bd14fbfbb22195"
+      },
+      {
+        "ruta": "banxico/usdmxn_2026-12-11.json",
+        "sha256": "87bf8b51aa79650beab35a23c37c2be5107018db1b99aee45a68b21df710caa9"
+      },
+      {
+        "ruta": "banxico/usdmxn_2026-12-12.json",
+        "sha256": "de39835bf0467ad7cc5b22cbbb228383c79b33fac70523a317b6460077433337"
+      },
+      {
+        "ruta": "banxico/usdmxn_2026-12-13.json",
+        "sha256": "87a4f24e5a235e5043ca1899515c13c3030a920eb0a0b749e845fc812320c704"
+      },
+      {
+        "ruta": "banxico/usdmxn_2026-12-14.json",
+        "sha256": "787d63f06eea63d9235fb538bc71ed6b1d031178d969bd9e3583dc22e89c280f"
+      },
+      {
+        "ruta": "banxico/usdmxn_2026-12-15.json",
+        "sha256": "c23dc662f5ff9d02ff09599186e284703cb5f922a93362aba3ff999f7dfc28be"
       }
     ],
     "openmeteo_clima": [
@@ -601,7 +633,31 @@
       },
       {
         "ruta": "openmeteo/ciudad_guzman_jal_2026-12-08.json",
-        "sha256": "41f5e9c99a5b5b07e20df11909f3614639a8845631fac25552cc950552c46d4c"
+        "sha256": "5a406f3a5bfd0356b08f4b9d0d46dcc40da8f32895e45673e516e294d5429305"
+      },
+      {
+        "ruta": "openmeteo/ciudad_guzman_jal_2026-12-10.json",
+        "sha256": "3b884279206646aad615388e9c1cb8c43e961bb67fd05b0069e45fc8f4961edf"
+      },
+      {
+        "ruta": "openmeteo/ciudad_guzman_jal_2026-12-11.json",
+        "sha256": "f7b2da14142b11b2cf02f96ae4349a98da9186ab83e58e44c99c441f71e6003b"
+      },
+      {
+        "ruta": "openmeteo/ciudad_guzman_jal_2026-12-12.json",
+        "sha256": "a90471ebf02d23058f33dae3cdd3af453e5587f19acc3da4cb54e3d6576bf71a"
+      },
+      {
+        "ruta": "openmeteo/ciudad_guzman_jal_2026-12-13.json",
+        "sha256": "034d7373632562dc881bd3bde965b0d92c0d3fd78ad52c9993d14210a0b540ec"
+      },
+      {
+        "ruta": "openmeteo/ciudad_guzman_jal_2026-12-14.json",
+        "sha256": "7393b7700f3536e70853ee3cf3869e0ee67255264be14fd5de5d681b0ecb1dde"
+      },
+      {
+        "ruta": "openmeteo/ciudad_guzman_jal_2026-12-15.json",
+        "sha256": "559b4e1c3ac1d29a2de26fe4b593b8a37afca62fffa6a411469b858df8ecb7d9"
       },
       {
         "ruta": "openmeteo/tancitaro_mich_2026-11-08.json",
@@ -713,7 +769,31 @@
       },
       {
         "ruta": "openmeteo/tancitaro_mich_2026-12-08.json",
-        "sha256": "c295d3abb4f3af61c0c1a52fedbc2a6428d93a36a35c24ccfc2d312600acf90d"
+        "sha256": "719af182621188059b88016fece7645cc3609be451a35cd1ddc85e6e63efead2"
+      },
+      {
+        "ruta": "openmeteo/tancitaro_mich_2026-12-10.json",
+        "sha256": "e4d49cbd2f961bb39f3a923e70b8790285cc78ca45df834172c15d4ea9398bcc"
+      },
+      {
+        "ruta": "openmeteo/tancitaro_mich_2026-12-11.json",
+        "sha256": "386f4486c0c938732493e2999be33543aaa2f2006db3f4d0e96ee97517cd3eba"
+      },
+      {
+        "ruta": "openmeteo/tancitaro_mich_2026-12-12.json",
+        "sha256": "460cd590a97bf457dd884a2eb1b059139052375e15e49ea02cbaf2f3ebc36165"
+      },
+      {
+        "ruta": "openmeteo/tancitaro_mich_2026-12-13.json",
+        "sha256": "b5899e1d4caac89bc4bccbba8a5229c0f6a3e59797edc4f2149b0dd6c71255fd"
+      },
+      {
+        "ruta": "openmeteo/tancitaro_mich_2026-12-14.json",
+        "sha256": "2731abe9d4b21383ab3ba1f4d8afcf74f594a581fccbafdf465f49b690c63ea0"
+      },
+      {
+        "ruta": "openmeteo/tancitaro_mich_2026-12-15.json",
+        "sha256": "9b3cebd3e5d1597879ad799e9f5dc8736781e72e87ebb6e71a5a1ca72cb5ae98"
       },
       {
         "ruta": "openmeteo/uruapan_mich_2026-11-08.json",
@@ -825,7 +905,31 @@
       },
       {
         "ruta": "openmeteo/uruapan_mich_2026-12-08.json",
-        "sha256": "b5dcb055147226ef851c723d62328c244d37b2d767506aa8bc202746cf909cde"
+        "sha256": "16fe801e47daf8fca8ecb359d7ce9079b14606a1f0102bdd294652c52bbf61ee"
+      },
+      {
+        "ruta": "openmeteo/uruapan_mich_2026-12-10.json",
+        "sha256": "3185d5c9bed164e2de1aea604002eb834c84c624dcd9626979d6b31576cfba84"
+      },
+      {
+        "ruta": "openmeteo/uruapan_mich_2026-12-11.json",
+        "sha256": "03c247e0e3a441b8387d47e9e94e79dd952f1bed20c6ec76686b0ecb5c1f6bb1"
+      },
+      {
+        "ruta": "openmeteo/uruapan_mich_2026-12-12.json",
+        "sha256": "fa9b90535826328a8abe4455d7df81d352c8e28ddc36e05b9f33c4ebfae417b1"
+      },
+      {
+        "ruta": "openmeteo/uruapan_mich_2026-12-13.json",
+        "sha256": "e8ec8992b7a42139817d5f8905d853d9f66ea90f546cb6a47672f2582cc756a1"
+      },
+      {
+        "ruta": "openmeteo/uruapan_mich_2026-12-14.json",
+        "sha256": "ec4219f2c081971b43e1f0c2897d40eb2802645945be2dfd73894de7a59c62bc"
+      },
+      {
+        "ruta": "openmeteo/uruapan_mich_2026-12-15.json",
+        "sha256": "79e48fff4c56fc9bace2804a6b862f96215f51821c431990ec61b93e834cd183"
       }
     ],
     "redes_mastodon": [
@@ -851,7 +955,31 @@
       },
       {
         "ruta": "redes/redes_aguacate_2026-12-08.json",
-        "sha256": "8e567bd33dec61a2e28cb4e33977b515a550151dbc6ba96bda8cdb0ec29c180e"
+        "sha256": "3727f725ce74ed2ed53edfa9f706edcdecf6cf11032ddda05d2bacbb0299bbb0"
+      },
+      {
+        "ruta": "redes/redes_aguacate_2026-12-10.json",
+        "sha256": "f407fd2be7242aa198463a80b549980573cab4d74e9d0c9173e5a50bee7d5bd5"
+      },
+      {
+        "ruta": "redes/redes_aguacate_2026-12-11.json",
+        "sha256": "b24c4e21ef4dc4fb4dd4d1cd8047b7cc329ae74bdd43dbf6f2d43b1568c4d491"
+      },
+      {
+        "ruta": "redes/redes_aguacate_2026-12-12.json",
+        "sha256": "666209c9893fac0b12144688f6df0bafa2f74fc7a68d8351824f61ce3264df36"
+      },
+      {
+        "ruta": "redes/redes_aguacate_2026-12-13.json",
+        "sha256": "1bf7d9ee9d2da16c5a794255bf12755440a6ca46aca2679454aa49be7b17c72a"
+      },
+      {
+        "ruta": "redes/redes_aguacate_2026-12-14.json",
+        "sha256": "7e8ecc639cea046bcbf5bd83778247a30c34954384e427d2e9a1d5991e09ff53"
+      },
+      {
+        "ruta": "redes/redes_aguacate_2026-12-15.json",
+        "sha256": "9e92510f436369fe95ed151325c58148fe304f1ba0e86f9ff0dc1eb959b113c8"
       }
     ],
     "redes_reddit": []
